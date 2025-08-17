@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QSpinBox : QAbstractSpinBox
+class QSpinBox : public QAbstractSpinBox
 {
 %TypeHeaderCode
 #include <qspinbox.h>
@@ -56,6 +56,9 @@ public slots:
 signals:
     void valueChanged(int);
     void valueChanged(const QString &);
+%If (Qt_5_14_0 -)
+    void textChanged(const QString &);
+%End
 
 public:
 %If (Qt_5_2_0 -)
@@ -64,12 +67,15 @@ public:
 %If (Qt_5_2_0 -)
     void setDisplayIntegerBase(int base);
 %End
-
-private:
-    QSpinBox(const QSpinBox &);
+%If (Qt_5_12_0 -)
+    QAbstractSpinBox::StepType stepType() const;
+%End
+%If (Qt_5_12_0 -)
+    void setStepType(QAbstractSpinBox::StepType stepType);
+%End
 };
 
-class QDoubleSpinBox : QAbstractSpinBox
+class QDoubleSpinBox : public QAbstractSpinBox
 {
 %TypeHeaderCode
 #include <qspinbox.h>
@@ -104,7 +110,15 @@ public slots:
 signals:
     void valueChanged(double);
     void valueChanged(const QString &);
+%If (Qt_5_14_0 -)
+    void textChanged(const QString &);
+%End
 
-private:
-    QDoubleSpinBox(const QDoubleSpinBox &);
+public:
+%If (Qt_5_12_0 -)
+    QAbstractSpinBox::StepType stepType() const;
+%End
+%If (Qt_5_12_0 -)
+    void setStepType(QAbstractSpinBox::StepType stepType);
+%End
 };

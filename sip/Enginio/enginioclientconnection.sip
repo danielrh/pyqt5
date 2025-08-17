@@ -2,7 +2,7 @@
 //
 // This file is part of the Enginio Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_3_0 -)
 
-class EnginioClientConnection : QObject /NoDefaultCtors/
+class EnginioClientConnection : public QObject /NoDefaultCtors/
 {
 %TypeHeaderCode
 #include <enginioclientconnection.h>

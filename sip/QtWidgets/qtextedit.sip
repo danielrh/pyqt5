@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QTextEdit : QAbstractScrollArea
+class QTextEdit : public QAbstractScrollArea
 {
 %TypeHeaderCode
 #include <qtextedit.h>
@@ -205,6 +205,9 @@ public:
 %If (Qt_5_3_0 -)
     bool find(const QRegExp &exp, QTextDocument::FindFlags options = QTextDocument::FindFlags());
 %End
+%If (Qt_5_13_0 -)
+    bool find(const QRegularExpression &exp, QTextDocument::FindFlags options = QTextDocument::FindFlags());
+%End
 %If (Qt_5_3_0 -)
     QVariant inputMethodQuery(Qt::InputMethodQuery query, QVariant argument) const;
 %End
@@ -214,9 +217,14 @@ public:
 %If (Qt_5_10_0 -)
     void setTabStopDistance(qreal distance);
 %End
+%If (Qt_5_14_0 -)
+    QString toMarkdown(QTextDocument::MarkdownFeatures features = QTextDocument::MarkdownDialectGitHub) const;
+%End
 
-private:
-    QTextEdit(const QTextEdit &);
+public slots:
+%If (Qt_5_14_0 -)
+    void setMarkdown(const QString &markdown);
+%End
 };
 
 QFlags<QTextEdit::AutoFormattingFlag> operator|(QTextEdit::AutoFormattingFlag f1, QFlags<QTextEdit::AutoFormattingFlag> f2);

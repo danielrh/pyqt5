@@ -1,5 +1,5 @@
 /**********************************************************************
-** Copyright (C) 2016 Riverbank Computing Limited
+** Copyright (C) 2019 Riverbank Computing Limited
 ** Copyright (C) 2002-2007 Detlev Offenbach <detlev@die-offenbachs.de>
 **
 ** This is a modified version of lupdate. The original is part of Qt-Linguist.
@@ -157,15 +157,18 @@ static int getCharFromFile()
 {
     int c;
 
-    if ( buf < 0 ) {            // Empty buffer?
+    if (buf < 0 )
+    {
         c = getTranslatedCharFromFile();
-    } else {
+
+        if (c == '\n')          // This is after universal newline translation
+            yyCurLineNo++;      // (i.e., a "logical" newline character).
+    }
+    else
+    {
         c = buf;
         buf = -1;               // Declare the buffer empty.
     }
-
-    if ( c == '\n' )            // This is after universal newline translation
-        yyCurLineNo++;          // (i.e., a "logical" newline character).
 
     return c;
 }
@@ -195,7 +198,7 @@ static void startTokenizer( const char *fileName, int (*getCharFunc)(),
     yyParenLineNo = 1;
     yyCodecForTr = codecForTr;
     if (!yyCodecForTr)
-        yyCodecForTr = QTextCodec::codecForName("ISO-8859-1");
+        yyCodecForTr = QTextCodec::codecForName("UTF-8");
     Q_ASSERT(yyCodecForTr);
     yyCodecForSource = codecForSource;
 
@@ -259,6 +262,7 @@ static int getToken()
                     if ( strcmp(yyIdent + 1, "lass") == 0 )
                         return Tok_class;
                     break;
+
                 case 'f':
                     /*
                      * QTranslator::findMessage() has the same parameters as
@@ -266,7 +270,16 @@ static int getToken()
                      */
                     if ( strcmp(yyIdent + 1, "indMessage") == 0 )
                         return Tok_translate;
+
+                    /* Drop through. */
+
+                case 'F':
+                    if (yyIdent[1] == '\0')
+                        might_be_str = true;
+                    else if ((yyIdent[1] == 'r' || yyIdent[1] == 'R') && yyIdent[2] == '\0')
+                        might_be_str = true;
                     break;
+
                 case 'r':
                     if ( strcmp(yyIdent + 1, "eturn") == 0 )
                         return Tok_return;
@@ -276,16 +289,26 @@ static int getToken()
                 case 'R':
                     if (yyIdent[1] == '\0')
                         might_be_str = true;
+                    else if ((yyIdent[1] == 'f' || yyIdent[1] == 'F') && yyIdent[2] == '\0')
+                        might_be_str = true;
+                    else if ((yyIdent[1] == 'b' || yyIdent[1] == 'B') && yyIdent[2] == '\0')
+                        might_be_str = true;
                     break;
+
                 case 'b':
                 case 'B':
-                case 'u':
-                case 'U':
                     if (yyIdent[1] == '\0')
                         might_be_str = true;
                     else if ((yyIdent[1] == 'r' || yyIdent[1] == 'R') && yyIdent[2] == '\0')
                         might_be_str = true;
                     break;
+
+                case 'u':
+                case 'U':
+                    if (yyIdent[1] == '\0')
+                        might_be_str = true;
+                    break;
+
                 case 't':
                     if ( strcmp(yyIdent + 1, "r") == 0 ) {
                         yyParsingUtf8 = false;
@@ -570,44 +593,56 @@ static bool matchStringOrNone(QByteArray *s)
 }
 
 /*
- * match any expression that can return a number, which can be
- * 1. Literal number (e.g. '11')
- * 2. simple identifier (e.g. 'm_count')
- * 3. simple function call (e.g. 'size()' )
- * 4. function call on an object (e.g. 'list.size()')
- *
- * Other cases:
- * size(2,4)
- * list().size()
- * list(a,b).size(2,4)
- * etc...
+ * Match any expression that can return a number.  It may match invalid code
+ * but it shouldn't fail to match valid code.
  */
 static bool matchExpression()
 {
-    if (match(Tok_Integer)) {
-        return true;
-    }
+    bool matches = false;
 
-    int parenlevel = 0;
-    while (match(Tok_Ident) || parenlevel > 0) {
-        if (yyTok == Tok_RightParen) {
-            if (parenlevel == 0) break;
-            --parenlevel;
-            yyTok = getToken();
-        } else if (yyTok == Tok_LeftParen) {
-            yyTok = getToken();
-            if (yyTok == Tok_RightParen) {
-                yyTok = getToken();
-            } else {
-                ++parenlevel;
+    for (;;)
+    {
+        if (match(Tok_Integer))
+        {
+            matches = true;
+        }
+        else if (match(Tok_Ident))
+        {
+            matches = true;
+        }
+        else if (match(Tok_LeftParen))
+        {
+            int paren_level = 1;
+
+            matches = false;
+
+            while (!match(Tok_Eof))
+            {
+                if (match(Tok_LeftParen))
+                {
+                    ++paren_level;
+                }
+                else if (match(Tok_RightParen))
+                {
+                    if (--paren_level == 0)
+                    {
+                        matches = true;
+                        break;
+                    }
+                }
+                else
+                {
+                    yyTok = getToken();
+                }
             }
-        } else if (yyTok == Tok_Ident) {
-            continue;
-        } else if (parenlevel == 0) {
-            return false;
+        }
+        else
+        {
+            break;
         }
     }
-    return true;
+
+    return matches;
 }
 
 static void parse( MetaTranslator *tor, const char *initialContext,

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtMultimedia Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QAudioInput : QObject
+class QAudioInput : public QObject
 {
 %TypeHeaderCode
 #include <qaudioinput.h>
@@ -55,7 +55,4 @@ signals:
 public:
     void setVolume(qreal volume);
     qreal volume() const;
-
-private:
-    QAudioInput(const QAudioInput &);
 };

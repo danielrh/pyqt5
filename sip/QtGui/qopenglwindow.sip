@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -23,7 +23,7 @@
 %If (Qt_5_4_0 -)
 %If (PyQt_OpenGL)
 
-class QOpenGLWindow : QPaintDeviceWindow
+class QOpenGLWindow : public QPaintDeviceWindow
 {
 %TypeHeaderCode
 #include <qopenglwindow.h>
@@ -67,9 +67,6 @@ protected:
     virtual void paintEvent(QPaintEvent *event);
     virtual void resizeEvent(QResizeEvent *event);
     virtual int metric(QPaintDevice::PaintDeviceMetric metric) const;
-
-private:
-    QOpenGLWindow(const QOpenGLWindow &);
 };
 
 %End

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtHelp Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,13 +20,16 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QHelpIndexModel : QStringListModel /NoDefaultCtors/
+class QHelpIndexModel : public QStringListModel /NoDefaultCtors/
 {
 %TypeHeaderCode
 #include <qhelpindexwidget.h>
 %End
 
 public:
+%If (Qt_5_15_0 -)
+    QHelpEngineCore *helpEngine() const;
+%End
     void createIndex(const QString &customFilterName);
     QModelIndex filter(const QString &filter, const QString &wildcard = QString());
     QMap<QString, QUrl> linksForKeyword(const QString &keyword) const;
@@ -40,7 +43,7 @@ private:
     virtual ~QHelpIndexModel();
 };
 
-class QHelpIndexWidget : QListView
+class QHelpIndexWidget : public QListView
 {
 %TypeHeaderCode
 #include <qhelpindexwidget.h>
@@ -53,6 +56,14 @@ signals:
 public slots:
     void filterIndices(const QString &filter, const QString &wildcard = QString());
     void activateCurrentItem();
+
+signals:
+%If (Qt_5_15_0 -)
+    void documentActivated(const QHelpLink &document, const QString &keyword);
+%End
+%If (Qt_5_15_0 -)
+    void documentsActivated(const QList<QHelpLink> &documents, const QString &keyword);
+%End
 
 private:
     QHelpIndexWidget();

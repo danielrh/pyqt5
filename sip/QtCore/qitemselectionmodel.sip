@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -61,7 +61,7 @@ public:
 %End
 };
 
-class QItemSelectionModel : QObject
+class QItemSelectionModel : public QObject
 {
 %TypeHeaderCode
 #include <qitemselectionmodel.h>
@@ -94,17 +94,39 @@ public:
     virtual ~QItemSelectionModel();
     QModelIndex currentIndex() const;
     bool isSelected(const QModelIndex &index) const;
+%If (- Qt_5_15_0)
     bool isRowSelected(int row, const QModelIndex &parent) const;
+%End
+%If (Qt_5_15_0 -)
+    bool isRowSelected(int row, const QModelIndex &parent = QModelIndex()) const;
+%End
+%If (- Qt_5_15_0)
     bool isColumnSelected(int column, const QModelIndex &parent) const;
+%End
+%If (Qt_5_15_0 -)
+    bool isColumnSelected(int column, const QModelIndex &parent = QModelIndex()) const;
+%End
+%If (- Qt_5_15_0)
     bool rowIntersectsSelection(int row, const QModelIndex &parent) const;
+%End
+%If (Qt_5_15_0 -)
+    bool rowIntersectsSelection(int row, const QModelIndex &parent = QModelIndex()) const;
+%End
+%If (- Qt_5_15_0)
     bool columnIntersectsSelection(int column, const QModelIndex &parent) const;
+%End
+%If (Qt_5_15_0 -)
+    bool columnIntersectsSelection(int column, const QModelIndex &parent = QModelIndex()) const;
+%End
     QModelIndexList selectedIndexes() const;
     const QItemSelection selection() const;
 %If (Qt_5_5_0 -)
     QAbstractItemModel *model();
 %End
 %If (- Qt_5_5_0)
+%If (Qt_5_15_1 -)
     const QAbstractItemModel *model() const;
+%End
 %End
 
 public slots:
@@ -137,9 +159,6 @@ signals:
 %If (Qt_5_5_0 -)
     void modelChanged(QAbstractItemModel *model);
 %End
-
-private:
-    QItemSelectionModel(const QItemSelectionModel &);
 };
 
 QFlags<QItemSelectionModel::SelectionFlag> operator|(QItemSelectionModel::SelectionFlag f1, QFlags<QItemSelectionModel::SelectionFlag> f2);
@@ -178,16 +197,12 @@ public:
 
     void __setitem__(SIP_PYSLICE slice, const QItemSelection &list);
 %MethodCode
-        Py_ssize_t len, start, stop, step, slicelength, i;
+        Py_ssize_t start, stop, step, slicelength;
         
-        len = sipCpp->count();
-        
-        #if PY_VERSION_HEX >= 0x03020000
-        if (PySlice_GetIndicesEx(a0, len, &start, &stop, &step, &slicelength) < 0)
-        #else
-        if (PySlice_GetIndicesEx((PySliceObject *)a0, len, &start, &stop, &step, &slicelength) < 0)
-        #endif
+        if (sipConvertFromSliceObject(a0, sipCpp->count(), &start, &stop, &step, &slicelength) < 0)
+        {
             sipIsErr = 1;
+        }
         else
         {
             int vlen = a1->count();
@@ -201,7 +216,7 @@ public:
             {
                 QItemSelection::const_iterator it = a1->begin();
         
-                for (i = 0; i < slicelength; ++i)
+                for (Py_ssize_t i = 0; i < slicelength; ++i)
                 {
                     (*sipCpp)[start] = *it;
                     start += step;
@@ -213,11 +228,7 @@ public:
 
     void __delitem__(int i);
 %MethodCode
-        int len;
-        
-        len = sipCpp->count();
-        
-        if ((a0 = (int)sipConvertFromSequenceIndex(a0, len)) < 0)
+        if ((a0 = (int)sipConvertFromSequenceIndex(a0, sipCpp->count())) < 0)
             sipIsErr = 1;
         else
             sipCpp->removeAt(a0);
@@ -225,22 +236,20 @@ public:
 
     void __delitem__(SIP_PYSLICE slice);
 %MethodCode
-        Py_ssize_t len, start, stop, step, slicelength, i;
+        Py_ssize_t start, stop, step, slicelength;
         
-        len = sipCpp->count();
-        
-        #if PY_VERSION_HEX >= 0x03020000
-        if (PySlice_GetIndicesEx(a0, len, &start, &stop, &step, &slicelength) < 0)
-        #else
-        if (PySlice_GetIndicesEx((PySliceObject *)a0, len, &start, &stop, &step, &slicelength) < 0)
-        #endif
+        if (sipConvertFromSliceObject(a0, sipCpp->count(), &start, &stop, &step, &slicelength) < 0)
+        {
             sipIsErr = 1;
+        }
         else
-            for (i = 0; i < slicelength; ++i)
+        {
+            for (Py_ssize_t i = 0; i < slicelength; ++i)
             {
                 sipCpp->removeAt(start);
                 start += step - 1;
             }
+        }
 %End
 
     QItemSelectionRange operator[](int i);
@@ -255,21 +264,17 @@ public:
 
     QItemSelection operator[](SIP_PYSLICE slice);
 %MethodCode
-        Py_ssize_t len, start, stop, step, slicelength, i;
+        Py_ssize_t start, stop, step, slicelength;
         
-        len = sipCpp->count();
-        
-        #if PY_VERSION_HEX >= 0x03020000
-        if (PySlice_GetIndicesEx(a0, len, &start, &stop, &step, &slicelength) < 0)
-        #else
-        if (PySlice_GetIndicesEx((PySliceObject *)a0, len, &start, &stop, &step, &slicelength) < 0)
-        #endif
+        if (sipConvertFromSliceObject(a0, sipCpp->count(), &start, &stop, &step, &slicelength) < 0)
+        {
             sipIsErr = 1;
+        }
         else
         {
             sipRes = new QItemSelection();
         
-            for (i = 0; i < slicelength; ++i)
+            for (Py_ssize_t i = 0; i < slicelength; ++i)
             {
                 (*sipRes) += (*sipCpp)[start];
                 start += step;

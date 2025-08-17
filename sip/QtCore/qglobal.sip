@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -29,8 +29,8 @@ int PYQT_VERSION;
 const char *PYQT_VERSION_STR;
 
 %ModuleCode
-static int PYQT_VERSION = 0x050a01;
-static const char *PYQT_VERSION_STR = "5.10.1";
+static int PYQT_VERSION = 0x050f0b;
+static const char *PYQT_VERSION_STR = "5.15.11";
 %End
 const int QT_VERSION;
 const char *QT_VERSION_STR;
@@ -61,7 +61,7 @@ const char *qVersion();
 bool qSharedBuild();
 // Template definition for QFlags.
 template<ENUM>
-class QFlags /NoDefaultCtors, PyQtFlags=0x1, TypeHintIn="Union[QFlags, ENUM]"/
+class QFlags /NoDefaultCtors, PyQtFlagsEnums="ENUM", TypeHintIn="Union[QFlags, ENUM]"/
 {
 public:
     // QFlags is supposed to be a more type safe version of an int (even though
@@ -74,9 +74,15 @@ public:
 
     // This will never be called because the above ctor will be invoked first.
     // However it's required for sip to generate assignment helpers.
-    QFlags(const QFlags &);
+    QFlags(const QFlags &) /NoTypeHint/;
 
     operator int() const;
+
+    // This is required for Python v3.8 and later.
+    int __index__() const;
+%MethodCode
+        sipRes = sipCpp->operator QFlags::Int();
+%End
 
     QFlags operator~() const;
 
@@ -154,7 +160,7 @@ typedef void *QFunctionPointer;
 // Mapped type for qintptr.
 // Map qintptr onto sip.voidptr.  This means either an address (on Windows) or
 // an integer file descriptor (on everything else) can be used.
-%MappedType qintptr /TypeHint="sip.voidptr"/
+%MappedType qintptr /TypeHint="PyQt5.sip.voidptr"/
 {
 %TypeHeaderCode
 #include <QtGlobal>
@@ -183,7 +189,7 @@ typedef void *QFunctionPointer;
 // Mapped type for quintptr.
 // Map quintptr onto sip.voidptr.  This means either an address (on Windows) or
 // an integer file descriptor (on everything else) can be used.
-%MappedType quintptr /TypeHint="sip.voidptr"/
+%MappedType quintptr /TypeHint="PyQt5.sip.voidptr"/
 {
 %TypeHeaderCode
 #include <QtGlobal>

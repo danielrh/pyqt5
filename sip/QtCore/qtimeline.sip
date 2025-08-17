@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QTimeLine : QObject
+class QTimeLine : public QObject
 {
 %TypeHeaderCode
 #include <qtimeline.h>
@@ -94,7 +94,4 @@ protected:
 public:
     QEasingCurve easingCurve() const;
     void setEasingCurve(const QEasingCurve &curve);
-
-private:
-    QTimeLine(const QTimeLine &);
 };

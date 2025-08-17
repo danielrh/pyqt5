@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -82,7 +82,7 @@ private:
 QDataStream &operator<<(QDataStream &out, const QListWidgetItem &item /Constrained/) /ReleaseGIL/;
 QDataStream &operator>>(QDataStream &in, QListWidgetItem &item /Constrained/) /ReleaseGIL/;
 
-class QListWidget : QListView
+class QListWidget : public QListView
 {
 %TypeHeaderCode
 #include <qlistwidget.h>
@@ -193,5 +193,4 @@ public:
 
 private:
     virtual void setModel(QAbstractItemModel *model /KeepReference/);
-    QListWidget(const QListWidget &);
 };

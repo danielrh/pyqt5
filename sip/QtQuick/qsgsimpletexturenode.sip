@@ -2,7 +2,7 @@
 //
 // This file is part of the QtQuick Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QSGSimpleTextureNode : QSGGeometryNode /NoDefaultCtors/
+class QSGSimpleTextureNode : public QSGGeometryNode /NoDefaultCtors/
 {
 %TypeHeaderCode
 #include <qsgsimpletexturenode.h>
@@ -52,10 +52,10 @@ public:
     typedef QFlags<QSGSimpleTextureNode::TextureCoordinatesTransformFlag> TextureCoordinatesTransformMode;
 %End
 %If (Qt_5_2_0 -)
-    void setTextureCoordinatesTransform(QFlags<QSGSimpleTextureNode::TextureCoordinatesTransformFlag> mode);
+    void setTextureCoordinatesTransform(QSGSimpleTextureNode::TextureCoordinatesTransformMode mode);
 %End
 %If (Qt_5_2_0 -)
-    QFlags<QSGSimpleTextureNode::TextureCoordinatesTransformFlag> textureCoordinatesTransform() const;
+    QSGSimpleTextureNode::TextureCoordinatesTransformMode textureCoordinatesTransform() const;
 %End
 %If (Qt_5_4_0 -)
     void setOwnsTexture(bool owns);

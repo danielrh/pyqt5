@@ -1,6 +1,6 @@
 // This implements the helpers for QObject.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -64,11 +64,7 @@ int qpycore_qobject_qt_metacall(sipSimpleWrapper *pySelf, sipTypeDef *base,
     if (!pySelf)
         return -1;
 
-    SIP_BLOCK_THREADS
-    _id = qt_metacall_worker(pySelf, Py_TYPE(pySelf), base, _c, _id, _a);
-    SIP_UNBLOCK_THREADS
-
-    return _id;
+    return qt_metacall_worker(pySelf, Py_TYPE(pySelf), base, _c, _id, _a);
 }
 
 
@@ -226,11 +222,11 @@ bool qpycore_qobject_qt_metacast(sipSimpleWrapper *pySelf,
     *sipCpp = 0;
 
     if (!_clname)
-        return true;
+        return false;
 
     // Check if the Python object has gone.
     if (!pySelf)
-        return true;
+        return false;
 
     bool is_py_class = false;
 
@@ -265,8 +261,10 @@ bool qpycore_qobject_qt_metacast(sipSimpleWrapper *pySelf,
             {
                 // The generated type definitions represent the C++ (rather
                 // than Python) hierachy.  If the C++ hierachy doesn't match
-                // then the super-type must be provided by a mixin.
-                if (PyType_IsSubtype(pytype, base_pytype))
+                // then the super-type must be provided by a mixin.  Note that
+                // we check the type in both "directions" as we may be either
+                // "side" of the base type in the MRO.
+                if (PyType_IsSubtype(pytype, base_pytype) || PyType_IsSubtype(base_pytype, pytype))
                     *sipCpp = sipGetAddress(pySelf);
                 else
                     *sipCpp = sipGetMixinAddress(pySelf, td);

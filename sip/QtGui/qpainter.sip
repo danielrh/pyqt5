@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -71,6 +71,9 @@ public:
         HighQualityAntialiasing,
         NonCosmeticDefaultPen,
         Qt4CompatiblePainting,
+%If (Qt_5_13_0 -)
+        LosslessImageRendering,
+%End
     };
 
     typedef QFlags<QPainter::RenderHint> RenderHints;
@@ -186,7 +189,10 @@ public:
     void strokePath(const QPainterPath &path, const QPen &pen);
     void fillPath(const QPainterPath &path, const QBrush &brush);
     void drawPath(const QPainterPath &path);
-    void drawPoints(const QPointF *point, ...);
+    void drawPoints(const QPolygonF &points);
+    void drawPoints(const QPolygon &points);
+    void drawPoints(const QPointF *points /Array/, int pointCount /ArraySize/);
+    void drawPoints(const QPointF *point, ... /TypeHint="QPointF"/);
 %MethodCode
         QPointF *points = qtgui_inst_array<QPointF>(a0, a1, sipType_QPointF);
         
@@ -199,8 +205,8 @@ public:
             sipIsErr = 1;
 %End
 
-    void drawPoints(const QPolygonF &points);
-    void drawPoints(const QPoint *point, ...);
+    void drawPoints(const QPoint *points /Array/, int pointCount /ArraySize/);
+    void drawPoints(const QPoint *point, ... /TypeHint="QPoint"/);
 %MethodCode
         QPoint *points = qtgui_inst_array<QPoint>(a0, a1, sipType_QPoint);
         
@@ -213,8 +219,8 @@ public:
             sipIsErr = 1;
 %End
 
-    void drawPoints(const QPolygon &points);
-    void drawLines(const QLineF *line, ...);
+    void drawLines(const QLineF *lines /Array/, int lineCount /ArraySize/);
+    void drawLines(const QLineF *line, ... /TypeHint="QLineF"/);
 %MethodCode
         QLineF *lines = qtgui_inst_array<QLineF>(a0, a1, sipType_QLineF);
         
@@ -227,8 +233,12 @@ public:
             sipIsErr = 1;
 %End
 
-    void drawLines(const QVector<QLineF> &lines);
-    void drawLines(const QPointF *pointPair, ...);
+    void drawLines(const QPointF *pointPairs /Array/, int lineCount /ArraySize/);
+%MethodCode
+        sipCpp->drawLines(a0, a1 / 2);
+%End
+
+    void drawLines(const QPointF *pointPair, ... /TypeHint="QPointF"/);
 %MethodCode
         QPointF *pairs = qtgui_inst_array<QPointF>(a0, a1, sipType_QPointF);
         
@@ -241,8 +251,8 @@ public:
             sipIsErr = 1;
 %End
 
-    void drawLines(const QVector<QPointF> &pointPairs);
-    void drawLines(const QLine *line, ...);
+    void drawLines(const QLine *lines /Array/, int lineCount /ArraySize/);
+    void drawLines(const QLine *line, ... /TypeHint="QLine"/);
 %MethodCode
         QLine *lines = qtgui_inst_array<QLine>(a0, a1, sipType_QLine);
         
@@ -255,8 +265,12 @@ public:
             sipIsErr = 1;
 %End
 
-    void drawLines(const QVector<QLine> &lines);
-    void drawLines(const QPoint *pointPair, ...);
+    void drawLines(const QPoint *pointPairs /Array/, int lineCount /ArraySize/);
+%MethodCode
+        sipCpp->drawLines(a0, a1 / 2);
+%End
+
+    void drawLines(const QPoint *pointPair, ... /TypeHint="QPoint"/);
 %MethodCode
         QPoint *pairs = qtgui_inst_array<QPoint>(a0, a1, sipType_QPoint);
         
@@ -269,8 +283,8 @@ public:
             sipIsErr = 1;
 %End
 
-    void drawLines(const QVector<QPoint> &pointPairs);
-    void drawRects(const QRectF *rect, ...);
+    void drawRects(const QRectF *rects /Array/, int rectCount /ArraySize/);
+    void drawRects(const QRectF *rect, ... /TypeHint="QRectF"/);
 %MethodCode
         QRectF *rects = qtgui_inst_array<QRectF>(a0, a1, sipType_QRectF);
         
@@ -283,8 +297,8 @@ public:
             sipIsErr = 1;
 %End
 
-    void drawRects(const QVector<QRectF> &rects);
-    void drawRects(const QRect *rect, ...);
+    void drawRects(const QRect *rects /Array/, int rectCount /ArraySize/);
+    void drawRects(const QRect *rect, ... /TypeHint="QRect"/);
 %MethodCode
         QRect *rects = qtgui_inst_array<QRect>(a0, a1, sipType_QRect);
         
@@ -297,10 +311,12 @@ public:
             sipIsErr = 1;
 %End
 
-    void drawRects(const QVector<QRect> &rects);
     void drawEllipse(const QRectF &r);
     void drawEllipse(const QRect &r);
-    void drawPolyline(const QPointF *point, ...);
+    void drawPolyline(const QPolygonF &polyline);
+    void drawPolyline(const QPolygon &polyline);
+    void drawPolyline(const QPointF *points /Array/, int pointCount /ArraySize/);
+    void drawPolyline(const QPointF *point, ... /TypeHint="QPointF"/);
 %MethodCode
         QPointF *points = qtgui_inst_array<QPointF>(a0, a1, sipType_QPointF);
         
@@ -313,28 +329,14 @@ public:
             sipIsErr = 1;
 %End
 
-    void drawPolyline(const QPolygonF &polyline);
-    void drawPolyline(const QPoint *point, ...);
+    void drawPolyline(const QPoint *points /Array/, int pointCount /ArraySize/);
+    void drawPolyline(const QPoint *point, ... /TypeHint="QPoint"/);
 %MethodCode
         QPoint *points = qtgui_inst_array<QPoint>(a0, a1, sipType_QPoint);
         
         if (points)
         {
             sipCpp->drawPolyline(points, 1 + PyTuple_Size(a1));
-            delete[] points;
-        }
-        else
-            sipIsErr = 1;
-%End
-
-    void drawPolyline(const QPolygon &polyline);
-    void drawPolygon(const QPointF *point, ...);
-%MethodCode
-        QPointF *points = qtgui_inst_array<QPointF>(a0, a1, sipType_QPointF);
-        
-        if (points)
-        {
-            sipCpp->drawPolygon(points, 1 + PyTuple_Size(a1));
             delete[] points;
         }
         else
@@ -342,7 +344,23 @@ public:
 %End
 
     void drawPolygon(const QPolygonF &points, Qt::FillRule fillRule = Qt::OddEvenFill);
-    void drawPolygon(const QPoint *point, ...);
+    void drawPolygon(const QPolygon &points, Qt::FillRule fillRule = Qt::OddEvenFill);
+    void drawPolygon(const QPointF *points /Array/, int pointCount /ArraySize/, Qt::FillRule fillRule = Qt::OddEvenFill);
+    void drawPolygon(const QPointF *point, ... /TypeHint="QPointF"/);
+%MethodCode
+        QPointF *points = qtgui_inst_array<QPointF>(a0, a1, sipType_QPointF);
+        
+        if (points)
+        {
+            sipCpp->drawPolygon(points, 1 + PyTuple_Size(a1));
+            delete[] points;
+        }
+        else
+            sipIsErr = 1;
+%End
+
+    void drawPolygon(const QPoint *points /Array/, int pointCount /ArraySize/, Qt::FillRule fillRule = Qt::OddEvenFill);
+    void drawPolygon(const QPoint *point, ... /TypeHint="QPoint"/);
 %MethodCode
         QPoint *points = qtgui_inst_array<QPoint>(a0, a1, sipType_QPoint);
         
@@ -355,8 +373,10 @@ public:
             sipIsErr = 1;
 %End
 
-    void drawPolygon(const QPolygon &points, Qt::FillRule fillRule = Qt::OddEvenFill);
-    void drawConvexPolygon(const QPointF *point, ...);
+    void drawConvexPolygon(const QPolygonF &poly);
+    void drawConvexPolygon(const QPolygon &poly);
+    void drawConvexPolygon(const QPointF *points /Array/, int pointCount /ArraySize/);
+    void drawConvexPolygon(const QPointF *point, ... /TypeHint="QPointF"/);
 %MethodCode
         QPointF *points = qtgui_inst_array<QPointF>(a0, a1, sipType_QPointF);
         
@@ -369,8 +389,8 @@ public:
             sipIsErr = 1;
 %End
 
-    void drawConvexPolygon(const QPolygonF &poly);
-    void drawConvexPolygon(const QPoint *point, ...);
+    void drawConvexPolygon(const QPoint *points /Array/, int pointCount /ArraySize/);
+    void drawConvexPolygon(const QPoint *point, ... /TypeHint="QPoint"/);
 %MethodCode
         QPoint *points = qtgui_inst_array<QPoint>(a0, a1, sipType_QPoint);
         
@@ -383,7 +403,6 @@ public:
             sipIsErr = 1;
 %End
 
-    void drawConvexPolygon(const QPolygon &poly);
     void drawArc(const QRectF &rect, int a, int alen);
     void drawPie(const QRectF &rect, int a, int alen);
     void drawChord(const QRectF &rect, int a, int alen);
@@ -443,15 +462,11 @@ public:
     void drawPixmap(int x, int y, const QPixmap &pm, int sx, int sy, int sw, int sh);
     void drawPixmap(const QPointF &p, const QPixmap &pm, const QRectF &sr);
     void drawPixmap(const QPoint &p, const QPixmap &pm, const QRect &sr);
-    void drawImage(const QRectF &targetRect, const QImage &image, const QRectF &sourceRect, Qt::ImageConversionFlags flags = Qt::AutoColor);
-    void drawImage(const QRect &targetRect, const QImage &image, const QRect &sourceRect, Qt::ImageConversionFlags flags = Qt::AutoColor);
-    void drawImage(const QPointF &p, const QImage &image, const QRectF &sr, Qt::ImageConversionFlags flags = Qt::AutoColor);
-    void drawImage(const QPoint &p, const QImage &image, const QRect &sr, Qt::ImageConversionFlags flags = Qt::AutoColor);
     void drawImage(const QRectF &r, const QImage &image);
     void drawImage(const QRect &r, const QImage &image);
     void drawImage(const QPointF &p, const QImage &image);
     void drawImage(const QPoint &p, const QImage &image);
-    void drawImage(int x, int y, const QImage &image, int sx = 0, int sy = 0, int sw = -1, int sh = -1, Qt::ImageConversionFlags flags = Qt::AutoColor);
+    void drawImage(int x, int y, const QImage &image, int sx = 0, int sy = 0, int sw = -1, int sh = -1, Qt::ImageConversionFlags flags = Qt::ImageConversionFlag::AutoColor);
     void drawText(const QPoint &p, const QString &s);
     void drawText(int x, int y, int width, int height, int flags, const QString &text, QRect *boundingRect /Out/ = 0);
     void drawText(int x, int y, const QString &s);
@@ -517,30 +532,7 @@ public:
     };
 
     typedef QFlags<QPainter::PixmapFragmentHint> PixmapFragmentHints;
-    void drawPixmapFragments(SIP_PYLIST fragments /TypeHint="List[QPainter.PixmapFragment]"/, const QPixmap &pixmap, QFlags<QPainter::PixmapFragmentHint> hints = 0);
-%MethodCode
-        // Allocate temporary storage for the C++ conversions.
-        Py_ssize_t numFragments = PyList_Size(a0);
-        QPainter::PixmapFragment *fragments = new QPainter::PixmapFragment[numFragments];
-        
-        // Convert the fragments.
-        for (Py_ssize_t i = 0; i < numFragments; ++i)
-        {
-            void *cpp = sipForceConvertToType(PyList_GetItem(a0, i), sipType_QPainter_PixmapFragment, NULL, SIP_NO_CONVERTORS, NULL, &sipIsErr);
-        
-            fragments[i] = *reinterpret_cast<QPainter::PixmapFragment *>(cpp);
-        }
-        
-        if (!sipIsErr)
-        {
-            Py_BEGIN_ALLOW_THREADS
-            sipCpp->drawPixmapFragments(fragments, numFragments, *a1, *a2);
-            Py_END_ALLOW_THREADS
-        }
-        
-        delete[] fragments;
-%End
-
+    void drawPixmapFragments(const QPainter::PixmapFragment *fragments /Array/, int fragmentCount /ArraySize/, const QPixmap &pixmap, QFlags<QPainter::PixmapFragmentHint> hints = 0);
     void drawStaticText(const QPointF &topLeftPosition, const QStaticText &staticText);
     void drawStaticText(const QPoint &p, const QStaticText &staticText);
     void drawStaticText(int x, int y, const QStaticText &staticText);
@@ -548,6 +540,19 @@ public:
 %If (PyQt_RawFont)
     void drawGlyphRun(const QPointF &position, const QGlyphRun &glyphRun);
 %End
+%If (Qt_5_12_0 -)
+    void fillRect(int x, int y, int w, int h, QGradient::Preset preset);
+%End
+%If (Qt_5_12_0 -)
+    void fillRect(const QRect &r, QGradient::Preset preset);
+%End
+%If (Qt_5_12_0 -)
+    void fillRect(const QRectF &r, QGradient::Preset preset);
+%End
+    void drawImage(const QRectF &targetRect, const QImage &image, const QRectF &sourceRect, Qt::ImageConversionFlags flags = Qt::ImageConversionFlag::AutoColor);
+    void drawImage(const QRect &targetRect, const QImage &image, const QRect &sourceRect, Qt::ImageConversionFlags flags = Qt::ImageConversionFlag::AutoColor);
+    void drawImage(const QPointF &p, const QImage &image, const QRectF &sr, Qt::ImageConversionFlags flags = Qt::ImageConversionFlag::AutoColor);
+    void drawImage(const QPoint &p, const QImage &image, const QRect &sr, Qt::ImageConversionFlags flags = Qt::ImageConversionFlag::AutoColor);
 
 private:
     QPainter(const QPainter &);

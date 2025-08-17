@@ -2,7 +2,7 @@
 //
 // This file is part of the QtLocation Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_5_0 -)
 
-class QGeoCodingManager : QObject
+class QGeoCodingManager : public QObject /NoDefaultCtors/
 {
 %TypeHeaderCode
 #include <qgeocodingmanager.h>
@@ -41,9 +41,6 @@ public:
 signals:
     void finished(QGeoCodeReply *reply);
     void error(QGeoCodeReply *reply, QGeoCodeReply::Error error, QString errorString = QString());
-
-private:
-    QGeoCodingManager(const QGeoCodingManager &);
 };
 
 %End

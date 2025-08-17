@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QMdiArea : QAbstractScrollArea
+class QMdiArea : public QAbstractScrollArea
 {
 %TypeHeaderCode
 #include <qmdiarea.h>
@@ -122,9 +122,6 @@ public:
     bool tabsClosable() const;
     void setTabsMovable(bool movable);
     bool tabsMovable() const;
-
-private:
-    QMdiArea(const QMdiArea &);
 };
 
 QFlags<QMdiArea::AreaOption> operator|(QMdiArea::AreaOption f1, QFlags<QMdiArea::AreaOption> f2);

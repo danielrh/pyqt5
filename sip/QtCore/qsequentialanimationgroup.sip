@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QSequentialAnimationGroup : QAnimationGroup
+class QSequentialAnimationGroup : public QAnimationGroup
 {
 %TypeHeaderCode
 #include <qsequentialanimationgroup.h>
@@ -42,7 +42,4 @@ protected:
     virtual void updateCurrentTime(int);
     virtual void updateState(QAbstractAnimation::State newState, QAbstractAnimation::State oldState);
     virtual void updateDirection(QAbstractAnimation::Direction direction);
-
-private:
-    QSequentialAnimationGroup(const QSequentialAnimationGroup &);
 };

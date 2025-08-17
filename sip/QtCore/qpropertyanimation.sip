@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QPropertyAnimation : QVariantAnimation
+class QPropertyAnimation : public QVariantAnimation
 {
 %TypeHeaderCode
 #include <qpropertyanimation.h>
@@ -39,7 +39,4 @@ protected:
     virtual bool event(QEvent *event);
     virtual void updateCurrentValue(const QVariant &value);
     virtual void updateState(QAbstractAnimation::State newState, QAbstractAnimation::State oldState);
-
-private:
-    QPropertyAnimation(const QPropertyAnimation &);
 };

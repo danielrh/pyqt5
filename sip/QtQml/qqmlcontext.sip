@@ -2,7 +2,7 @@
 //
 // This file is part of the QtQml Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QQmlContext : QObject
+class QQmlContext : public QObject
 {
 %TypeHeaderCode
 #include <qqmlcontext.h>
@@ -42,7 +42,20 @@ public:
     QUrl resolvedUrl(const QUrl &);
     void setBaseUrl(const QUrl &);
     QUrl baseUrl() const;
+%If (Qt_5_11_0 -)
 
-private:
-    QQmlContext(const QQmlContext &);
+    struct PropertyPair
+    {
+%TypeHeaderCode
+#include <qqmlcontext.h>
+%End
+
+        QString name;
+        QVariant value;
+    };
+
+%End
+%If (Qt_5_11_0 -)
+    void setContextProperties(const QVector<QQmlContext::PropertyPair> &properties);
+%End
 };

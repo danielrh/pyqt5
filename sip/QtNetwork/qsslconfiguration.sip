@@ -2,7 +2,7 @@
 //
 // This file is part of the QtNetwork Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -132,6 +132,30 @@ public:
 %End
 %If (Qt_5_8_0 -)
     void setDiffieHellmanParameters(const QSslDiffieHellmanParameters &dhparams);
+%End
+%If (Qt_5_11_0 -)
+    QMap<QByteArray, QVariant> backendConfiguration() const;
+%End
+%If (Qt_5_11_0 -)
+    void setBackendConfigurationOption(const QByteArray &name, const QVariant &value);
+%End
+%If (Qt_5_11_0 -)
+    void setBackendConfiguration(const QMap<QByteArray, QVariant> &backendConfiguration = QMap<QByteArray, QVariant>());
+%End
+%If (Qt_5_13_0 -)
+    void setOcspStaplingEnabled(bool enable);
+%End
+%If (Qt_5_13_0 -)
+    bool ocspStaplingEnabled() const;
+%End
+%If (Qt_5_15_0 -)
+    void addCaCertificate(const QSslCertificate &certificate);
+%End
+%If (Qt_5_15_0 -)
+    bool addCaCertificates(const QString &path, QSsl::EncodingFormat format = QSsl::Pem, QSslCertificate::PatternSyntax syntax = QSslCertificate::PatternSyntax::FixedString);
+%End
+%If (Qt_5_15_0 -)
+    void addCaCertificates(const QList<QSslCertificate> &certificates);
 %End
 };
 

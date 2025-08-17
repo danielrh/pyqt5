@@ -4,7 +4,7 @@
 // internal code.  The alternative would be to reverse engineer other internal
 // data structures which would be even more fragile.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -108,6 +108,9 @@ public:
     QMetaEnumBuilder() : _mobj(0), _index(0) {}
 
     void setIsFlag(bool value);
+#if QT_VERSION >= 0x050a00
+    void setIsScoped(bool value);
+#endif
     int addKey(const QByteArray &name, int value);
 
 private:

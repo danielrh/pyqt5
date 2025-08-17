@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QScrollBar : QAbstractSlider
+class QScrollBar : public QAbstractSlider
 {
 %TypeHeaderCode
 #include <qscrollbar.h>
@@ -43,7 +43,4 @@ protected:
     virtual void contextMenuEvent(QContextMenuEvent *);
     virtual void wheelEvent(QWheelEvent *);
     virtual void sliderChange(QAbstractSlider::SliderChange change);
-
-private:
-    QScrollBar(const QScrollBar &);
 };

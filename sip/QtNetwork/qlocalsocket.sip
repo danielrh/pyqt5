@@ -2,7 +2,7 @@
 //
 // This file is part of the QtNetwork Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QLocalSocket : QIODevice
+class QLocalSocket : public QIODevice
 {
 %TypeHeaderCode
 #include <qlocalsocket.h>
@@ -88,6 +88,9 @@ signals:
     void connected();
     void disconnected();
     void error(QLocalSocket::LocalSocketError socketError);
+%If (Qt_5_15_0 -)
+    void errorOccurred(QLocalSocket::LocalSocketError socketError);
+%End
     void stateChanged(QLocalSocket::LocalSocketState socketState);
 
 protected:
@@ -130,7 +133,4 @@ protected:
 %End
 
     virtual qint64 writeData(const char * /Array/, qint64 /ArraySize/) /ReleaseGIL/;
-
-private:
-    QLocalSocket(const QLocalSocket &);
 };

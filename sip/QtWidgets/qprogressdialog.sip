@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QProgressDialog : QDialog
+class QProgressDialog : public QDialog
 {
 %TypeHeaderCode
 #include <qprogressdialog.h>
@@ -82,7 +82,4 @@ public:
             sipError = sipBadCallableArg(0, a0);
         }
 %End
-
-private:
-    QProgressDialog(const QProgressDialog &);
 };

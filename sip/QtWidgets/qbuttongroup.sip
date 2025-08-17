@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QButtonGroup : QObject
+class QButtonGroup : public QObject
 {
 %TypeHeaderCode
 #include <qbuttongroup.h>
@@ -53,7 +53,16 @@ signals:
 %If (Qt_5_2_0 -)
     void buttonToggled(int, bool);
 %End
-
-private:
-    QButtonGroup(const QButtonGroup &);
+%If (Qt_5_15_0 -)
+    void idClicked(int);
+%End
+%If (Qt_5_15_0 -)
+    void idPressed(int);
+%End
+%If (Qt_5_15_0 -)
+    void idReleased(int);
+%End
+%If (Qt_5_15_0 -)
+    void idToggled(int, bool);
+%End
 };

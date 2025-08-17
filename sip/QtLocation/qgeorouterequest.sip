@@ -2,7 +2,7 @@
 //
 // This file is part of the QtLocation Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -117,6 +117,24 @@ public:
     QGeoRouteRequest::SegmentDetail segmentDetail() const;
     void setManeuverDetail(QGeoRouteRequest::ManeuverDetail maneuverDetail);
     QGeoRouteRequest::ManeuverDetail maneuverDetail() const;
+%If (Qt_5_11_0 -)
+    void setWaypointsMetadata(const QList<QVariantMap> &waypointMetadata);
+%End
+%If (Qt_5_11_0 -)
+    QList<QVariantMap> waypointsMetadata() const;
+%End
+%If (Qt_5_11_0 -)
+    void setExtraParameters(const QVariantMap &extraParameters);
+%End
+%If (Qt_5_11_0 -)
+    QVariantMap extraParameters() const;
+%End
+%If (Qt_5_13_0 -)
+    void setDepartureTime(const QDateTime &departureTime);
+%End
+%If (Qt_5_13_0 -)
+    QDateTime departureTime() const;
+%End
 };
 
 %End

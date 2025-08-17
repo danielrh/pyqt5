@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -23,7 +23,7 @@
 %If (Qt_5_4_0 -)
 %If (PyQt_OpenGL)
 
-class QOpenGLWidget : QWidget
+class QOpenGLWidget : public QWidget
 {
 %TypeHeaderCode
 #include <qopenglwidget.h>
@@ -79,9 +79,6 @@ public:
 %If (Qt_5_10_0 -)
     void setTextureFormat(GLenum texFormat);
 %End
-
-private:
-    QOpenGLWidget(const QOpenGLWidget &);
 };
 
 %End

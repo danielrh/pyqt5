@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QPlainTextEdit : QAbstractScrollArea
+class QPlainTextEdit : public QAbstractScrollArea
 {
 %TypeHeaderCode
 #include <qplaintextedit.h>
@@ -178,6 +178,9 @@ public:
 %If (Qt_5_3_0 -)
     bool find(const QRegExp &exp, QTextDocument::FindFlags options = QTextDocument::FindFlags());
 %End
+%If (Qt_5_13_0 -)
+    bool find(const QRegularExpression &exp, QTextDocument::FindFlags options = QTextDocument::FindFlags());
+%End
 %If (Qt_5_3_0 -)
     QVariant inputMethodQuery(Qt::InputMethodQuery query, QVariant argument) const;
 %End
@@ -187,12 +190,9 @@ public:
 %If (Qt_5_10_0 -)
     void setTabStopDistance(qreal distance);
 %End
-
-private:
-    QPlainTextEdit(const QPlainTextEdit &);
 };
 
-class QPlainTextDocumentLayout : QAbstractTextDocumentLayout
+class QPlainTextDocumentLayout : public QAbstractTextDocumentLayout
 {
 %TypeHeaderCode
 #include <qplaintextedit.h>

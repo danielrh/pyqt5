@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QTreeView : QAbstractItemView
+class QTreeView : public QAbstractItemView
 {
 %TypeHeaderCode
 #include <qtreeview.h>
@@ -157,6 +157,8 @@ public:
     void resetIndentation();
 %End
 
-private:
-    QTreeView(const QTreeView &);
+public slots:
+%If (Qt_5_13_0 -)
+    void expandRecursively(const QModelIndex &index, int depth = -1);
+%End
 };

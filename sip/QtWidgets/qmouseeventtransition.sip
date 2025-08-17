@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QMouseEventTransition : QEventTransition
+class QMouseEventTransition : public QEventTransition
 {
 %TypeHeaderCode
 #include <qmouseeventtransition.h>
@@ -40,7 +40,4 @@ public:
 protected:
     virtual void onTransition(QEvent *event);
     virtual bool eventTest(QEvent *event);
-
-private:
-    QMouseEventTransition(const QMouseEventTransition &);
 };

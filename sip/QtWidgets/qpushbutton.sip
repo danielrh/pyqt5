@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QPushButton : QAbstractButton
+class QPushButton : public QAbstractButton
 {
 %TypeHeaderCode
 #include <qpushbutton.h>
@@ -52,11 +52,13 @@ protected:
     virtual void keyPressEvent(QKeyEvent *);
     virtual void focusInEvent(QFocusEvent *);
     virtual void focusOutEvent(QFocusEvent *);
+%If (Qt_5_15_0 -)
+    virtual bool hitButton(const QPoint &pos) const;
+%End
 // Protected platform specific methods.
+%If (- Qt_5_15_0)
 %If (WS_MACX)
 bool hitButton(const QPoint &pos) const;
 %End
-
-private:
-    QPushButton(const QPushButton &);
+%End
 };

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QWizard : QDialog
+class QWizard : public QDialog
 {
 %TypeHeaderCode
 #include <qwizard.h>
@@ -158,13 +158,15 @@ signals:
     void pageAdded(int id);
     void pageRemoved(int id);
 
-private:
-    QWizard(const QWizard &);
+public:
+%If (Qt_5_15_0 -)
+    QList<int> visitedIds() const;
+%End
 };
 
 QFlags<QWizard::WizardOption> operator|(QWizard::WizardOption f1, QFlags<QWizard::WizardOption> f2);
 
-class QWizardPage : QWidget
+class QWizardPage : public QWidget
 {
 %TypeHeaderCode
 #include <qwizard.h>
@@ -237,7 +239,4 @@ protected:
 %End
 
     QWizard *wizard() const;
-
-private:
-    QWizardPage(const QWizardPage &);
 };

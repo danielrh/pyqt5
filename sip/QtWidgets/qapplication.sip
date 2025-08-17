@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -30,7 +30,7 @@ QApplication *qApp {
 };
 typedef QList<QWidget *> QWidgetList;
 
-class QApplication : QGuiApplication
+class QApplication : public QGuiApplication
 {
 %TypeHeaderCode
 #include <qapplication.h>
@@ -228,20 +228,7 @@ public:
 
     virtual ~QApplication() /ReleaseGIL/;
 %MethodCode
-        // Make sure all top level widgets are not owned by Python and so won't be
-        // destroyed by the garbage collector after QApplication is destroyed.  Note
-        // that it could still mean that widgets outlive the QApplication (which is
-        // probably not good).  However experimentation shows that deleting top level
-        // widgets in the wrong order can cause crashes (so we don't try and do that).
-        QWidgetList tlw = QApplication::topLevelWidgets();
-        
-        for (int i = 0; i < tlw.count(); ++i)
-        {
-            PyObject *sw = sipGetPyObject(tlw.at(i), sipType_QWidget);
-        
-            if (sw)
-                sipTransferTo(sw, 0);
-        }
+        pyqt5_qtwidgets_cleanup_qobjects();
 %End
 
     static QStyle *style();
@@ -317,13 +304,13 @@ public slots:
 
 protected:
     virtual bool event(QEvent *);
-
-private:
-    QApplication(const QApplication &);
 };
 
 %ModuleHeaderCode
 // Imports from QtCore.
+typedef void (*pyqt5_qtwidgets_cleanup_qobjects_t)();
+extern pyqt5_qtwidgets_cleanup_qobjects_t pyqt5_qtwidgets_cleanup_qobjects;
+
 typedef char **(*pyqt5_qtwidgets_from_argv_list_t)(PyObject *, int &);
 extern pyqt5_qtwidgets_from_argv_list_t pyqt5_qtwidgets_from_argv_list;
 
@@ -346,6 +333,7 @@ extern pyqt5_qtwidgets_update_argv_list_t pyqt5_qtwidgets_update_argv_list;
 #include "qpywidgets_api.h"
 
 // Imports from QtCore.
+pyqt5_qtwidgets_cleanup_qobjects_t pyqt5_qtwidgets_cleanup_qobjects;
 pyqt5_qtwidgets_from_argv_list_t pyqt5_qtwidgets_from_argv_list;
 pyqt5_qtwidgets_get_connection_parts_t pyqt5_qtwidgets_get_connection_parts;
 pyqt5_qtwidgets_get_signal_signature_t pyqt5_qtwidgets_get_signal_signature;
@@ -354,6 +342,9 @@ pyqt5_qtwidgets_update_argv_list_t pyqt5_qtwidgets_update_argv_list;
 
 %PostInitialisationCode
 // Imports from QtCore.
+pyqt5_qtwidgets_cleanup_qobjects = (pyqt5_qtwidgets_cleanup_qobjects_t)sipImportSymbol("pyqt5_cleanup_qobjects");
+Q_ASSERT(pyqt5_qtwidgets_cleanup_qobjects);
+
 pyqt5_qtwidgets_from_argv_list = (pyqt5_qtwidgets_from_argv_list_t)sipImportSymbol("pyqt5_from_argv_list");
 Q_ASSERT(pyqt5_qtwidgets_from_argv_list);
 

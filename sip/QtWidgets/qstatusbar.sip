@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QStatusBar : QWidget
+class QStatusBar : public QWidget
 {
 %TypeHeaderCode
 #include <qstatusbar.h>
@@ -52,7 +52,4 @@ protected:
     void hideOrShow();
     virtual bool event(QEvent *);
     virtual void showEvent(QShowEvent *);
-
-private:
-    QStatusBar(const QStatusBar &);
 };

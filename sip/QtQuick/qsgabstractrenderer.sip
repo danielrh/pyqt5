@@ -2,7 +2,7 @@
 //
 // This file is part of the QtQuick Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_4_0 -)
 
-class QSGAbstractRenderer : QObject /NoDefaultCtors/
+class QSGAbstractRenderer : public QObject /NoDefaultCtors/
 {
 %TypeHeaderCode
 #include <qsgabstractrenderer.h>
@@ -37,6 +37,17 @@ public:
     };
 
     typedef QFlags<QSGAbstractRenderer::ClearModeBit> ClearMode;
+%If (Qt_5_14_0 -)
+
+    enum MatrixTransformFlag
+    {
+        MatrixTransformFlipY,
+    };
+
+%End
+%If (Qt_5_14_0 -)
+    typedef QFlags<QSGAbstractRenderer::MatrixTransformFlag> MatrixTransformFlags;
+%End
     virtual ~QSGAbstractRenderer();
     void setDeviceRect(const QRect &rect);
     void setDeviceRect(const QSize &size);
@@ -45,13 +56,16 @@ public:
     void setViewportRect(const QSize &size);
     QRect viewportRect() const;
     void setProjectionMatrixToRect(const QRectF &rect);
+%If (Qt_5_14_0 -)
+    void setProjectionMatrixToRect(const QRectF &rect, QSGAbstractRenderer::MatrixTransformFlags flags);
+%End
     void setProjectionMatrix(const QMatrix4x4 &matrix);
     QMatrix4x4 projectionMatrix() const;
     void setClearColor(const QColor &color);
     QColor clearColor() const;
     void setClearMode(QSGAbstractRenderer::ClearMode mode);
     QSGAbstractRenderer::ClearMode clearMode() const;
-    virtual void renderScene(GLuint fboId = 0) = 0;
+    virtual void renderScene(uint fboId = 0) = 0;
 
 signals:
     void sceneGraphChanged();

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtPositioning Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -41,6 +41,12 @@ public:
     QGeoRectangle boundingBox() const;
     void setBoundingBox(const QGeoRectangle &box);
     bool isEmpty() const;
+%If (Qt_5_13_0 -)
+    QVariantMap extendedAttributes() const;
+%End
+%If (Qt_5_13_0 -)
+    void setExtendedAttributes(const QVariantMap &data);
+%End
 };
 
 %End

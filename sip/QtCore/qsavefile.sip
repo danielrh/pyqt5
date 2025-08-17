@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_1_0 -)
 
-class QSaveFile : QFileDevice
+class QSaveFile : public QFileDevice
 {
 %TypeHeaderCode
 #include <qsavefile.h>
@@ -46,7 +46,6 @@ protected:
 
 private:
     virtual void close();
-    QSaveFile(const QSaveFile &);
 };
 
 %End

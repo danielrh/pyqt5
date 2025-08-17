@@ -2,7 +2,7 @@
 //
 // This file is part of the QtNetwork Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -104,7 +104,7 @@ public:
     QList<QByteArray> values() const;
 };
 
-class QDnsLookup : QObject
+class QDnsLookup : public QObject
 {
 %TypeHeaderCode
 #include <qdnslookup.h>
@@ -164,7 +164,7 @@ public slots:
 signals:
     void finished();
     void nameChanged(const QString &name);
-    void typeChanged(QDnsLookup::Type type);
+    void typeChanged(QDnsLookup::Type type /ScopesStripped=1/);
 
 public:
 %If (Qt_5_3_0 -)

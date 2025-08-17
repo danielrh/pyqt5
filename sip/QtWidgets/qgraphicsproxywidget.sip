@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QGraphicsProxyWidget : QGraphicsWidget
+class QGraphicsProxyWidget : public QGraphicsWidget
 {
 %TypeHeaderCode
 #include <qgraphicsproxywidget.h>
@@ -85,7 +85,4 @@ protected:
     QGraphicsProxyWidget *newProxyWidget(const QWidget *) /Factory/;
     virtual QVariant inputMethodQuery(Qt::InputMethodQuery query) const;
     virtual void inputMethodEvent(QInputMethodEvent *event);
-
-private:
-    QGraphicsProxyWidget(const QGraphicsProxyWidget &);
 };

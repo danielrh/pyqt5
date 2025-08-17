@@ -2,7 +2,7 @@
 //
 // This file is part of the QtSvg Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QSvgWidget : QWidget
+class QSvgWidget : public QWidget
 {
 %TypeHeaderCode
 #include <qsvgwidget.h>
@@ -39,7 +39,4 @@ public slots:
 
 protected:
     virtual void paintEvent(QPaintEvent *event);
-
-private:
-    QSvgWidget(const QSvgWidget &);
 };

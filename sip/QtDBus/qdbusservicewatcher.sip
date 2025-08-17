@@ -2,7 +2,7 @@
 //
 // This file is part of the QtDBus Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QDBusServiceWatcher : QObject
+class QDBusServiceWatcher : public QObject
 {
 %TypeHeaderCode
 #include <qdbusservicewatcher.h>
@@ -51,9 +51,6 @@ signals:
     void serviceRegistered(const QString &service);
     void serviceUnregistered(const QString &service);
     void serviceOwnerChanged(const QString &service, const QString &oldOwner, const QString &newOwner);
-
-private:
-    QDBusServiceWatcher(const QDBusServiceWatcher &);
 };
 
 QFlags<QDBusServiceWatcher::WatchModeFlag> operator|(QDBusServiceWatcher::WatchModeFlag f1, QFlags<QDBusServiceWatcher::WatchModeFlag> f2);

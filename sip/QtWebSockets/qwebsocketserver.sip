@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWebSockets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_3_0 -)
 
-class QWebSocketServer : QObject
+class QWebSocketServer : public QObject
 {
 %TypeHeaderCode
 #include <qwebsocketserver.h>
@@ -39,7 +39,7 @@ public:
 
     QWebSocketServer(const QString &serverName, QWebSocketServer::SslMode secureMode, QObject *parent /TransferThis/ = 0);
     virtual ~QWebSocketServer();
-    bool listen(const QHostAddress &address = QHostAddress::Any, quint16 port = 0);
+    bool listen(const QHostAddress &address = QHostAddress::SpecialAddress::Any, quint16 port = 0);
     void close();
     bool isListening() const;
     void setMaxPendingConnections(int numConnections);
@@ -91,8 +91,19 @@ signals:
 %End
 %End
 
-private:
-    QWebSocketServer(const QWebSocketServer &);
+public:
+%If (Qt_5_12_0 -)
+    bool setNativeDescriptor(qintptr descriptor);
+%End
+%If (Qt_5_12_0 -)
+    qintptr nativeDescriptor() const;
+%End
+%If (Qt_5_14_0 -)
+    void setHandshakeTimeout(int msec);
+%End
+%If (Qt_5_14_0 -)
+    int handshakeTimeoutMS() const;
+%End
 };
 
 %End

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtNetwork Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QNetworkAccessManager : QObject
+class QNetworkAccessManager : public QObject
 {
 %TypeHeaderCode
 #include <qnetworkaccessmanager.h>
@@ -109,6 +109,11 @@ public:
     void connectToHostEncrypted(const QString &hostName, quint16 port = 443, const QSslConfiguration &sslConfiguration = QSslConfiguration::defaultConfiguration());
 %End
 %End
+%If (Qt_5_13_0 -)
+%If (PyQt_SSL)
+    void connectToHostEncrypted(const QString &hostName, quint16 port, const QSslConfiguration &sslConfiguration, const QString &peerName);
+%End
+%End
 %If (Qt_5_2_0 -)
     void connectToHost(const QString &hostName, quint16 port = 80);
 %End
@@ -145,5 +150,17 @@ public:
 %End
 %If (Qt_5_10_0 -)
     bool isStrictTransportSecurityStoreEnabled() const;
+%End
+%If (Qt_5_14_0 -)
+    bool autoDeleteReplies() const;
+%End
+%If (Qt_5_14_0 -)
+    void setAutoDeleteReplies(bool autoDelete);
+%End
+%If (Qt_5_15_0 -)
+    int transferTimeout() const;
+%End
+%If (Qt_5_15_0 -)
+    void setTransferTimeout(int timeout = QNetworkRequest::TransferTimeoutConstant::DefaultTransferTimeoutConstant);
 %End
 };

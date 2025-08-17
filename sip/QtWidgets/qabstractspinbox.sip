@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QAbstractSpinBox : QWidget
+class QAbstractSpinBox : public QWidget
 {
 %TypeHeaderCode
 #include <qabstractspinbox.h>
@@ -119,9 +119,15 @@ public:
 %If (Qt_5_3_0 -)
     bool isGroupSeparatorShown() const;
 %End
+%If (Qt_5_12_0 -)
 
-private:
-    QAbstractSpinBox(const QAbstractSpinBox &);
+    enum StepType
+    {
+        DefaultStepType,
+        AdaptiveDecimalStepType,
+    };
+
+%End
 };
 
 QFlags<QAbstractSpinBox::StepEnabledFlag> operator|(QAbstractSpinBox::StepEnabledFlag f1, QFlags<QAbstractSpinBox::StepEnabledFlag> f2);

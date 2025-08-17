@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -172,6 +172,75 @@ public:
         ListNumberSuffix,
         FontStretch,
         FontLetterSpacingType,
+%If (Qt_5_12_0 -)
+        HeadingLevel,
+%End
+%If (Qt_5_12_0 -)
+        ImageQuality,
+%End
+%If (Qt_5_13_0 -)
+        FontFamilies,
+%End
+%If (Qt_5_13_0 -)
+        FontStyleName,
+%End
+%If (Qt_5_14_0 -)
+        BlockQuoteLevel,
+%End
+%If (Qt_5_14_0 -)
+        BlockCodeLanguage,
+%End
+%If (Qt_5_14_0 -)
+        BlockCodeFence,
+%End
+%If (Qt_5_14_0 -)
+        BlockMarker,
+%End
+%If (Qt_5_14_0 -)
+        TableBorderCollapse,
+%End
+%If (Qt_5_14_0 -)
+        TableCellTopBorder,
+%End
+%If (Qt_5_14_0 -)
+        TableCellBottomBorder,
+%End
+%If (Qt_5_14_0 -)
+        TableCellLeftBorder,
+%End
+%If (Qt_5_14_0 -)
+        TableCellRightBorder,
+%End
+%If (Qt_5_14_0 -)
+        TableCellTopBorderStyle,
+%End
+%If (Qt_5_14_0 -)
+        TableCellBottomBorderStyle,
+%End
+%If (Qt_5_14_0 -)
+        TableCellLeftBorderStyle,
+%End
+%If (Qt_5_14_0 -)
+        TableCellRightBorderStyle,
+%End
+%If (Qt_5_14_0 -)
+        TableCellTopBorderBrush,
+%End
+%If (Qt_5_14_0 -)
+        TableCellBottomBorderBrush,
+%End
+%If (Qt_5_14_0 -)
+        TableCellLeftBorderBrush,
+%End
+%If (Qt_5_14_0 -)
+        TableCellRightBorderBrush,
+%End
+%If (Qt_5_14_0 -)
+        ImageTitle,
+%End
+%If (Qt_5_14_0 -)
+        ImageAltText,
+%End
         UserProperty,
     };
 
@@ -243,7 +312,7 @@ public:
 QDataStream &operator<<(QDataStream &, const QTextFormat & /Constrained/) /ReleaseGIL/;
 QDataStream &operator>>(QDataStream &, QTextFormat & /Constrained/) /ReleaseGIL/;
 
-class QTextCharFormat : QTextFormat
+class QTextCharFormat : public QTextFormat
 {
 %TypeHeaderCode
 #include <qtextformat.h>
@@ -344,9 +413,21 @@ public:
 %If (Qt_5_3_0 -)
     void setFont(const QFont &font, QTextCharFormat::FontPropertiesInheritanceBehavior behavior);
 %End
+%If (Qt_5_13_0 -)
+    void setFontFamilies(const QStringList &families);
+%End
+%If (Qt_5_13_0 -)
+    QVariant fontFamilies() const;
+%End
+%If (Qt_5_13_0 -)
+    void setFontStyleName(const QString &styleName);
+%End
+%If (Qt_5_13_0 -)
+    QVariant fontStyleName() const;
+%End
 };
 
-class QTextBlockFormat : QTextFormat
+class QTextBlockFormat : public QTextFormat
 {
 %TypeHeaderCode
 #include <qtextformat.h>
@@ -386,12 +467,34 @@ public:
     };
 
     void setLineHeight(qreal height, int heightType);
-    qreal lineHeight(qreal scriptLineHeight, qreal scaling) const [qreal (qreal scriptLineHeight, qreal scaling = 1.0e+0)];
     qreal lineHeight() const;
+    qreal lineHeight(qreal scriptLineHeight, qreal scaling = 1.) const;
     int lineHeightType() const;
+%If (Qt_5_12_0 -)
+    void setHeadingLevel(int alevel);
+%End
+%If (Qt_5_12_0 -)
+    int headingLevel() const;
+%End
+%If (Qt_5_14_0 -)
+
+    enum class MarkerType
+    {
+        NoMarker,
+        Unchecked,
+        Checked,
+    };
+
+%End
+%If (Qt_5_14_0 -)
+    void setMarker(QTextBlockFormat::MarkerType marker);
+%End
+%If (Qt_5_14_0 -)
+    QTextBlockFormat::MarkerType marker() const;
+%End
 };
 
-class QTextListFormat : QTextFormat
+class QTextListFormat : public QTextFormat
 {
 %TypeHeaderCode
 #include <qtextformat.h>
@@ -423,7 +526,7 @@ public:
     void setNumberSuffix(const QString &ns);
 };
 
-class QTextImageFormat : QTextCharFormat
+class QTextImageFormat : public QTextCharFormat
 {
 %TypeHeaderCode
 #include <qtextformat.h>
@@ -435,12 +538,18 @@ public:
     QString name() const;
     qreal width() const;
     qreal height() const;
+%If (Qt_5_12_0 -)
+    int quality() const;
+%End
     void setName(const QString &aname);
     void setWidth(qreal awidth);
     void setHeight(qreal aheight);
+%If (Qt_5_12_0 -)
+    void setQuality(int quality = 100);
+%End
 };
 
-class QTextFrameFormat : QTextFormat
+class QTextFrameFormat : public QTextFormat
 {
 %TypeHeaderCode
 #include <qtextformat.h>
@@ -503,7 +612,7 @@ public:
     void setRightMargin(qreal amargin);
 };
 
-class QTextTableFormat : QTextFrameFormat
+class QTextTableFormat : public QTextFrameFormat
 {
 %TypeHeaderCode
 #include <qtextformat.h>
@@ -525,11 +634,17 @@ public:
     void setAlignment(Qt::Alignment aalignment);
     void setHeaderRowCount(int count);
     int headerRowCount() const;
+%If (Qt_5_14_0 -)
+    void setBorderCollapse(bool borderCollapse);
+%End
+%If (Qt_5_14_0 -)
+    bool borderCollapse() const;
+%End
 };
 
 QFlags<QTextFormat::PageBreakFlag> operator|(QTextFormat::PageBreakFlag f1, QFlags<QTextFormat::PageBreakFlag> f2);
 
-class QTextTableCellFormat : QTextCharFormat
+class QTextTableCellFormat : public QTextCharFormat
 {
 %TypeHeaderCode
 #include <qtextformat.h>
@@ -547,4 +662,85 @@ public:
     void setRightPadding(qreal padding);
     qreal rightPadding() const;
     void setPadding(qreal padding);
+%If (Qt_5_14_0 -)
+    void setTopBorder(qreal width);
+%End
+%If (Qt_5_14_0 -)
+    qreal topBorder() const;
+%End
+%If (Qt_5_14_0 -)
+    void setBottomBorder(qreal width);
+%End
+%If (Qt_5_14_0 -)
+    qreal bottomBorder() const;
+%End
+%If (Qt_5_14_0 -)
+    void setLeftBorder(qreal width);
+%End
+%If (Qt_5_14_0 -)
+    qreal leftBorder() const;
+%End
+%If (Qt_5_14_0 -)
+    void setRightBorder(qreal width);
+%End
+%If (Qt_5_14_0 -)
+    qreal rightBorder() const;
+%End
+%If (Qt_5_14_0 -)
+    void setBorder(qreal width);
+%End
+%If (Qt_5_14_0 -)
+    void setTopBorderStyle(QTextFrameFormat::BorderStyle style);
+%End
+%If (Qt_5_14_0 -)
+    QTextFrameFormat::BorderStyle topBorderStyle() const;
+%End
+%If (Qt_5_14_0 -)
+    void setBottomBorderStyle(QTextFrameFormat::BorderStyle style);
+%End
+%If (Qt_5_14_0 -)
+    QTextFrameFormat::BorderStyle bottomBorderStyle() const;
+%End
+%If (Qt_5_14_0 -)
+    void setLeftBorderStyle(QTextFrameFormat::BorderStyle style);
+%End
+%If (Qt_5_14_0 -)
+    QTextFrameFormat::BorderStyle leftBorderStyle() const;
+%End
+%If (Qt_5_14_0 -)
+    void setRightBorderStyle(QTextFrameFormat::BorderStyle style);
+%End
+%If (Qt_5_14_0 -)
+    QTextFrameFormat::BorderStyle rightBorderStyle() const;
+%End
+%If (Qt_5_14_0 -)
+    void setBorderStyle(QTextFrameFormat::BorderStyle style);
+%End
+%If (Qt_5_14_0 -)
+    void setTopBorderBrush(const QBrush &brush);
+%End
+%If (Qt_5_14_0 -)
+    QBrush topBorderBrush() const;
+%End
+%If (Qt_5_14_0 -)
+    void setBottomBorderBrush(const QBrush &brush);
+%End
+%If (Qt_5_14_0 -)
+    QBrush bottomBorderBrush() const;
+%End
+%If (Qt_5_14_0 -)
+    void setLeftBorderBrush(const QBrush &brush);
+%End
+%If (Qt_5_14_0 -)
+    QBrush leftBorderBrush() const;
+%End
+%If (Qt_5_14_0 -)
+    void setRightBorderBrush(const QBrush &brush);
+%End
+%If (Qt_5_14_0 -)
+    QBrush rightBorderBrush() const;
+%End
+%If (Qt_5_14_0 -)
+    void setBorderBrush(const QBrush &brush);
+%End
 };

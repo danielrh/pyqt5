@@ -2,7 +2,7 @@
 //
 // This file is part of the QtNetwork Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QAbstractSocket : QIODevice
+class QAbstractSocket : public QIODevice
 {
 %TypeHeaderCode
 #include <qabstractsocket.h>
@@ -170,6 +170,9 @@ signals:
     void disconnected();
     void stateChanged(QAbstractSocket::SocketState);
     void error(QAbstractSocket::SocketError);
+%If (Qt_5_15_0 -)
+    void errorOccurred(QAbstractSocket::SocketError);
+%End
     void proxyAuthenticationRequired(const QNetworkProxy &proxy, QAuthenticator *authenticator);
 
 protected:
@@ -272,6 +275,9 @@ public:
 %If (Qt_5_3_0 -)
         ReceiveBufferSizeSocketOption,
 %End
+%If (Qt_5_11_0 -)
+        PathMtuSocketOption,
+%End
     };
 
     virtual void setSocketOption(QAbstractSocket::SocketOption option, const QVariant &value);
@@ -299,9 +305,12 @@ public:
     void setPauseMode(QAbstractSocket::PauseModes pauseMode);
     bool bind(const QHostAddress &address, quint16 port = 0, QAbstractSocket::BindMode mode = QAbstractSocket::DefaultForPlatform);
     bool bind(quint16 port = 0, QAbstractSocket::BindMode mode = QAbstractSocket::DefaultForPlatform);
-
-private:
-    QAbstractSocket(const QAbstractSocket &);
+%If (Qt_5_13_0 -)
+    QString protocolTag() const;
+%End
+%If (Qt_5_13_0 -)
+    void setProtocolTag(const QString &tag);
+%End
 };
 
 QFlags<QAbstractSocket::BindFlag> operator|(QAbstractSocket::BindFlag f1, QFlags<QAbstractSocket::BindFlag> f2);

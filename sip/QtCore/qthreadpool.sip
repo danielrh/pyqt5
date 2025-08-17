@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QThreadPool : QObject
+class QThreadPool : public QObject
 {
 %TypeHeaderCode
 #include <qthreadpool.h>
@@ -28,7 +28,7 @@ class QThreadPool : QObject
 
 public:
     QThreadPool(QObject *parent /TransferThis/ = 0);
-    virtual ~QThreadPool();
+    virtual ~QThreadPool() /ReleaseGIL/;
     static QThreadPool *globalInstance() /KeepReference/;
     void start(QRunnable *runnable /GetWrapper/, int priority = 0) /ReleaseGIL/;
 %MethodCode
@@ -41,6 +41,34 @@ public:
         Py_END_ALLOW_THREADS
 %End
 
+%If (Qt_5_15_0 -)
+    void start(SIP_PYCALLABLE functionToRun /TypeHint="Callable[[], None]"/, int priority = 0) /ReleaseGIL/;
+%MethodCode
+        Py_INCREF(a0);
+        
+        Py_BEGIN_ALLOW_THREADS
+        
+        sipCpp->start([a0]() {
+            SIP_BLOCK_THREADS
+        
+            PyObject *res;
+        
+            res = PyObject_CallObject(a0, NULL);
+        
+            Py_DECREF(a0);
+        
+            if (res)
+                Py_DECREF(res);
+            else
+                pyqt5_err_print();
+        
+            SIP_UNBLOCK_THREADS
+        }, a1);
+        
+        Py_END_ALLOW_THREADS
+%End
+
+%End
     bool tryStart(QRunnable *runnable /GetWrapper/) /ReleaseGIL/;
 %MethodCode
         // We have to handle the object ownership manually.
@@ -52,6 +80,34 @@ public:
         Py_END_ALLOW_THREADS
 %End
 
+%If (Qt_5_15_0 -)
+    bool tryStart(SIP_PYCALLABLE functionToRun /TypeHint="Callable[[], None]"/) /ReleaseGIL/;
+%MethodCode
+        Py_INCREF(a0);
+        
+        Py_BEGIN_ALLOW_THREADS
+        
+        sipRes = sipCpp->tryStart([a0]() {
+            SIP_BLOCK_THREADS
+        
+            PyObject *res;
+        
+            res = PyObject_CallObject(a0, NULL);
+        
+            Py_DECREF(a0);
+        
+            if (res)
+                Py_DECREF(res);
+            else
+                pyqt5_err_print();
+        
+            SIP_UNBLOCK_THREADS
+        });
+        
+        Py_END_ALLOW_THREADS
+%End
+
+%End
 %If (Qt_5_9_0 -)
     bool tryTake(QRunnable *runnable /GetWrapper/) /ReleaseGIL/;
 %MethodCode
@@ -84,5 +140,8 @@ public:
 %End
 %If (Qt_5_10_0 -)
     uint stackSize() const;
+%End
+%If (Qt_5_15_1 -)
+    bool contains(const QThread *thread) const;
 %End
 };

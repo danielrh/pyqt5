@@ -2,7 +2,7 @@
 //
 // This file is part of the _QOpenGLFunctions_ES2 Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_1_0 -)
 
-class QOpenGLFunctions_ES2 : QAbstractOpenGLFunctions
+class QOpenGLFunctions_ES2 : public QAbstractOpenGLFunctions
 {
 %TypeHeaderCode
 #include <qopenglfunctions_es2.h>
@@ -476,7 +476,7 @@ public:
         
         switch (a1)
         {
-        #if defined(GL_TEXTURE_SWIZZLE_RGBA) || defined(GL_TEXTURE_SWIZZLE_RGBA)
+        #if defined(GL_TEXTURE_SWIZZLE_RGBA) || defined(GL_TEXTURE_BORDER_COLOR)
         #if defined(GL_TEXTURE_SWIZZLE_RGBA)
         case GL_TEXTURE_SWIZZLE_RGBA:
         #endif
@@ -503,7 +503,7 @@ public:
         
         switch (a1)
         {
-        #if defined(GL_TEXTURE_SWIZZLE_RGBA) || defined(GL_TEXTURE_SWIZZLE_RGBA)
+        #if defined(GL_TEXTURE_SWIZZLE_RGBA) || defined(GL_TEXTURE_BORDER_COLOR)
         #if defined(GL_TEXTURE_SWIZZLE_RGBA)
         case GL_TEXTURE_SWIZZLE_RGBA:
         #endif
@@ -576,6 +576,49 @@ public:
     void glLinkProgram(GLuint program);
     void glPixelStorei(GLenum pname, GLint param);
     void glPolygonOffset(GLfloat factor, GLfloat units);
+    SIP_PYOBJECT glReadPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type) /TypeHint="Union[Tuple[float, ...], Tuple[int, ...]]"/;
+%MethodCode
+        int components;
+        
+        switch (a4)
+        {
+            case GL_RGB:
+            {
+                components = 3;
+                break;
+            }
+        
+            case GL_RGBA:
+            {
+                components = 4;
+                break;
+            }
+        
+            case GL_ALPHA:
+            {
+                components = 1;
+                break;
+            }
+        
+            default:
+                components = 0;
+        }
+        
+        Py_ssize_t length = components * a2 * a3;
+        
+        switch (a5)
+        {
+            // TODO: Implement array convertors for these formats.
+            case GL_UNSIGNED_SHORT_5_6_5:
+            case GL_UNSIGNED_SHORT_4_4_4_4:
+            case GL_UNSIGNED_SHORT_5_5_5_1:
+            case GL_UNSIGNED_BYTE:
+            default:
+                sipIsErr = 1;
+                PyErr_SetString(PyExc_ValueError, "pixel data format not supported");
+        }
+%End
+
     void glReleaseShaderCompiler();
     void glRenderbufferStorage(GLenum target, GLenum internalformat, GLsizei width, GLsizei height);
     void glSampleCoverage(GLclampf value, GLboolean invert);

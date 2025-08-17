@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QStyleHints : QObject
+class QStyleHints : public QObject
 {
 %TypeHeaderCode
 #include <qstylehints.h>
@@ -106,6 +106,32 @@ signals:
 public:
 %If (Qt_5_10_0 -)
     bool showShortcutsInContextMenus() const;
+%End
+%If (Qt_5_11_0 -)
+    int mouseQuickSelectionThreshold() const;
+%End
+
+signals:
+%If (Qt_5_11_0 -)
+    void mouseQuickSelectionThresholdChanged(int threshold);
+%End
+
+public:
+%If (Qt_5_13_0 -)
+    void setShowShortcutsInContextMenus(bool showShortcutsInContextMenus);
+%End
+
+signals:
+%If (Qt_5_13_0 -)
+    void showShortcutsInContextMenusChanged(bool);
+%End
+
+public:
+%If (Qt_5_14_0 -)
+    int mouseDoubleClickDistance() const;
+%End
+%If (Qt_5_14_0 -)
+    int touchDoubleTapDistance() const;
 %End
 
 private:

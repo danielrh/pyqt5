@@ -2,7 +2,7 @@
 //
 // This file is part of the QtSensors Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -45,7 +45,7 @@ typedef QList<qoutputrange> qoutputrangelist;
 %End
 %If (Qt_5_1_0 -)
 
-class QSensorReading : QObject /NoDefaultCtors/
+class QSensorReading : public QObject /NoDefaultCtors/
 {
 %TypeHeaderCode
 #include <qsensor.h>
@@ -57,9 +57,6 @@ public:
     void setTimestamp(quint64 timestamp);
     int valueCount() const;
     QVariant value(int index) const;
-
-private:
-    QSensorReading(const QSensorReading &);
 };
 
 %End
@@ -82,7 +79,7 @@ protected:
 %End
 %If (Qt_5_1_0 -)
 
-class QSensor : QObject
+class QSensor : public QObject
 {
 %TypeHeaderCode
 #include <qsensor.h>
@@ -257,15 +254,12 @@ signals:
     void alwaysOnChanged();
     void dataRateChanged();
     void skipDuplicatesChanged(bool skipDuplicates);
-    void axesOrientationModeChanged(QSensor::AxesOrientationMode axesOrientationMode);
+    void axesOrientationModeChanged(QSensor::AxesOrientationMode axesOrientationMode /ScopesStripped=1/);
     void currentOrientationChanged(int currentOrientation);
     void userOrientationChanged(int userOrientation);
     void maxBufferSizeChanged(int maxBufferSize);
     void efficientBufferSizeChanged(int efficientBufferSize);
     void bufferSizeChanged(int bufferSize);
-
-private:
-    QSensor(const QSensor &);
 };
 
 %End

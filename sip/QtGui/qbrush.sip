@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -123,12 +123,35 @@ class QGradient
 #include <qbrush.h>
 %End
 
+%ConvertToSubClassCode
+    switch (sipCpp->type())
+    {
+    case QGradient::ConicalGradient:
+        sipType = sipType_QConicalGradient;
+        break;
+    
+    case QGradient::LinearGradient:
+        sipType = sipType_QLinearGradient;
+        break;
+    
+    case QGradient::RadialGradient:
+        sipType = sipType_QRadialGradient;
+        break;
+    
+    default:
+        sipType = 0;
+    }
+%End
+
 public:
     enum CoordinateMode
     {
         LogicalMode,
         StretchToDeviceMode,
         ObjectBoundingMode,
+%If (Qt_5_12_0 -)
+        ObjectMode,
+%End
     };
 
     enum Type
@@ -146,7 +169,191 @@ public:
         RepeatSpread,
     };
 
+%If (Qt_5_12_0 -)
+
+    enum Preset
+    {
+        WarmFlame,
+        NightFade,
+        SpringWarmth,
+        JuicyPeach,
+        YoungPassion,
+        LadyLips,
+        SunnyMorning,
+        RainyAshville,
+        FrozenDreams,
+        WinterNeva,
+        DustyGrass,
+        TemptingAzure,
+        HeavyRain,
+        AmyCrisp,
+        MeanFruit,
+        DeepBlue,
+        RipeMalinka,
+        CloudyKnoxville,
+        MalibuBeach,
+        NewLife,
+        TrueSunset,
+        MorpheusDen,
+        RareWind,
+        NearMoon,
+        WildApple,
+        SaintPetersburg,
+        PlumPlate,
+        EverlastingSky,
+        HappyFisher,
+        Blessing,
+        SharpeyeEagle,
+        LadogaBottom,
+        LemonGate,
+        ItmeoBranding,
+        ZeusMiracle,
+        OldHat,
+        StarWine,
+        HappyAcid,
+        AwesomePine,
+        NewYork,
+        ShyRainbow,
+        MixedHopes,
+        FlyHigh,
+        StrongBliss,
+        FreshMilk,
+        SnowAgain,
+        FebruaryInk,
+        KindSteel,
+        SoftGrass,
+        GrownEarly,
+        SharpBlues,
+        ShadyWater,
+        DirtyBeauty,
+        GreatWhale,
+        TeenNotebook,
+        PoliteRumors,
+        SweetPeriod,
+        WideMatrix,
+        SoftCherish,
+        RedSalvation,
+        BurningSpring,
+        NightParty,
+        SkyGlider,
+        HeavenPeach,
+        PurpleDivision,
+        AquaSplash,
+        SpikyNaga,
+        LoveKiss,
+        CleanMirror,
+        PremiumDark,
+        ColdEvening,
+        CochitiLake,
+        SummerGames,
+        PassionateBed,
+        MountainRock,
+        DesertHump,
+        JungleDay,
+        PhoenixStart,
+        OctoberSilence,
+        FarawayRiver,
+        AlchemistLab,
+        OverSun,
+        PremiumWhite,
+        MarsParty,
+        EternalConstance,
+        JapanBlush,
+        SmilingRain,
+        CloudyApple,
+        BigMango,
+        HealthyWater,
+        AmourAmour,
+        RiskyConcrete,
+        StrongStick,
+        ViciousStance,
+        PaloAlto,
+        HappyMemories,
+        MidnightBloom,
+        Crystalline,
+        PartyBliss,
+        ConfidentCloud,
+        LeCocktail,
+        RiverCity,
+        FrozenBerry,
+        ChildCare,
+        FlyingLemon,
+        NewRetrowave,
+        HiddenJaguar,
+        AboveTheSky,
+        Nega,
+        DenseWater,
+        Seashore,
+        MarbleWall,
+        CheerfulCaramel,
+        NightSky,
+        MagicLake,
+        YoungGrass,
+        ColorfulPeach,
+        GentleCare,
+        PlumBath,
+        HappyUnicorn,
+        AfricanField,
+        SolidStone,
+        OrangeJuice,
+        GlassWater,
+        NorthMiracle,
+        FruitBlend,
+        MillenniumPine,
+        HighFlight,
+        MoleHall,
+        SpaceShift,
+        ForestInei,
+        RoyalGarden,
+        RichMetal,
+        JuicyCake,
+        SmartIndigo,
+        SandStrike,
+        NorseBeauty,
+        AquaGuidance,
+        SunVeggie,
+        SeaLord,
+        BlackSea,
+        GrassShampoo,
+        LandingAircraft,
+        WitchDance,
+        SleeplessNight,
+        AngelCare,
+        CrystalRiver,
+        SoftLipstick,
+        SaltMountain,
+        PerfectWhite,
+        FreshOasis,
+        StrictNovember,
+        MorningSalad,
+        DeepRelief,
+        SeaStrike,
+        NightCall,
+        SupremeSky,
+        LightBlue,
+        MindCrawl,
+        LilyMeadow,
+        SugarLollipop,
+        SweetDessert,
+        MagicRay,
+        TeenParty,
+        FrozenHeat,
+        GagarinView,
+        FabledSunset,
+        PerfectBlue,
+%If (Qt_5_14_0 -)
+        NumPresets,
+%End
+    };
+
+%End
     QGradient();
+%If (Qt_5_12_0 -)
+    QGradient(QGradient::Preset);
+%End
+%If (Qt_5_14_0 -)
+    ~QGradient();
+%End
     QGradient::Type type() const;
     QGradient::Spread spread() const;
     void setColorAt(qreal pos, const QColor &color);
@@ -159,7 +366,7 @@ public:
     void setCoordinateMode(QGradient::CoordinateMode mode);
 };
 
-class QLinearGradient : QGradient
+class QLinearGradient : public QGradient
 {
 %TypeHeaderCode
 #include <qbrush.h>
@@ -169,6 +376,9 @@ public:
     QLinearGradient();
     QLinearGradient(const QPointF &start, const QPointF &finalStop);
     QLinearGradient(qreal xStart, qreal yStart, qreal xFinalStop, qreal yFinalStop);
+%If (Qt_5_14_0 -)
+    ~QLinearGradient();
+%End
     QPointF start() const;
     QPointF finalStop() const;
     void setStart(const QPointF &start);
@@ -177,7 +387,7 @@ public:
     void setFinalStop(qreal x, qreal y);
 };
 
-class QRadialGradient : QGradient
+class QRadialGradient : public QGradient
 {
 %TypeHeaderCode
 #include <qbrush.h>
@@ -191,6 +401,9 @@ public:
     QRadialGradient(qreal cx, qreal cy, qreal radius, qreal fx, qreal fy);
     QRadialGradient(qreal cx, qreal cy, qreal centerRadius, qreal fx, qreal fy, qreal focalRadius);
     QRadialGradient(qreal cx, qreal cy, qreal radius);
+%If (Qt_5_14_0 -)
+    ~QRadialGradient();
+%End
     QPointF center() const;
     QPointF focalPoint() const;
     qreal radius() const;
@@ -205,7 +418,7 @@ public:
     void setFocalRadius(qreal radius);
 };
 
-class QConicalGradient : QGradient
+class QConicalGradient : public QGradient
 {
 %TypeHeaderCode
 #include <qbrush.h>
@@ -215,6 +428,9 @@ public:
     QConicalGradient();
     QConicalGradient(const QPointF &center, qreal startAngle);
     QConicalGradient(qreal cx, qreal cy, qreal startAngle);
+%If (Qt_5_14_0 -)
+    ~QConicalGradient();
+%End
     QPointF center() const;
     qreal angle() const;
     void setCenter(const QPointF &center);

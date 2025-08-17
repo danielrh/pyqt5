@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWebSockets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_3_0 -)
 
-class QMaskGenerator : QObject
+class QMaskGenerator : public QObject
 {
 %TypeHeaderCode
 #include <qmaskgenerator.h>
@@ -33,9 +33,6 @@ public:
     virtual ~QMaskGenerator();
     virtual bool seed() = 0;
     virtual quint32 nextMask() = 0;
-
-private:
-    QMaskGenerator(const QMaskGenerator &);
 };
 
 %End

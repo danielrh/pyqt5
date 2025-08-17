@@ -2,7 +2,7 @@
 //
 // This file is part of the QtQuick Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QQuickWindow : QWindow
+class QQuickWindow : public QWindow /ExportDerived/
 {
 %TypeHeaderCode
 #include <qquickwindow.h>
@@ -124,8 +124,12 @@ public:
     QQuickItem *mouseGrabberItem() const;
     bool sendEvent(QQuickItem *, QEvent *);
     QImage grabWindow() /ReleaseGIL/;
+%If (PyQt_OpenGL)
     void setRenderTarget(QOpenGLFramebufferObject *fbo);
+%End
+%If (PyQt_OpenGL)
     QOpenGLFramebufferObject *renderTarget() const;
+%End
     void setRenderTarget(uint fboId, const QSize &size);
     uint renderTargetId() const;
     QSize renderTargetSize() const;
@@ -134,7 +138,10 @@ public:
 %If (Qt_5_2_0 -)
     QSGTexture *createTextureFromImage(const QImage &image, QQuickWindow::CreateTextureOptions options) const /Factory/;
 %End
-    QSGTexture *createTextureFromId(uint id, const QSize &size, QQuickWindow::CreateTextureOptions options = QQuickWindow::CreateTextureOption(0)) const /Factory/;
+    QSGTexture *createTextureFromId(uint id, const QSize &size, QQuickWindow::CreateTextureOptions options = QQuickWindow::CreateTextureOption()) const /Factory/;
+%If (Qt_5_14_0 -)
+    QSGTexture *createTextureFromNativeObject(QQuickWindow::NativeObjectType type, const void *nativeObjectPtr, int nativeLayout, const QSize &size, QQuickWindow::CreateTextureOptions options = QQuickWindow::CreateTextureOption()) const /Factory/;
+%End
     void setClearBeforeRendering(bool enabled);
     bool clearBeforeRendering() const;
     void setColor(const QColor &color);
@@ -143,7 +150,9 @@ public:
     bool isPersistentOpenGLContext() const;
     void setPersistentSceneGraph(bool persistent);
     bool isPersistentSceneGraph() const;
+%If (PyQt_OpenGL)
     QOpenGLContext *openglContext() const;
+%End
 
 signals:
     void frameSwapped();
@@ -173,6 +182,9 @@ protected:
     virtual void mouseDoubleClickEvent(QMouseEvent *);
     virtual void mouseMoveEvent(QMouseEvent *);
     virtual void wheelEvent(QWheelEvent *);
+%If (Qt_5_15_0 -)
+    virtual void tabletEvent(QTabletEvent *);
+%End
 
 public:
 %If (Qt_5_1_0 -)
@@ -192,7 +204,9 @@ signals:
 
 public:
 %If (Qt_5_2_0 -)
+%If (PyQt_OpenGL)
     void resetOpenGLState();
+%End
 %End
 %If (Qt_5_3_0 -)
 
@@ -205,7 +219,9 @@ public:
 
 signals:
 %If (Qt_5_3_0 -)
+%If (PyQt_OpenGL)
     void openglContextCreated(QOpenGLContext *context);
+%End
 %End
 %If (Qt_5_3_0 -)
     void afterSynchronizing();
@@ -278,9 +294,28 @@ public:
 %If (Qt_5_10_0 -)
     static void setTextRenderType(QQuickWindow::TextRenderType renderType);
 %End
+%If (Qt_5_14_0 -)
 
-private:
-    QQuickWindow(const QQuickWindow &);
+    enum NativeObjectType
+    {
+        NativeObjectTexture,
+    };
+
+%End
+%If (Qt_5_14_0 -)
+    void beginExternalCommands();
+%End
+%If (Qt_5_14_0 -)
+    void endExternalCommands();
+%End
+
+signals:
+%If (Qt_5_14_0 -)
+    void beforeRenderPassRecording();
+%End
+%If (Qt_5_14_0 -)
+    void afterRenderPassRecording();
+%End
 };
 
 %If (Qt_5_1_0 -)

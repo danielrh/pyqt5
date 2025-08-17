@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QDialog : QWidget
+class QDialog : public QWidget
 {
 %TypeHeaderCode
 #include <qdialog.h>
@@ -95,7 +95,4 @@ protected:
     virtual void resizeEvent(QResizeEvent *);
     virtual void contextMenuEvent(QContextMenuEvent *);
     virtual bool eventFilter(QObject *, QEvent *);
-
-private:
-    QDialog(const QDialog &);
 };

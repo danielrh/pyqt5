@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QValidator : QObject
+class QValidator : public QObject
 {
 %TypeHeaderCode
 #include <qvalidator.h>
@@ -44,12 +44,9 @@ public:
 
 signals:
     void changed();
-
-private:
-    QValidator(const QValidator &);
 };
 
-class QIntValidator : QValidator
+class QIntValidator : public QValidator
 {
 %TypeHeaderCode
 #include <qvalidator.h>
@@ -66,12 +63,9 @@ public:
     virtual void setRange(int bottom, int top);
     int bottom() const;
     int top() const;
-
-private:
-    QIntValidator(const QIntValidator &);
 };
 
-class QDoubleValidator : QValidator
+class QDoubleValidator : public QValidator
 {
 %TypeHeaderCode
 #include <qvalidator.h>
@@ -98,12 +92,9 @@ public:
 
     void setNotation(QDoubleValidator::Notation);
     QDoubleValidator::Notation notation() const;
-
-private:
-    QDoubleValidator(const QDoubleValidator &);
 };
 
-class QRegExpValidator : QValidator
+class QRegExpValidator : public QValidator
 {
 %TypeHeaderCode
 #include <qvalidator.h>
@@ -116,14 +107,11 @@ public:
     virtual QValidator::State validate(QString &input /In,Out/, int &pos /In,Out/) const;
     void setRegExp(const QRegExp &rx);
     const QRegExp &regExp() const;
-
-private:
-    QRegExpValidator(const QRegExpValidator &);
 };
 
 %If (Qt_5_1_0 -)
 
-class QRegularExpressionValidator : QValidator
+class QRegularExpressionValidator : public QValidator
 {
 %TypeHeaderCode
 #include <qvalidator.h>
@@ -136,9 +124,6 @@ public:
     virtual QValidator::State validate(QString &input /In,Out/, int &pos /In,Out/) const;
     QRegularExpression regularExpression() const;
     void setRegularExpression(const QRegularExpression &re);
-
-private:
-    QRegularExpressionValidator(const QRegularExpressionValidator &);
 };
 
 %End

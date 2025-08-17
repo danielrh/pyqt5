@@ -2,7 +2,7 @@
 //
 // This file is part of the QtHelp Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -27,7 +27,7 @@
 %Import QtWidgets/QtWidgetsmod.sip
 
 %Copying
-Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 
 This file is part of PyQt5.
 
@@ -47,10 +47,15 @@ WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 %DefaultSupertype sip.simplewrapper
 
+%Include qcompressedhelpinfo.sip
 %Include qhelpcontentwidget.sip
 %Include qhelpengine.sip
 %Include qhelpenginecore.sip
+%Include qhelpfilterdata.sip
+%Include qhelpfilterengine.sip
+%Include qhelpfiltersettingswidget.sip
 %Include qhelpindexwidget.sip
+%Include qhelplink.sip
 %Include qhelpsearchengine.sip
 %Include qhelpsearchquerywidget.sip
 %Include qhelpsearchresultwidget.sip

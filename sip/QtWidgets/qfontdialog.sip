@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QFontDialog : QDialog
+class QFontDialog : public QDialog
 {
 %TypeHeaderCode
 #include <qfontdialog.h>
@@ -86,9 +86,6 @@ public:
 signals:
     void currentFontChanged(const QFont &font);
     void fontSelected(const QFont &font);
-
-private:
-    QFontDialog(const QFontDialog &);
 };
 
 QFlags<QFontDialog::FontDialogOption> operator|(QFontDialog::FontDialogOption f1, QFlags<QFontDialog::FontDialogOption> f2);

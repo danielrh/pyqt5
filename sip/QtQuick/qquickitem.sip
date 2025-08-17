@@ -2,7 +2,7 @@
 //
 // This file is part of the QtQuick Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QQuickItem : QObject, QQmlParserStatus /ExportDerived/
+class QQuickItem : public QObject, public QQmlParserStatus /ExportDerived/
 {
 %TypeHeaderCode
 #include <qquickitem.h>
@@ -201,7 +201,7 @@ protected:
     virtual bool event(QEvent *);
     bool isComponentComplete() const;
     virtual void itemChange(QQuickItem::ItemChange, const QQuickItem::ItemChangeData &);
-    void updateInputMethod(Qt::InputMethodQueries queries = Qt::ImQueryInput);
+    void updateInputMethod(Qt::InputMethodQueries queries = Qt::InputMethodQuery::ImQueryInput);
     bool widthValid() const;
     bool heightValid() const;
     virtual void classBegin();
@@ -308,9 +308,17 @@ public:
 %If (Qt_5_10_0 -)
     void setAcceptTouchEvents(bool accept);
 %End
+%If (Qt_5_11_0 -)
+    QObject *containmentMask() const;
+%End
+%If (Qt_5_11_0 -)
+    void setContainmentMask(QObject *mask /KeepReference/);
+%End
 
-private:
-    QQuickItem(const QQuickItem &);
+signals:
+%If (Qt_5_11_0 -)
+    void containmentMaskChanged();
+%End
 };
 
 QFlags<QQuickItem::Flag> operator|(QQuickItem::Flag f1, QFlags<QQuickItem::Flag> f2);

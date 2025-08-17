@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QPdfWriter : QObject, QPagedPaintDevice
+class QPdfWriter : public QObject, public QPagedPaintDevice
 {
 %TypeHeaderCode
 #include <qpdfwriter.h>
@@ -36,6 +36,7 @@ public:
     void setCreator(const QString &creator);
     virtual bool newPage();
     virtual void setPageSize(QPagedPaintDevice::PageSize size);
+    bool setPageSize(const QPageSize &pageSize);
     virtual void setPageSizeMM(const QSizeF &size);
     virtual void setMargins(const QPagedPaintDevice::Margins &m);
 
@@ -55,6 +56,15 @@ public:
 %End
 %If (Qt_5_10_0 -)
     QPagedPaintDevice::PdfVersion pdfVersion() const;
+%End
+%If (Qt_5_15_0 -)
+    void setDocumentXmpMetadata(const QByteArray &xmpMetadata);
+%End
+%If (Qt_5_15_0 -)
+    QByteArray documentXmpMetadata() const;
+%End
+%If (Qt_5_15_0 -)
+    void addFileAttachment(const QString &fileName, const QByteArray &data, const QString &mimeType = QString());
 %End
 
 private:

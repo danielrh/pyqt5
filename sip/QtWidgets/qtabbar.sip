@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QTabBar : QWidget
+class QTabBar : public QWidget
 {
 %TypeHeaderCode
 #include <qtabbar.h>
@@ -175,7 +175,10 @@ public:
     void setAccessibleTabName(int index, const QString &name);
 %End
 %End
-
-private:
-    QTabBar(const QTabBar &);
+%If (Qt_5_15_0 -)
+    bool isTabVisible(int index) const;
+%End
+%If (Qt_5_15_0 -)
+    void setTabVisible(int index, bool visible);
+%End
 };

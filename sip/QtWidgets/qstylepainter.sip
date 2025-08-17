@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QStylePainter : QPainter
+class QStylePainter : public QPainter
 {
 %TypeHeaderCode
 #include <qstylepainter.h>
@@ -38,7 +38,4 @@ public:
     void drawComplexControl(QStyle::ComplexControl cc, const QStyleOptionComplex &opt);
     void drawItemText(const QRect &rect, int flags, const QPalette &pal, bool enabled, const QString &text, QPalette::ColorRole textRole = QPalette::NoRole);
     void drawItemPixmap(const QRect &r, int flags, const QPixmap &pixmap);
-
-private:
-    QStylePainter(const QStylePainter &);
 };

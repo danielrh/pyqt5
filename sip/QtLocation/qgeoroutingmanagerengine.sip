@@ -2,7 +2,7 @@
 //
 // This file is part of the QtLocation Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_5_0 -)
 
-class QGeoRoutingManagerEngine : QObject
+class QGeoRoutingManagerEngine : public QObject
 {
 %TypeHeaderCode
 #include <qgeoroutingmanagerengine.h>
@@ -57,9 +57,6 @@ protected:
     void setSupportedRouteOptimizations(QGeoRouteRequest::RouteOptimizations optimizations);
     void setSupportedSegmentDetails(QGeoRouteRequest::SegmentDetails segmentDetails);
     void setSupportedManeuverDetails(QGeoRouteRequest::ManeuverDetails maneuverDetails);
-
-private:
-    QGeoRoutingManagerEngine(const QGeoRoutingManagerEngine &);
 };
 
 %End

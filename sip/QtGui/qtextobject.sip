@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QTextObject : QObject
+class QTextObject : public QObject
 {
 %TypeHeaderCode
 #include <qtextobject.h>
@@ -36,12 +36,9 @@ public:
     int formatIndex() const;
     QTextDocument *document() const;
     int objectIndex() const;
-
-private:
-    QTextObject(const QTextObject &);
 };
 
-class QTextBlockGroup : QTextObject
+class QTextBlockGroup : public QTextObject
 {
 %TypeHeaderCode
 #include <qtextobject.h>
@@ -54,12 +51,9 @@ protected:
     virtual void blockRemoved(const QTextBlock &block);
     virtual void blockFormatChanged(const QTextBlock &block);
     QList<QTextBlock> blockList() const;
-
-private:
-    QTextBlockGroup(const QTextBlockGroup &);
 };
 
-class QTextFrame : QTextObject
+class QTextFrame : public QTextObject
 {
 %TypeHeaderCode
 #include <qtextobject.h>
@@ -116,9 +110,6 @@ public:
     QTextFrame::iterator begin() const;
     QTextFrame::iterator end() const;
     void setFrameFormat(const QTextFrameFormat &aformat);
-
-private:
-    QTextFrame(const QTextFrame &);
 };
 
 class QTextBlock /Supertype=sip.wrapper/

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -27,10 +27,11 @@ class QPolygon
 %End
 
 %TypeCode
-// Set the points of a polygon from a Python list.
-static bool setPointsFromList(QPolygon *poly, PyObject *l)
+// Get a set of coordinate pairs of a polygon from a Python list.
+static int *coordsFromList(PyObject *l, int &nr_points)
 {
     int *coords = new int[PyList_Size(l)];
+    nr_points = PyList_Size(l) >> 1;
 
     for (Py_ssize_t i = 0; i < PyList_Size(l); ++i)
     {
@@ -39,14 +40,11 @@ static bool setPointsFromList(QPolygon *poly, PyObject *l)
         if (PyErr_Occurred() != NULL)
         {
             delete[] coords;
-            return false;
+            return 0;
         }
     }
 
-    poly->setPoints(PyList_Size(l) >> 1, coords);
-
-    delete[] coords;
-    return true;
+    return coords;
 }
 %End
 
@@ -70,21 +68,27 @@ public:
     QPolygon();
     ~QPolygon();
     QPolygon(const QPolygon &a);
-    QPolygon(const QVector<QPoint> &v);
-    QPolygon(const QRect &rectangle, bool closed = false);
-    explicit QPolygon(int asize);
     QPolygon(SIP_PYLIST points /TypeHint="List[int]"/) /NoDerived/;
 %MethodCode
-        sipCpp = new QPolygon();
+        int nr_points;
+        int *coords = coordsFromList(a0, nr_points);
         
-        if (!setPointsFromList(sipCpp, a0))
+        if (coords)
         {
-            delete sipCpp;
-            sipCpp = 0;
-            sipIsErr = 1;
+            sipCpp = new QPolygon();
+            sipCpp->setPoints(nr_points, coords);
+            delete[] coords;
+        }
+        else
+        {
+            // Invoke the subsequent QVector<QPoint> overload.
+            sipError = sipErrorContinue;
         }
 %End
 
+    QPolygon(const QVector<QPoint> &v);
+    QPolygon(const QRect &rectangle, bool closed = false);
+    explicit QPolygon(int asize);
     QPolygon(const QVariant &variant /GetWrapper/) /NoDerived/;
 %MethodCode
         if (a0->canConvert<QPolygon>())
@@ -98,11 +102,21 @@ public:
     QPoint point(int index) const;
     void setPoints(SIP_PYLIST points /TypeHint="List[int]"/);
 %MethodCode
-        if (!setPointsFromList(sipCpp, a0))
+        int nr_points;
+        int *coords = coordsFromList(a0, nr_points);
+        
+        if (coords)
+        {
+            sipCpp->setPoints(nr_points, coords);
+            delete[] coords;
+        }
+        else
+        {
             sipIsErr = 1;
+        }
 %End
 
-    void setPoints(int firstx, int firsty, ...);
+    void setPoints(int firstx, int firsty, ... /TypeHint="int"/);
 %MethodCode
         // Accept at least one pair of integer coordinates.
         int nPoints = 1 + ((PyTuple_Size(a2) + 1) >> 1);
@@ -120,7 +134,7 @@ public:
         delete[] points;
 %End
 
-    void putPoints(int index, int firstx, int firsty, ...);
+    void putPoints(int index, int firstx, int firsty, ... /TypeHint="int"/);
 %MethodCode
         // Accept at least one pair of integer coordinates.
         int nPoints = 1 + ((PyTuple_Size(a3) + 1) >> 1);
@@ -204,7 +218,7 @@ Py_ssize_t idx = sipConvertFromSequenceIndex(a0, sipCpp->count());
 if (idx < 0)
     sipIsErr = 1;
 else
-    sipRes = new QPoint(sipCpp->operator[]((int)idx));
+    sipRes = &sipCpp->operator[]((int)idx);
 %End
 
 // Some additional Python special methods.
@@ -223,16 +237,12 @@ else
 
 void __setitem__(SIP_PYSLICE slice, const QPolygon &list);
 %MethodCode
-Py_ssize_t len, start, stop, step, slicelength, i;
+Py_ssize_t start, stop, step, slicelength;
 
-len = sipCpp->count();
-
-#if PY_VERSION_HEX >= 0x03020000
-if (PySlice_GetIndicesEx(a0, len, &start, &stop, &step, &slicelength) < 0)
-#else
-if (PySlice_GetIndicesEx((PySliceObject *)a0, len, &start, &stop, &step, &slicelength) < 0)
-#endif
+if (sipConvertFromSliceObject(a0, sipCpp->count(), &start, &stop, &step, &slicelength) < 0)
+{
     sipIsErr = 1;
+}
 else
 {
     int vlen = a1->count();
@@ -246,7 +256,7 @@ else
     {
         QVector<QPoint>::const_iterator it = a1->begin();
 
-        for (i = 0; i < slicelength; ++i)
+        for (Py_ssize_t i = 0; i < slicelength; ++i)
         {
             (*sipCpp)[start] = *it;
             start += step;
@@ -258,11 +268,7 @@ else
 
 void __delitem__(int i);
 %MethodCode
-int len;
-
-len = sipCpp->count();
-
-if ((a0 = (int)sipConvertFromSequenceIndex(a0, len)) < 0)
+if ((a0 = (int)sipConvertFromSequenceIndex(a0, sipCpp->count())) < 0)
     sipIsErr = 1;
 else
     sipCpp->remove(a0);
@@ -270,41 +276,35 @@ else
 
 void __delitem__(SIP_PYSLICE slice);
 %MethodCode
-Py_ssize_t len, start, stop, step, slicelength, i;
+Py_ssize_t start, stop, step, slicelength;
 
-len = sipCpp->count();
-
-#if PY_VERSION_HEX >= 0x03020000
-if (PySlice_GetIndicesEx(a0, len, &start, &stop, &step, &slicelength) < 0)
-#else
-if (PySlice_GetIndicesEx((PySliceObject *)a0, len, &start, &stop, &step, &slicelength) < 0)
-#endif
+if (sipConvertFromSliceObject(a0, sipCpp->count(), &start, &stop, &step, &slicelength) < 0)
+{
     sipIsErr = 1;
+}
 else
-    for (i = 0; i < slicelength; ++i)
+{
+    for (Py_ssize_t i = 0; i < slicelength; ++i)
     {
         sipCpp->remove(start);
         start += step - 1;
     }
+}
 %End
 
-QPolygon &operator[](SIP_PYSLICE slice);
+QPolygon operator[](SIP_PYSLICE slice);
 %MethodCode
-Py_ssize_t len, start, stop, step, slicelength, i;
+Py_ssize_t start, stop, step, slicelength;
 
-len = sipCpp->count();
-
-#if PY_VERSION_HEX >= 0x03020000
-if (PySlice_GetIndicesEx(a0, len, &start, &stop, &step, &slicelength) < 0)
-#else
-if (PySlice_GetIndicesEx((PySliceObject *)a0, len, &start, &stop, &step, &slicelength) < 0)
-#endif
+if (sipConvertFromSliceObject(a0, sipCpp->count(), &start, &stop, &step, &slicelength) < 0)
+{
     sipIsErr = 1;
+}
 else
 {
     sipRes = new QPolygon();
 
-    for (i = 0; i < slicelength; ++i)
+    for (Py_ssize_t i = 0; i < slicelength; ++i)
     {
         (*sipRes) += (*sipCpp)[start];
         start += step;
@@ -404,7 +404,7 @@ Py_ssize_t idx = sipConvertFromSequenceIndex(a0, sipCpp->count());
 if (idx < 0)
     sipIsErr = 1;
 else
-    sipRes = new QPointF(sipCpp->operator[]((int)idx));
+    sipRes = &sipCpp->operator[]((int)idx);
 %End
 
 // Some additional Python special methods.
@@ -423,16 +423,12 @@ else
 
 void __setitem__(SIP_PYSLICE slice, const QPolygonF &list);
 %MethodCode
-Py_ssize_t len, start, stop, step, slicelength, i;
+Py_ssize_t start, stop, step, slicelength;
 
-len = sipCpp->count();
-
-#if PY_VERSION_HEX >= 0x03020000
-if (PySlice_GetIndicesEx(a0, len, &start, &stop, &step, &slicelength) < 0)
-#else
-if (PySlice_GetIndicesEx((PySliceObject *)a0, len, &start, &stop, &step, &slicelength) < 0)
-#endif
+if (sipConvertFromSliceObject(a0, sipCpp->count(), &start, &stop, &step, &slicelength) < 0)
+{
     sipIsErr = 1;
+}
 else
 {
     int vlen = a1->count();
@@ -446,7 +442,7 @@ else
     {
         QVector<QPointF>::const_iterator it = a1->begin();
 
-        for (i = 0; i < slicelength; ++i)
+        for (Py_ssize_t i = 0; i < slicelength; ++i)
         {
             (*sipCpp)[start] = *it;
             start += step;
@@ -458,11 +454,7 @@ else
 
 void __delitem__(int i);
 %MethodCode
-int len;
-
-len = sipCpp->count();
-
-if ((a0 = (int)sipConvertFromSequenceIndex(a0, len)) < 0)
+if ((a0 = (int)sipConvertFromSequenceIndex(a0, sipCpp->count())) < 0)
     sipIsErr = 1;
 else
     sipCpp->remove(a0);
@@ -470,41 +462,35 @@ else
 
 void __delitem__(SIP_PYSLICE slice);
 %MethodCode
-Py_ssize_t len, start, stop, step, slicelength, i;
+Py_ssize_t start, stop, step, slicelength;
 
-len = sipCpp->count();
-
-#if PY_VERSION_HEX >= 0x03020000
-if (PySlice_GetIndicesEx(a0, len, &start, &stop, &step, &slicelength) < 0)
-#else
-if (PySlice_GetIndicesEx((PySliceObject *)a0, len, &start, &stop, &step, &slicelength) < 0)
-#endif
+if (sipConvertFromSliceObject(a0, sipCpp->count(), &start, &stop, &step, &slicelength) < 0)
+{
     sipIsErr = 1;
+}
 else
-    for (i = 0; i < slicelength; ++i)
+{
+    for (Py_ssize_t i = 0; i < slicelength; ++i)
     {
         sipCpp->remove(start);
         start += step - 1;
     }
+}
 %End
 
-QPolygonF &operator[](SIP_PYSLICE slice);
+QPolygonF operator[](SIP_PYSLICE slice);
 %MethodCode
-Py_ssize_t len, start, stop, step, slicelength, i;
+Py_ssize_t start, stop, step, slicelength;
 
-len = sipCpp->count();
-
-#if PY_VERSION_HEX >= 0x03020000
-if (PySlice_GetIndicesEx(a0, len, &start, &stop, &step, &slicelength) < 0)
-#else
-if (PySlice_GetIndicesEx((PySliceObject *)a0, len, &start, &stop, &step, &slicelength) < 0)
-#endif
+if (sipConvertFromSliceObject(a0, sipCpp->count(), &start, &stop, &step, &slicelength) < 0)
+{
     sipIsErr = 1;
+}
 else
 {
     sipRes = new QPolygonF();
 
-    for (i = 0; i < slicelength; ++i)
+    for (Py_ssize_t i = 0; i < slicelength; ++i)
     {
         (*sipRes) += (*sipCpp)[start];
         start += step;

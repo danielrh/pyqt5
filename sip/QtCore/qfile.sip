@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QFile : QFileDevice
+class QFile : public QFileDevice
 {
 %TypeHeaderCode
 #include <qfile.h>
@@ -50,7 +50,7 @@ public:
     bool copy(const QString &newName) /ReleaseGIL/;
     static bool copy(const QString &fileName, const QString &newName) /ReleaseGIL/;
     virtual bool open(QIODevice::OpenMode flags) /ReleaseGIL/;
-    bool open(int fd, QIODevice::OpenMode ioFlags, QFileDevice::FileHandleFlags handleFlags = QFileDevice::DontCloseHandle) /ReleaseGIL/;
+    bool open(int fd, QIODevice::OpenMode ioFlags, QFileDevice::FileHandleFlags handleFlags = QFileDevice::FileHandleFlag::DontCloseHandle) /ReleaseGIL/;
     virtual qint64 size() const;
     virtual bool resize(qint64 sz);
     static bool resize(const QString &filename, qint64 sz);
@@ -58,7 +58,10 @@ public:
     static QFileDevice::Permissions permissions(const QString &filename);
     virtual bool setPermissions(QFileDevice::Permissions permissionSpec);
     static bool setPermissions(const QString &filename, QFileDevice::Permissions permissionSpec);
-
-private:
-    QFile(const QFile &);
+%If (Qt_5_15_0 -)
+    bool moveToTrash();
+%End
+%If (Qt_5_15_0 -)
+    static bool moveToTrash(const QString &fileName, QString *pathInTrash /Out/ = 0);
+%End
 };

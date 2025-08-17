@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -110,13 +110,33 @@ public:
 %If (Qt_5_5_0 -)
         QPersistentModelIndex,
 %End
+%If (Qt_5_12_0 -)
+        QCborSimpleType,
+%End
+%If (Qt_5_12_0 -)
+        QCborValue,
+%End
+%If (Qt_5_12_0 -)
+        QCborArray,
+%End
+%If (Qt_5_12_0 -)
+        QCborMap,
+%End
+%If (Qt_5_15_0 -)
+        QColorSpace,
+%End
         User,
     };
 
     static int type(const char *typeName);
     static const char *typeName(int type);
     static bool isRegistered(int type);
+%If (- Qt_5_15_0)
     explicit QMetaType(const int type);
+%End
+%If (Qt_5_15_0 -)
+    explicit QMetaType(const int type = QMetaType::Type::UnknownType);
+%End
     ~QMetaType();
 
     enum TypeFlag
@@ -134,9 +154,21 @@ public:
     bool isValid() const;
     bool isRegistered() const;
     static const QMetaObject *metaObjectForType(int type);
+%If (Qt_5_13_0 -)
+    int id() const;
+%End
+%If (Qt_5_15_0 -)
+    QByteArray name() const;
+%End
 
 private:
     QMetaType(const QMetaType &other);
 };
 
 QFlags<QMetaType::TypeFlag> operator|(QMetaType::TypeFlag f1, QFlags<QMetaType::TypeFlag> f2);
+%If (Qt_5_15_0 -)
+bool operator==(const QMetaType &a, const QMetaType &b);
+%End
+%If (Qt_5_15_0 -)
+bool operator!=(const QMetaType &a, const QMetaType &b);
+%End

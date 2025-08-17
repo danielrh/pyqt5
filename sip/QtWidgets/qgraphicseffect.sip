@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QGraphicsEffect : QObject
+class QGraphicsEffect : public QObject
 {
 %TypeHeaderCode
 #include <qgraphicseffect.h>
@@ -65,14 +65,11 @@ protected:
     QRectF sourceBoundingRect(Qt::CoordinateSystem system = Qt::LogicalCoordinates) const;
     void drawSource(QPainter *painter);
     QPixmap sourcePixmap(Qt::CoordinateSystem system = Qt::LogicalCoordinates, QPoint *offset /Out/ = 0, QGraphicsEffect::PixmapPadMode mode = QGraphicsEffect::PadToEffectiveBoundingRect) const;
-
-private:
-    QGraphicsEffect(const QGraphicsEffect &);
 };
 
 QFlags<QGraphicsEffect::ChangeFlag> operator|(QGraphicsEffect::ChangeFlag f1, QFlags<QGraphicsEffect::ChangeFlag> f2);
 
-class QGraphicsColorizeEffect : QGraphicsEffect
+class QGraphicsColorizeEffect : public QGraphicsEffect
 {
 %TypeHeaderCode
 #include <qgraphicseffect.h>
@@ -94,12 +91,9 @@ signals:
 
 protected:
     virtual void draw(QPainter *painter);
-
-private:
-    QGraphicsColorizeEffect(const QGraphicsColorizeEffect &);
 };
 
-class QGraphicsBlurEffect : QGraphicsEffect
+class QGraphicsBlurEffect : public QGraphicsEffect
 {
 %TypeHeaderCode
 #include <qgraphicseffect.h>
@@ -126,18 +120,15 @@ public slots:
 
 signals:
     void blurRadiusChanged(qreal blurRadius);
-    void blurHintsChanged(QGraphicsBlurEffect::BlurHints hints);
+    void blurHintsChanged(QGraphicsBlurEffect::BlurHints hints /ScopesStripped=1/);
 
 protected:
     virtual void draw(QPainter *painter);
-
-private:
-    QGraphicsBlurEffect(const QGraphicsBlurEffect &);
 };
 
 QFlags<QGraphicsBlurEffect::BlurHint> operator|(QGraphicsBlurEffect::BlurHint f1, QFlags<QGraphicsBlurEffect::BlurHint> f2);
 
-class QGraphicsDropShadowEffect : QGraphicsEffect
+class QGraphicsDropShadowEffect : public QGraphicsEffect
 {
 %TypeHeaderCode
 #include <qgraphicseffect.h>
@@ -169,12 +160,9 @@ signals:
 
 protected:
     virtual void draw(QPainter *painter);
-
-private:
-    QGraphicsDropShadowEffect(const QGraphicsDropShadowEffect &);
 };
 
-class QGraphicsOpacityEffect : QGraphicsEffect
+class QGraphicsOpacityEffect : public QGraphicsEffect
 {
 %TypeHeaderCode
 #include <qgraphicseffect.h>
@@ -196,7 +184,4 @@ signals:
 
 protected:
     virtual void draw(QPainter *painter);
-
-private:
-    QGraphicsOpacityEffect(const QGraphicsOpacityEffect &);
 };

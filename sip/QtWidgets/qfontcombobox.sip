@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QFontComboBox : QComboBox
+class QFontComboBox : public QComboBox
 {
 %TypeHeaderCode
 #include <qfontcombobox.h>
@@ -54,9 +54,6 @@ signals:
 
 protected:
     virtual bool event(QEvent *e);
-
-private:
-    QFontComboBox(const QFontComboBox &);
 };
 
 QFlags<QFontComboBox::FontFilter> operator|(QFontComboBox::FontFilter f1, QFlags<QFontComboBox::FontFilter> f2);

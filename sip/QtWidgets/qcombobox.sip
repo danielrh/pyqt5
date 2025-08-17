@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QComboBox : QWidget
+class QComboBox : public QWidget
 {
 %TypeHeaderCode
 #include <qcombobox.h>
@@ -98,7 +98,7 @@ public:
     void removeItem(int index);
     void setItemText(int index, const QString &text);
     void setItemIcon(int index, const QIcon &icon);
-    void setItemData(int index, const QVariant &value, int role = Qt::UserRole);
+    void setItemData(int index, const QVariant &value, int role = Qt::ItemDataRole::UserRole);
     QAbstractItemView *view() const;
     void setView(QAbstractItemView *itemView /Transfer/);
     virtual QSize sizeHint() const;
@@ -146,12 +146,25 @@ protected:
 public:
     virtual QVariant inputMethodQuery(Qt::InputMethodQuery) const;
 %If (Qt_5_2_0 -)
-    QVariant currentData(int role = Qt::UserRole) const;
+    QVariant currentData(int role = Qt::ItemDataRole::UserRole) const;
 %End
 %If (Qt_5_7_0 -)
     QVariant inputMethodQuery(Qt::InputMethodQuery query, const QVariant &argument) const;
 %End
 
-private:
-    QComboBox(const QComboBox &);
+signals:
+%If (Qt_5_14_0 -)
+    void textActivated(const QString &);
+%End
+%If (Qt_5_14_0 -)
+    void textHighlighted(const QString &);
+%End
+
+public:
+%If (Qt_5_15_0 -)
+    void setPlaceholderText(const QString &placeholderText);
+%End
+%If (Qt_5_15_0 -)
+    QString placeholderText() const;
+%End
 };

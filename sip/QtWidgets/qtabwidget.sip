@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QTabWidget : QWidget
+class QTabWidget : public QWidget
 {
 %TypeHeaderCode
 #include <qtabwidget.h>
@@ -135,7 +135,10 @@ public:
 %If (Qt_5_4_0 -)
     void setTabBarAutoHide(bool enabled);
 %End
-
-private:
-    QTabWidget(const QTabWidget &);
+%If (Qt_5_15_0 -)
+    bool isTabVisible(int index) const;
+%End
+%If (Qt_5_15_0 -)
+    void setTabVisible(int index, bool visible);
+%End
 };

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QHeaderView : QAbstractItemView
+class QHeaderView : public QAbstractItemView
 {
 %TypeHeaderCode
 #include <qheaderview.h>
@@ -174,7 +174,10 @@ public:
 %If (Qt_5_5_0 -)
     void resetDefaultSectionSize();
 %End
-
-private:
-    QHeaderView(const QHeaderView &);
+%If (Qt_5_11_0 -)
+    void setFirstSectionMovable(bool movable);
+%End
+%If (Qt_5_11_0 -)
+    bool isFirstSectionMovable() const;
+%End
 };

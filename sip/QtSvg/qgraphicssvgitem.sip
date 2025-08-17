@@ -2,7 +2,7 @@
 //
 // This file is part of the QtSvg Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QGraphicsSvgItem : QGraphicsObject
+class QGraphicsSvgItem : public QGraphicsObject
 {
 %TypeHeaderCode
 #include <qgraphicssvgitem.h>
@@ -29,9 +29,9 @@ class QGraphicsSvgItem : QGraphicsObject
 %ConvertToSubClassCode
     if (sipCpp->type() == 13)
     {
-        // We need to explicitly cast because of the multiple inheritance.
+        // Switch to the QObject convertor.
         *sipCppRet = static_cast<QGraphicsSvgItem *>(sipCpp);
-        sipType = sipType_QGraphicsSvgItem;
+        sipType = sipType_QObject;
     }
     else
         sipType = 0;
@@ -49,12 +49,9 @@ public:
     virtual QRectF boundingRect() const;
     virtual void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget = 0);
     virtual int type() const;
-
-private:
-    QGraphicsSvgItem(const QGraphicsSvgItem &);
 };
 
-%ModuleHeaderCode
+%ModuleCode
 // This is needed by the %ConvertToSubClassCode.
 #include <qgraphicssvgitem.h>
 %End

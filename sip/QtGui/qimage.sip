@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QImage : QPaintDevice
+class QImage : public QPaintDevice
 {
 %TypeHeaderCode
 #include <qimage.h>
@@ -78,6 +78,21 @@ public:
 %If (Qt_5_5_0 -)
         Format_Grayscale8,
 %End
+%If (Qt_5_12_0 -)
+        Format_RGBX64,
+%End
+%If (Qt_5_12_0 -)
+        Format_RGBA64,
+%End
+%If (Qt_5_12_0 -)
+        Format_RGBA64_Premultiplied,
+%End
+%If (Qt_5_13_0 -)
+        Format_Grayscale16,
+%End
+%If (Qt_5_14_0 -)
+        Format_BGR888,
+%End
     };
 
     QImage();
@@ -122,8 +137,8 @@ public:
     QImage copy(const QRect &rect = QRect()) const;
     QImage copy(int x, int y, int w, int h) const;
     QImage::Format format() const;
-    QImage convertToFormat(QImage::Format format, Qt::ImageConversionFlags flags = Qt::AutoColor) const;
-    QImage convertToFormat(QImage::Format format, const QVector<unsigned int> &colorTable, Qt::ImageConversionFlags flags = Qt::AutoColor) const;
+    QImage convertToFormat(QImage::Format f, Qt::ImageConversionFlags flags = Qt::ImageConversionFlag::AutoColor) const;
+    QImage convertToFormat(QImage::Format f, const QVector<unsigned int> &colorTable, Qt::ImageConversionFlags flags = Qt::ImageConversionFlag::AutoColor) const;
     int width() const;
     int height() const;
     QSize size() const;
@@ -152,7 +167,8 @@ public:
     void fill(const QColor &color);
     void fill(uint pixel);
     bool hasAlphaChannel() const;
-    QImage createAlphaMask(Qt::ImageConversionFlags flags = Qt::AutoColor) const;
+    void setAlphaChannel(const QImage &alphaChannel);
+    QImage createAlphaMask(Qt::ImageConversionFlags flags = Qt::ImageConversionFlag::AutoColor) const;
     QImage createHeuristicMask(bool clipTight = true) const;
     QImage scaled(int width, int height, Qt::AspectRatioMode aspectRatioMode = Qt::IgnoreAspectRatio, Qt::TransformationMode transformMode = Qt::FastTransformation) const;
     QImage scaled(const QSize &size, Qt::AspectRatioMode aspectRatioMode = Qt::IgnoreAspectRatio, Qt::TransformationMode transformMode = Qt::FastTransformation) const;
@@ -223,7 +239,25 @@ public:
     bool reinterpretAsFormat(QImage::Format f);
 %End
 %If (Qt_5_10_0 -)
-    SIP_SSIZE_T sizeInBytes() const [qsizetype ()];
+    Py_ssize_t sizeInBytes() const [qsizetype ()];
+%End
+%If (Qt_5_13_0 -)
+    void convertTo(QImage::Format f, Qt::ImageConversionFlags flags = Qt::ImageConversionFlag::AutoColor);
+%End
+%If (Qt_5_14_0 -)
+    QColorSpace colorSpace() const;
+%End
+%If (Qt_5_14_0 -)
+    QImage convertedToColorSpace(const QColorSpace &) const;
+%End
+%If (Qt_5_14_0 -)
+    void convertToColorSpace(const QColorSpace &);
+%End
+%If (Qt_5_14_0 -)
+    void setColorSpace(const QColorSpace &);
+%End
+%If (Qt_5_14_0 -)
+    void applyColorTransform(const QColorTransform &transform);
 %End
 };
 

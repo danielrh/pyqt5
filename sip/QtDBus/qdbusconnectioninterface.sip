@@ -2,7 +2,7 @@
 //
 // This file is part of the QtDBus Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QDBusConnectionInterface : QDBusAbstractInterface
+class QDBusConnectionInterface : public QDBusAbstractInterface
 {
 %TypeHeaderCode
 #include <qdbusconnectioninterface.h>
@@ -51,6 +51,9 @@ public:
     };
 
     QDBusReply<QStringList> registeredServiceNames() const /ReleaseGIL/;
+%If (Qt_5_14_0 -)
+    QDBusReply<QStringList> activatableServiceNames() const /ReleaseGIL/;
+%End
     QDBusReply<bool> isServiceRegistered(const QString &serviceName) const /ReleaseGIL/;
     QDBusReply<QString> serviceOwner(const QString &name) const /ReleaseGIL/;
     QDBusReply<bool> unregisterService(const QString &serviceName) /ReleaseGIL/;
@@ -62,6 +65,7 @@ public:
 signals:
     void serviceRegistered(const QString &service);
     void serviceUnregistered(const QString &service);
+    void serviceOwnerChanged(const QString &name, const QString &oldOwner, const QString &newOwner);
     void callWithCallbackFailed(const QDBusError &error, const QDBusMessage &call);
 
 protected:

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QInputDialog : QDialog
+class QInputDialog : public QDialog
 {
 %TypeHeaderCode
 #include <qinputdialog.h>
@@ -131,9 +131,6 @@ public:
 %If (Qt_5_10_0 -)
     double doubleStep() const;
 %End
-
-private:
-    QInputDialog(const QInputDialog &);
 };
 
 QFlags<QInputDialog::InputDialogOption> operator|(QInputDialog::InputDialogOption f1, QFlags<QInputDialog::InputDialogOption> f2);

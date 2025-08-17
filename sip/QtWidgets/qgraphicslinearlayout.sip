@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QGraphicsLinearLayout : QGraphicsLayout
+class QGraphicsLinearLayout : public QGraphicsLayout
 {
 %TypeHeaderCode
 #include <qgraphicslinearlayout.h>
@@ -76,7 +76,4 @@ public:
     virtual QGraphicsLayoutItem *itemAt(int index) const;
     virtual void invalidate();
     virtual QSizeF sizeHint(Qt::SizeHint which, const QSizeF &constraint = QSizeF()) const;
-
-private:
-    QGraphicsLinearLayout(const QGraphicsLinearLayout &);
 };

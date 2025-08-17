@@ -2,7 +2,7 @@
  * This is the Qt Designer plugin that collects all the Python plugins it can
  * find as a widget collection to Designer.
  *
- * Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+ * Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
  * 
  * This file is part of PyQt5.
  * 
@@ -127,6 +127,14 @@ PyCustomWidgets::PyCustomWidgets(QObject *parent) : QObject(parent),
                 return;
 
             Py_Initialize();
+
+#ifdef WITH_THREAD
+            // Make sure we don't have the GIL.
+#if PY_VERSION_HEX < 0x03070000
+            PyEval_InitThreads();
+#endif
+            PyEval_SaveThread();
+#endif
         }
 
         // Import the plugins with the GIL held.
@@ -161,7 +169,7 @@ bool PyCustomWidgets::importPlugins(const QString &dir, const QStringList &plugi
     // Make sure we have sip.unwrapinstance.
     if (!sip_unwrapinstance)
     {
-        sip_unwrapinstance = getModuleAttr("sip", "unwrapinstance");
+        sip_unwrapinstance = getModuleAttr("PyQt5.sip", "unwrapinstance");
 
         if (!sip_unwrapinstance)
             return true;

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QSizeGrip : QWidget
+class QSizeGrip : public QWidget
 {
 %TypeHeaderCode
 #include <qsizegrip.h>
@@ -42,7 +42,4 @@ protected:
     virtual void moveEvent(QMoveEvent *moveEvent);
     virtual void showEvent(QShowEvent *showEvent);
     virtual void hideEvent(QHideEvent *hideEvent);
-
-private:
-    QSizeGrip(const QSizeGrip &);
 };

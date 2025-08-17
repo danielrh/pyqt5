@@ -2,7 +2,7 @@
 //
 // This file is part of the QtXmlPatterns Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QAbstractUriResolver : QObject
+class QAbstractUriResolver : public QObject
 {
 %TypeHeaderCode
 #include <qabstracturiresolver.h>
@@ -30,7 +30,4 @@ public:
     QAbstractUriResolver(QObject *parent /TransferThis/ = 0);
     virtual ~QAbstractUriResolver();
     virtual QUrl resolve(const QUrl &relative, const QUrl &baseURI) const = 0;
-
-private:
-    QAbstractUriResolver(const QAbstractUriResolver &);
 };

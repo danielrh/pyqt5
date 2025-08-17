@@ -2,7 +2,7 @@
 //
 // This file is part of the QtNetwork Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -39,7 +39,7 @@ public:
     void swap(QHttpPart &other /Constrained/);
 };
 
-class QHttpMultiPart : QObject
+class QHttpMultiPart : public QObject
 {
 %TypeHeaderCode
 #include <qhttpmultipart.h>
@@ -61,7 +61,4 @@ public:
     void setContentType(QHttpMultiPart::ContentType contentType);
     QByteArray boundary() const;
     void setBoundary(const QByteArray &boundary);
-
-private:
-    QHttpMultiPart(const QHttpMultiPart &);
 };

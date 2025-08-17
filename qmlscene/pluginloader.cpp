@@ -2,7 +2,7 @@
  * This is the qmlscene plugin that collects all the Python plugins it can
  * find.
  *
- * Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+ * Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
  * 
  * This file is part of PyQt5.
  * 
@@ -54,7 +54,9 @@ PyQt5QmlPlugin::PyQt5QmlPlugin(QObject *parent) : QQmlExtensionPlugin(parent),
 
 #ifdef WITH_THREAD
             // Make sure we don't have the GIL.
+#if PY_VERSION_HEX < 0x03070000
             PyEval_InitThreads();
+#endif
             PyEval_SaveThread();
 #endif
         }
@@ -412,9 +414,9 @@ PyObject *PyQt5QmlPlugin::getModuleAttr(const char *module, const char *attr)
 void PyQt5QmlPlugin::getSipAPI()
 {
 #if defined(SIP_USE_PYCAPSULE)
-    sip = (const sipAPIDef *)PyCapsule_Import("sip._C_API", 0);
+    sip = (const sipAPIDef *)PyCapsule_Import("PyQt5.sip._C_API", 0);
 #else
-    PyObject *c_api = getModuleAttr("sip", "_C_API");
+    PyObject *c_api = getModuleAttr("PyQt5.sip", "_C_API");
 
     if (c_api)
     {

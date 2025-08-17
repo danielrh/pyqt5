@@ -1,6 +1,6 @@
 // This implements the public API provided by PyQt to external packages.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,11 +22,61 @@
 #include <QHash>
 
 #include "qpycore_chimera.h"
+#include "qpycore_event_handlers.h"
 #include "qpycore_objectified_strings.h"
 #include "qpycore_public_api.h"
 #include "qpycore_pyqtboundsignal.h"
 #include "qpycore_pyqtsignal.h"
 #include "qpycore_types.h"
+
+#include <QCoreApplication>
+#include <QThread>
+
+
+// The visitor called for each wrapper to clean up if it is a QObject.
+static void cleanup_qobject(sipSimpleWrapper *sw, void *closure)
+{
+    // Ignore any wrapper for QCoreApplication (or sub-class) instances or that
+    // have already been destroyed.
+    void *addr = sipGetAddress(sw);
+
+    if (!addr || addr == closure)
+        return;
+
+    // Ignore anything not owned by Python.
+    if (!sipIsOwnedByPython(sw))
+        return;
+
+    // Ignore non-QObjects.
+    if (!PyObject_TypeCheck((PyObject *)sw, sipTypeAsPyTypeObject(sipType_QObject)))
+        return;
+
+    // Ignore running threads.
+    if (PyObject_TypeCheck((PyObject *)sw, sipTypeAsPyTypeObject(sipType_QThread)))
+    {
+        QThread *thr = reinterpret_cast<QThread *>(addr);
+
+        if (thr->isRunning())
+            return;
+    }
+
+    sipTransferTo((PyObject *)sw, SIP_NULLPTR);
+
+    Py_BEGIN_ALLOW_THREADS
+    delete reinterpret_cast<QObject *>(addr);
+    Py_END_ALLOW_THREADS
+}
+
+
+// Call the C++ dtors of all QObject instances (except for QCoreApplication
+// instances) owned by Python.
+void pyqt5_cleanup_qobjects()
+{
+    // Disable any monitoring.
+    PyQtMonitor::enabled = false;
+
+    sipVisitWrappers(cleanup_qobject, QCoreApplication::instance());
+}
 
 
 // A replacement for PyErr_Print() that passes the exception to qFatal().
@@ -414,6 +464,9 @@ void pyqt5_update_argv_list(PyObject *argv_list, int argc, char **argv)
         else
             PyList_SetSlice(argv_list, na, na + 1, 0);
     }
+
+    // Assume that we have created a QCoreApplication instance.
+    qpycore_created_qapp = true;
 }
 
 

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtPositioning Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_2_0 -)
 
-class QGeoPositionInfoSource : QObject
+class QGeoPositionInfoSource : public QObject
 {
 %TypeHeaderCode
 #include <qgeopositioninfosource.h>
@@ -81,14 +81,20 @@ public:
     virtual ~QGeoPositionInfoSource();
     virtual void setUpdateInterval(int msec);
     int updateInterval() const;
-    virtual void setPreferredPositioningMethods(QFlags<QGeoPositionInfoSource::PositioningMethod> methods);
-    QFlags<QGeoPositionInfoSource::PositioningMethod> preferredPositioningMethods() const;
+    virtual void setPreferredPositioningMethods(QGeoPositionInfoSource::PositioningMethods methods);
+    QGeoPositionInfoSource::PositioningMethods preferredPositioningMethods() const;
     virtual QGeoPositionInfo lastKnownPosition(bool fromSatellitePositioningMethodsOnly = false) const = 0;
-    virtual QFlags<QGeoPositionInfoSource::PositioningMethod> supportedPositioningMethods() const = 0;
+    virtual QGeoPositionInfoSource::PositioningMethods supportedPositioningMethods() const = 0;
     virtual int minimumUpdateInterval() const = 0;
     QString sourceName() const;
     static QGeoPositionInfoSource *createDefaultSource(QObject *parent /TransferThis/) /Factory/;
+%If (Qt_5_14_0 -)
+    static QGeoPositionInfoSource *createDefaultSource(const QVariantMap &parameters, QObject *parent /TransferThis/) /Factory/;
+%End
     static QGeoPositionInfoSource *createSource(const QString &sourceName, QObject *parent /TransferThis/) /Factory/;
+%If (Qt_5_14_0 -)
+    static QGeoPositionInfoSource *createSource(const QString &sourceName, const QVariantMap &parameters, QObject *parent /TransferThis/) /Factory/;
+%End
     static QStringList availableSources();
     virtual QGeoPositionInfoSource::Error error() const = 0;
 
@@ -101,6 +107,17 @@ signals:
     void positionUpdated(const QGeoPositionInfo &update);
     void updateTimeout();
     void error(QGeoPositionInfoSource::Error);
+%If (Qt_5_12_0 -)
+    void supportedPositioningMethodsChanged();
+%End
+
+public:
+%If (Qt_5_14_0 -)
+    bool setBackendProperty(const QString &name, const QVariant &value);
+%End
+%If (Qt_5_14_0 -)
+    QVariant backendProperty(const QString &name) const;
+%End
 
 private:
     QGeoPositionInfoSource(const QGeoPositionInfoSource &);

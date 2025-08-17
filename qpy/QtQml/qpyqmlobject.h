@@ -1,6 +1,6 @@
 // This is the definition of the QPyQmlObject classes.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -131,8 +131,6 @@ private:
 
     // The wrapped proxied object.
     PyObject *py_proxied;
-
-    static QByteArray signalSignature(const QMetaMethod &signal);
 
     QPyQmlObjectProxy(const QPyQmlObjectProxy &);
 };

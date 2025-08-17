@@ -1,6 +1,6 @@
 // This is the implementation of the pyqtSlot decorator.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -55,7 +55,7 @@ PyObject *qpycore_pyqtslot(PyObject *args, PyObject *kwds)
         return 0;
 
     Chimera::Signature *parsed_sig = Chimera::parse(args, name_str,
-            "a pyqtSlot type argument");
+            "a pyqtSlot argument");
 
     if (!parsed_sig)
         return 0;

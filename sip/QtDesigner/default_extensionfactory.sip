@@ -2,7 +2,7 @@
 //
 // This file is part of the QtDesigner Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,14 +20,19 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QExtensionFactory : QObject, QAbstractExtensionFactory
+class QExtensionFactory : public QObject, public QAbstractExtensionFactory
 {
 %TypeHeaderCode
 #include <default_extensionfactory.h>
 %End
 
 public:
+%If (Qt_5_11_0 -)
+    explicit QExtensionFactory(QExtensionManager *parent /TransferThis/ = 0);
+%End
+%If (- Qt_5_11_0)
     QExtensionFactory(QExtensionManager *parent /TransferThis/ = 0);
+%End
     virtual QObject *extension(QObject *object, const QString &iid) const;
     QExtensionManager *extensionManager() const;
 

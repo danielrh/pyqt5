@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -31,7 +31,7 @@ public:
     QModelIndex child(int arow, int acolumn) const;
     int row() const;
     int column() const;
-    QVariant data(int role = Qt::DisplayRole) const;
+    QVariant data(int role = Qt::ItemDataRole::DisplayRole) const;
     Qt::ItemFlags flags() const;
     SIP_PYOBJECT internalPointer() const;
 %MethodCode
@@ -55,6 +55,12 @@ public:
     bool isValid() const;
     QModelIndex parent() const;
     QModelIndex sibling(int arow, int acolumn) const;
+%If (Qt_5_11_0 -)
+    QModelIndex siblingAtColumn(int column) const;
+%End
+%If (Qt_5_11_0 -)
+    QModelIndex siblingAtRow(int row) const;
+%End
     bool operator==(const QModelIndex &other) const;
     bool operator<(const QModelIndex &other) const;
     bool operator!=(const QModelIndex &other) const;
@@ -77,7 +83,7 @@ public:
     ~QPersistentModelIndex();
     int row() const;
     int column() const;
-    QVariant data(int role = Qt::DisplayRole) const;
+    QVariant data(int role = Qt::ItemDataRole::DisplayRole) const;
     Qt::ItemFlags flags() const;
     QModelIndex parent() const;
     QModelIndex sibling(int row, int column) const;
@@ -99,7 +105,7 @@ public:
 
 typedef QList<QModelIndex> QModelIndexList;
 
-class QAbstractItemModel : QObject
+class QAbstractItemModel : public QObject
 {
 %TypeHeaderCode
 #include <qabstractitemmodel.h>
@@ -123,10 +129,10 @@ public:
     virtual int rowCount(const QModelIndex &parent = QModelIndex()) const = 0;
     virtual int columnCount(const QModelIndex &parent = QModelIndex()) const = 0;
     virtual bool hasChildren(const QModelIndex &parent = QModelIndex()) const;
-    virtual QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const = 0;
-    virtual bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole);
-    virtual QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const;
-    virtual bool setHeaderData(int section, Qt::Orientation orientation, const QVariant &value, int role = Qt::EditRole);
+    virtual QVariant data(const QModelIndex &index, int role = Qt::ItemDataRole::DisplayRole) const = 0;
+    virtual bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::ItemDataRole::EditRole);
+    virtual QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::ItemDataRole::DisplayRole) const;
+    virtual bool setHeaderData(int section, Qt::Orientation orientation, const QVariant &value, int role = Qt::ItemDataRole::EditRole);
     virtual QMap<int, QVariant> itemData(const QModelIndex &index) const;
     virtual bool setItemData(const QModelIndex &index, const QMap<int, QVariant> &roles);
     virtual QStringList mimeTypes() const;
@@ -249,12 +255,26 @@ public:
     virtual bool moveColumns(const QModelIndex &sourceParent, int sourceColumn, int count, const QModelIndex &destinationParent, int destinationChild);
     bool moveRow(const QModelIndex &sourceParent, int sourceRow, const QModelIndex &destinationParent, int destinationChild);
     bool moveColumn(const QModelIndex &sourceParent, int sourceColumn, const QModelIndex &destinationParent, int destinationChild);
+%If (Qt_5_11_0 -)
 
-private:
-    QAbstractItemModel(const QAbstractItemModel &);
+    enum class CheckIndexOption
+    {
+        NoOption,
+        IndexIsValid,
+        DoNotUseParent,
+        ParentIsInvalid,
+    };
+
+%End
+%If (Qt_5_11_0 -)
+    typedef QFlags<QAbstractItemModel::CheckIndexOption> CheckIndexOptions;
+%End
+%If (Qt_5_11_0 -)
+    bool checkIndex(const QModelIndex &index, QAbstractItemModel::CheckIndexOptions options = QAbstractItemModel::CheckIndexOption::NoOption) const;
+%End
 };
 
-class QAbstractTableModel : QAbstractItemModel
+class QAbstractTableModel : public QAbstractItemModel
 {
 %TypeHeaderCode
 #include <qabstractitemmodel.h>
@@ -276,12 +296,11 @@ public:
 %End
 
 private:
-    QAbstractTableModel(const QAbstractTableModel &);
     virtual QModelIndex parent(const QModelIndex &child) const;
     virtual bool hasChildren(const QModelIndex &parent) const;
 };
 
-class QAbstractListModel : QAbstractItemModel
+class QAbstractListModel : public QAbstractItemModel
 {
 %TypeHeaderCode
 #include <qabstractitemmodel.h>
@@ -303,8 +322,11 @@ public:
 %End
 
 private:
-    QAbstractListModel(const QAbstractListModel &);
     virtual QModelIndex parent(const QModelIndex &child) const;
     virtual int columnCount(const QModelIndex &parent) const;
     virtual bool hasChildren(const QModelIndex &parent) const;
 };
+
+%If (Qt_5_11_0 -)
+QFlags<QAbstractItemModel::CheckIndexOption> operator|(QAbstractItemModel::CheckIndexOption f1, QFlags<QAbstractItemModel::CheckIndexOption> f2);
+%End

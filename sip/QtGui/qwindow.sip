@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QWindow : QObject, QSurface
+class QWindow : public QObject, public QSurface
 {
 %TypeHeaderCode
 #include <qwindow.h>
@@ -239,6 +239,11 @@ public:
     void setWindowStates(Qt::WindowStates states);
 %End
 
-private:
-    QWindow(const QWindow &);
+public slots:
+%If (Qt_5_15_0 -)
+    bool startSystemResize(Qt::Edges edges);
+%End
+%If (Qt_5_15_0 -)
+    bool startSystemMove();
+%End
 };

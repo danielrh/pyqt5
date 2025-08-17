@@ -2,7 +2,7 @@
 //
 // This file is part of the QtPositioning Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_2_0 -)
 
-class QNmeaPositionInfoSource : QGeoPositionInfoSource
+class QNmeaPositionInfoSource : public QGeoPositionInfoSource
 {
 %TypeHeaderCode
 #include <qnmeapositioninfosource.h>
@@ -61,9 +61,6 @@ public:
 %If (Qt_5_3_0 -)
     double userEquivalentRangeError() const;
 %End
-
-private:
-    QNmeaPositionInfoSource(const QNmeaPositionInfoSource &);
 };
 
 %End

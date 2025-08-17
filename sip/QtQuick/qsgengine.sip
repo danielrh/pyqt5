@@ -2,7 +2,7 @@
 //
 // This file is part of the QtQuick Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_4_0 -)
 
-class QSGEngine : QObject
+class QSGEngine : public QObject
 {
 %TypeHeaderCode
 #include <qsgengine.h>
@@ -47,11 +47,13 @@ public:
     QSGEngine(QObject *parent /TransferThis/ = 0);
 %End
     virtual ~QSGEngine();
+%If (PyQt_OpenGL)
     void initialize(QOpenGLContext *context);
+%End
     void invalidate();
     QSGAbstractRenderer *createRenderer() const;
-    QSGTexture *createTextureFromImage(const QImage &image, QSGEngine::CreateTextureOptions options = QSGEngine::CreateTextureOption(0)) const /Factory/;
-    QSGTexture *createTextureFromId(uint id, const QSize &size, QSGEngine::CreateTextureOptions options = QSGEngine::CreateTextureOption(0)) const /Factory/;
+    QSGTexture *createTextureFromImage(const QImage &image, QSGEngine::CreateTextureOptions options = QSGEngine::CreateTextureOption()) const;
+    QSGTexture *createTextureFromId(uint id, const QSize &size, QSGEngine::CreateTextureOptions options = QSGEngine::CreateTextureOption()) const;
 %If (Qt_5_8_0 -)
     QSGRendererInterface *rendererInterface() const;
 %End

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtNetwork Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -38,6 +38,18 @@ public:
         ContentDispositionHeader,
         UserAgentHeader,
         ServerHeader,
+%If (Qt_5_12_0 -)
+        IfModifiedSinceHeader,
+%End
+%If (Qt_5_12_0 -)
+        ETagHeader,
+%End
+%If (Qt_5_12_0 -)
+        IfMatchHeader,
+%End
+%If (Qt_5_12_0 -)
+        IfNoneMatchHeader,
+%End
     };
 
     enum Attribute
@@ -72,14 +84,26 @@ public:
 %If (Qt_5_8_0 -)
         HTTP2AllowedAttribute,
 %End
+%If (Qt_5_15_0 -)
+        Http2AllowedAttribute,
+%End
 %If (Qt_5_8_0 -)
         HTTP2WasUsedAttribute,
+%End
+%If (Qt_5_15_0 -)
+        Http2WasUsedAttribute,
 %End
 %If (Qt_5_9_0 -)
         OriginalContentLengthAttribute,
 %End
 %If (Qt_5_9_0 -)
         RedirectPolicyAttribute,
+%End
+%If (Qt_5_11_0 -)
+        Http2DirectAttribute,
+%End
+%If (Qt_5_14_0 -)
+        AutoDeleteReplyOnFinishAttribute,
 %End
         User,
         UserMax,
@@ -148,5 +172,31 @@ public:
         UserVerifiedRedirectPolicy,
     };
 
+%End
+%If (Qt_5_13_0 -)
+    QString peerVerifyName() const;
+%End
+%If (Qt_5_13_0 -)
+    void setPeerVerifyName(const QString &peerName);
+%End
+%If (Qt_5_14_0 -)
+    QHttp2Configuration http2Configuration() const;
+%End
+%If (Qt_5_14_0 -)
+    void setHttp2Configuration(const QHttp2Configuration &configuration);
+%End
+%If (Qt_5_15_0 -)
+
+    enum TransferTimeoutConstant
+    {
+        DefaultTransferTimeoutConstant,
+    };
+
+%End
+%If (Qt_5_15_0 -)
+    int transferTimeout() const;
+%End
+%If (Qt_5_15_0 -)
+    void setTransferTimeout(int timeout = QNetworkRequest::TransferTimeoutConstant::DefaultTransferTimeoutConstant);
 %End
 };

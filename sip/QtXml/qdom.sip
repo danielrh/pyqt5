@@ -2,7 +2,7 @@
 //
 // This file is part of the QtXml Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -168,7 +168,7 @@ public:
     bool isEmpty() const;
 };
 
-class QDomDocumentType : QDomNode
+class QDomDocumentType : public QDomNode
 {
 %TypeHeaderCode
 #include <qdom.h>
@@ -186,7 +186,7 @@ public:
     QDomNode::NodeType nodeType() const;
 };
 
-class QDomDocument : QDomNode
+class QDomDocument : public QDomNode
 {
 %TypeHeaderCode
 #include <qdom.h>
@@ -224,6 +224,9 @@ public:
     bool setContent(const QString &text, QString *errorMsg /Out/ = 0, int *errorLine = 0, int *errorColumn = 0);
     bool setContent(QIODevice *dev, QString *errorMsg /Out/ = 0, int *errorLine = 0, int *errorColumn = 0) /ReleaseGIL/;
     bool setContent(QXmlInputSource *source, QXmlReader *reader, QString *errorMsg /Out/ = 0, int *errorLine = 0, int *errorColumn = 0) /ReleaseGIL/;
+%If (Qt_5_15_0 -)
+    bool setContent(QXmlStreamReader *reader, bool namespaceProcessing, QString *errorMsg /Out/ = 0, int *errorLine = 0, int *errorColumn = 0);
+%End
     QString toString(int indent = 1) const;
     QByteArray toByteArray(int indent = 1) const;
 };
@@ -254,7 +257,7 @@ public:
     bool contains(const QString &name) const;
 };
 
-class QDomDocumentFragment : QDomNode
+class QDomDocumentFragment : public QDomNode
 {
 %TypeHeaderCode
 #include <qdom.h>
@@ -266,7 +269,7 @@ public:
     QDomNode::NodeType nodeType() const;
 };
 
-class QDomCharacterData : QDomNode
+class QDomCharacterData : public QDomNode
 {
 %TypeHeaderCode
 #include <qdom.h>
@@ -286,7 +289,7 @@ public:
     QDomNode::NodeType nodeType() const;
 };
 
-class QDomAttr : QDomNode
+class QDomAttr : public QDomNode
 {
 %TypeHeaderCode
 #include <qdom.h>
@@ -303,7 +306,7 @@ public:
     QDomNode::NodeType nodeType() const;
 };
 
-class QDomElement : QDomNode
+class QDomElement : public QDomNode
 {
 %TypeHeaderCode
 #include <qdom.h>
@@ -342,7 +345,7 @@ public:
     QString text() const;
 };
 
-class QDomText : QDomCharacterData
+class QDomText : public QDomCharacterData
 {
 %TypeHeaderCode
 #include <qdom.h>
@@ -355,7 +358,7 @@ public:
     QDomNode::NodeType nodeType() const;
 };
 
-class QDomComment : QDomCharacterData
+class QDomComment : public QDomCharacterData
 {
 %TypeHeaderCode
 #include <qdom.h>
@@ -367,7 +370,7 @@ public:
     QDomNode::NodeType nodeType() const;
 };
 
-class QDomCDATASection : QDomText
+class QDomCDATASection : public QDomText
 {
 %TypeHeaderCode
 #include <qdom.h>
@@ -379,7 +382,7 @@ public:
     QDomNode::NodeType nodeType() const;
 };
 
-class QDomNotation : QDomNode
+class QDomNotation : public QDomNode
 {
 %TypeHeaderCode
 #include <qdom.h>
@@ -393,7 +396,7 @@ public:
     QDomNode::NodeType nodeType() const;
 };
 
-class QDomEntity : QDomNode
+class QDomEntity : public QDomNode
 {
 %TypeHeaderCode
 #include <qdom.h>
@@ -408,7 +411,7 @@ public:
     QDomNode::NodeType nodeType() const;
 };
 
-class QDomEntityReference : QDomNode
+class QDomEntityReference : public QDomNode
 {
 %TypeHeaderCode
 #include <qdom.h>
@@ -420,7 +423,7 @@ public:
     QDomNode::NodeType nodeType() const;
 };
 
-class QDomProcessingInstruction : QDomNode
+class QDomProcessingInstruction : public QDomNode
 {
 %TypeHeaderCode
 #include <qdom.h>

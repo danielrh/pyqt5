@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QThread : QObject
+class QThread : public QObject
 {
 %TypeHeaderCode
 #include <qthread.h>
@@ -61,13 +61,16 @@ public slots:
 
 public:
     bool wait(unsigned long msecs = ULONG_MAX) /ReleaseGIL/;
+%If (Qt_5_15_0 -)
+    bool wait(QDeadlineTimer deadline) [bool (QDeadlineTimer deadline = QDeadlineTimer(QDeadlineTimer::ForeverConstant::Forever))];
+%End
 
 signals:
     void started();
     void finished();
 
 protected:
-    virtual void run() /NewThread/;
+    virtual void run() /NewThread,ReleaseGIL/;
     int exec() /PyName=exec_,ReleaseGIL/;
 %If (Py_v3)
     int exec() /ReleaseGIL/;

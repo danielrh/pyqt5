@@ -2,7 +2,7 @@
 //
 // This file is part of the QtQuick Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QSGNode /NoDefaultCtors,Supertype=sip.wrapper/
+class QSGNode /Supertype=sip.wrapper/
 {
 %TypeHeaderCode
 #include <qsgnode.h>
@@ -240,9 +240,12 @@ public:
 
     void setFlags(QSGNode::Flags, bool enabled = true);
     virtual void preprocess();
+
+private:
+    QSGNode(const QSGNode &);
 };
 
-class QSGBasicGeometryNode : QSGNode /NoDefaultCtors/
+class QSGBasicGeometryNode : public QSGNode /NoDefaultCtors/
 {
 %TypeHeaderCode
 #include <qsgnode.h>
@@ -261,7 +264,7 @@ public:
     QSGGeometry *geometry();
 };
 
-class QSGGeometryNode : QSGBasicGeometryNode /NoDefaultCtors/
+class QSGGeometryNode : public QSGBasicGeometryNode
 {
 %TypeHeaderCode
 #include <qsgnode.h>
@@ -290,7 +293,7 @@ public:
     QSGMaterial *opaqueMaterial() const;
 };
 
-class QSGClipNode : QSGBasicGeometryNode /NoDefaultCtors/
+class QSGClipNode : public QSGBasicGeometryNode
 {
 %TypeHeaderCode
 #include <qsgnode.h>
@@ -305,7 +308,7 @@ public:
     QRectF clipRect() const;
 };
 
-class QSGTransformNode : QSGNode /NoDefaultCtors/
+class QSGTransformNode : public QSGNode
 {
 %TypeHeaderCode
 #include <qsgnode.h>
@@ -318,7 +321,7 @@ public:
     const QMatrix4x4 &matrix() const;
 };
 
-class QSGOpacityNode : QSGNode /NoDefaultCtors/
+class QSGOpacityNode : public QSGNode
 {
 %TypeHeaderCode
 #include <qsgnode.h>

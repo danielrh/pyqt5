@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QPauseAnimation : QAbstractAnimation
+class QPauseAnimation : public QAbstractAnimation
 {
 %TypeHeaderCode
 #include <qpauseanimation.h>
@@ -36,7 +36,4 @@ public:
 protected:
     virtual bool event(QEvent *e);
     virtual void updateCurrentTime(int);
-
-private:
-    QPauseAnimation(const QPauseAnimation &);
 };

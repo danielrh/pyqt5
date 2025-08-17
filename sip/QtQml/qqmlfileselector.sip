@@ -2,7 +2,7 @@
 //
 // This file is part of the QtQml Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_2_0 -)
 
-class QQmlFileSelector : QObject
+class QQmlFileSelector : public QObject
 {
 %TypeHeaderCode
 #include <qqmlfileselector.h>
@@ -42,9 +42,6 @@ public:
 %If (Qt_5_7_0 -)
     QFileSelector *selector() const;
 %End
-
-private:
-    QQmlFileSelector(const QQmlFileSelector &);
 };
 
 %End

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -37,9 +37,9 @@ class QLayoutItem /Supertype=sip.wrapper/
     }
     else
     {
-        // Cause a restart looking for a QLayout.
+        // Switch to the QObject convertor.
         *sipCppRet = sipCpp->layout();
-        sipType = sipType_QLayout;
+        sipType = sipType_QObject;
     }
 %End
 
@@ -65,7 +65,7 @@ public:
     virtual QSizePolicy::ControlTypes controlTypes() const;
 };
 
-class QSpacerItem : QLayoutItem
+class QSpacerItem : public QLayoutItem
 {
 %TypeHeaderCode
 #include <qlayoutitem.h>
@@ -88,7 +88,7 @@ public:
 %End
 };
 
-class QWidgetItem : QLayoutItem
+class QWidgetItem : public QLayoutItem
 {
 %TypeHeaderCode
 #include <qlayoutitem.h>

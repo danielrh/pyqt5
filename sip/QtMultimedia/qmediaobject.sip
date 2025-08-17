@@ -2,7 +2,7 @@
 //
 // This file is part of the QtMultimedia Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QMediaObject : QObject
+class QMediaObject : public QObject
 {
 %TypeHeaderCode
 #include <qmediaobject.h>
@@ -44,7 +44,8 @@ signals:
     void metaDataAvailableChanged(bool available);
     void metaDataChanged();
     void metaDataChanged(const QString &key, const QVariant &value);
-    void availabilityChanged(QMultimedia::AvailabilityStatus availability);
+    void availabilityChanged(QMultimedia::AvailabilityStatus availability /Constrained/);
+    void availabilityChanged(bool available);
 
 protected:
     QMediaObject(QObject *parent /TransferThis/, QMediaService *service);

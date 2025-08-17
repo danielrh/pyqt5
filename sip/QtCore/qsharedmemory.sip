@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QSharedMemory : QObject
+class QSharedMemory : public QObject
 {
 %TypeHeaderCode
 #include <qsharedmemory.h>
@@ -56,12 +56,12 @@ public:
     bool attach(QSharedMemory::AccessMode mode = QSharedMemory::ReadWrite);
     bool isAttached() const;
     bool detach();
-    SIP_PYOBJECT data() /TypeHint="sip.voidptr"/;
+    SIP_PYOBJECT data() /TypeHint="PyQt5.sip.voidptr"/;
 %MethodCode
         sipRes = sipConvertFromVoidPtrAndSize(sipCpp->data(), sipCpp->size());
 %End
 
-    SIP_PYOBJECT constData() const /TypeHint="sip.voidptr"/;
+    SIP_PYOBJECT constData() const /TypeHint="PyQt5.sip.voidptr"/;
 %MethodCode
         sipRes = sipConvertFromConstVoidPtrAndSize(sipCpp->constData(), sipCpp->size());
 %End
@@ -72,7 +72,4 @@ public:
     QString errorString() const;
     void setNativeKey(const QString &key);
     QString nativeKey() const;
-
-private:
-    QSharedMemory(const QSharedMemory &);
 };

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtMultimediaWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QCameraViewfinder : QVideoWidget
+class QCameraViewfinder : public QVideoWidget
 {
 %TypeHeaderCode
 #include <qcameraviewfinder.h>
@@ -38,7 +38,4 @@ public:
 
 protected:
     virtual bool setMediaObject(QMediaObject *object);
-
-private:
-    QCameraViewfinder(const QCameraViewfinder &);
 };

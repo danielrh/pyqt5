@@ -2,7 +2,7 @@
 //
 // This file is part of the QtMultimedia Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QMediaRecorder : QObject, QMediaBindableInterface
+class QMediaRecorder : public QObject, public QMediaBindableInterface
 {
 %TypeHeaderCode
 #include <qmediarecorder.h>
@@ -109,11 +109,10 @@ signals:
     void metaDataAvailableChanged(bool available);
     void metaDataWritableChanged(bool writable);
     void metaDataChanged(const QString &key, const QVariant &value);
-    void availabilityChanged(QMultimedia::AvailabilityStatus availability);
+    void metaDataChanged();
+    void availabilityChanged(QMultimedia::AvailabilityStatus availability /Constrained/);
+    void availabilityChanged(bool available);
 
 protected:
     virtual bool setMediaObject(QMediaObject *object);
-
-private:
-    QMediaRecorder(const QMediaRecorder &);
 };

@@ -1,6 +1,6 @@
 // This contains the implementation of the PyQtSlotProxy class.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -278,6 +278,33 @@ PyQtSlotProxy *PyQtSlotProxy::findSlotProxy(const QObject *transmitter,
     mutex->unlock();
 
     return proxy;
+}
+
+
+// Delete any slot proxy for a particular connection.
+void PyQtSlotProxy::deleteSlotProxy(const QMetaObject::Connection *connection)
+{
+    mutex->lock();
+
+    ProxyHash::iterator it(proxy_slots.begin());
+    ProxyHash::iterator end(proxy_slots.end());
+
+    while (it != end)
+    {
+        PyQtSlotProxy *sp = it.value();
+
+        if (sp->connection == *connection)
+        {
+            proxy_slots.erase(it);
+            sp->disable();
+
+            break;
+        }
+
+        ++it;
+    }
+
+    mutex->unlock();
 }
 
 

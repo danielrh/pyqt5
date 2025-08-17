@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QBoxLayout : QLayout
+class QBoxLayout : public QLayout
 {
 %TypeHeaderCode
 #include <qboxlayout.h>
@@ -43,7 +43,7 @@ public:
     void setDirection(QBoxLayout::Direction);
     void addSpacing(int size);
     void addStretch(int stretch = 0);
-    void addWidget(QWidget * /GetWrapper/, int stretch = 0, Qt::Alignment alignment = 0);
+    void addWidget(QWidget * /GetWrapper/, int stretch = 0, Qt::Alignment alignment = Qt::Alignment());
 %MethodCode
         Py_BEGIN_ALLOW_THREADS
         sipCpp->addWidget(a0, a1, *a2);
@@ -72,7 +72,7 @@ public:
     virtual void addItem(QLayoutItem * /Transfer/);
     void insertSpacing(int index, int size);
     void insertStretch(int index, int stretch = 0);
-    void insertWidget(int index, QWidget *widget /GetWrapper/, int stretch = 0, Qt::Alignment alignment = 0);
+    void insertWidget(int index, QWidget *widget /GetWrapper/, int stretch = 0, Qt::Alignment alignment = Qt::Alignment());
 %MethodCode
         Py_BEGIN_ALLOW_THREADS
         sipCpp->insertWidget(a0, a1, a2, *a3);
@@ -117,13 +117,10 @@ public:
     void insertSpacerItem(int index, QSpacerItem *spacerItem /Transfer/);
     void setStretch(int index, int stretch);
     int stretch(int index) const;
-    void insertItem(int index, QLayoutItem * /TransferThis/);
-
-private:
-    QBoxLayout(const QBoxLayout &);
+    void insertItem(int index, QLayoutItem * /Transfer/);
 };
 
-class QHBoxLayout : QBoxLayout
+class QHBoxLayout : public QBoxLayout
 {
 %TypeHeaderCode
 #include <qboxlayout.h>
@@ -133,12 +130,9 @@ public:
     QHBoxLayout();
     explicit QHBoxLayout(QWidget *parent /TransferThis/);
     virtual ~QHBoxLayout();
-
-private:
-    QHBoxLayout(const QHBoxLayout &);
 };
 
-class QVBoxLayout : QBoxLayout
+class QVBoxLayout : public QBoxLayout
 {
 %TypeHeaderCode
 #include <qboxlayout.h>
@@ -148,7 +142,4 @@ public:
     QVBoxLayout();
     explicit QVBoxLayout(QWidget *parent /TransferThis/);
     virtual ~QVBoxLayout();
-
-private:
-    QVBoxLayout(const QVBoxLayout &);
 };

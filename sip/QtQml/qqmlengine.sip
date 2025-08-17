@@ -2,7 +2,7 @@
 //
 // This file is part of the QtQml Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -53,7 +53,7 @@ private:
 
 QFlags<QQmlImageProviderBase::Flag> operator|(QQmlImageProviderBase::Flag f1, QFlags<QQmlImageProviderBase::Flag> f2);
 
-class QQmlEngine : QJSEngine
+class QQmlEngine : public QJSEngine
 {
 %TypeHeaderCode
 #include <qqmlengine.h>
@@ -169,6 +169,25 @@ public slots:
     void retranslate();
 %End
 
-private:
-    QQmlEngine(const QQmlEngine &);
+public:
+%If (Qt_5_12_0 -)
+    SIP_PYOBJECT singletonInstance(int qmlTypeId) /TypeHint="QObject"/;
+%MethodCode
+        QJSValue instance = sipCpp->singletonInstance<QJSValue>(a0);
+        
+        if (instance.isQObject())
+        {
+            sipRes = sipConvertFromType(instance.toQObject(), sipType_QObject, NULL);
+                
+            if (!sipRes)
+                sipError = sipErrorFail;
+        }
+        else
+        {
+            sipRes = Py_None;
+            Py_INCREF(sipRes);
+        }
+%End
+
+%End
 };

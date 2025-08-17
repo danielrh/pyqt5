@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QListView : QAbstractItemView
+class QListView : public QAbstractItemView
 {
 %TypeHeaderCode
 #include <qlistview.h>
@@ -137,6 +137,11 @@ protected:
     virtual void selectionChanged(const QItemSelection &selected, const QItemSelection &deselected);
     virtual void currentChanged(const QModelIndex &current, const QModelIndex &previous);
 
-private:
-    QListView(const QListView &);
+public:
+%If (Qt_5_12_0 -)
+    void setItemAlignment(Qt::Alignment alignment);
+%End
+%If (Qt_5_12_0 -)
+    Qt::Alignment itemAlignment() const;
+%End
 };

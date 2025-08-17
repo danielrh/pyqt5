@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QGuiApplication : QCoreApplication
+class QGuiApplication : public QCoreApplication
 {
 %TypeHeaderCode
 #include <qguiapplication.h>
@@ -172,6 +172,10 @@ public:
 %End
 
     virtual ~QGuiApplication() /ReleaseGIL/;
+%MethodCode
+        pyqt5_qtgui_cleanup_qobjects();
+%End
+
     static QWindowList allWindows();
     static QWindowList topLevelWindows();
     static QWindow *topLevelAt(const QPoint &pos);
@@ -221,14 +225,16 @@ signals:
 %If (Qt_5_2_0 -)
     void applicationStateChanged(Qt::ApplicationState state);
 %End
-
-public:
 %If (Qt_5_8_0 -)
     void applicationDisplayNameChanged();
 %End
+
+public:
     static void setApplicationDisplayName(const QString &name);
     static QString applicationDisplayName();
     static QWindow *modalWindow();
+    static QStyleHints *styleHints();
+    static QInputMethod *inputMethod();
     qreal devicePixelRatio() const;
 %If (PyQt_SessionManager)
     bool isSessionRestored() const;
@@ -297,12 +303,25 @@ public:
     static QScreen *screenAt(const QPoint &point);
 %End
 
-private:
-    QGuiApplication(const QGuiApplication &);
+signals:
+%If (Qt_5_11_0 -)
+    void fontChanged(const QFont &font);
+%End
+
+public:
+%If (Qt_5_14_0 -)
+    static void setHighDpiScaleFactorRoundingPolicy(Qt::HighDpiScaleFactorRoundingPolicy policy);
+%End
+%If (Qt_5_14_0 -)
+    static Qt::HighDpiScaleFactorRoundingPolicy highDpiScaleFactorRoundingPolicy();
+%End
 };
 
 %ModuleHeaderCode
 // Imports from QtCore.
+typedef void (*pyqt5_qtgui_cleanup_qobjects_t)();
+extern pyqt5_qtgui_cleanup_qobjects_t pyqt5_qtgui_cleanup_qobjects;
+
 typedef char **(*pyqt5_qtgui_from_argv_list_t)(PyObject *, int &);
 extern pyqt5_qtgui_from_argv_list_t pyqt5_qtgui_from_argv_list;
 
@@ -312,6 +331,7 @@ extern pyqt5_qtgui_update_argv_list_t pyqt5_qtgui_update_argv_list;
 
 %ModuleCode
 // Imports from QtCore.
+pyqt5_qtgui_cleanup_qobjects_t pyqt5_qtgui_cleanup_qobjects;
 pyqt5_qtgui_from_argv_list_t pyqt5_qtgui_from_argv_list;
 pyqt5_qtgui_update_argv_list_t pyqt5_qtgui_update_argv_list;
 
@@ -326,6 +346,9 @@ sipExportSymbol("qtgui_wrap_ancestors", (void *)qtgui_wrap_ancestors);
 
 %PostInitialisationCode
 // Imports from QtCore.
+pyqt5_qtgui_cleanup_qobjects = (pyqt5_qtgui_cleanup_qobjects_t)sipImportSymbol("pyqt5_cleanup_qobjects");
+Q_ASSERT(pyqt5_qtgui_cleanup_qobjects);
+
 pyqt5_qtgui_from_argv_list = (pyqt5_qtgui_from_argv_list_t)sipImportSymbol("pyqt5_from_argv_list");
 Q_ASSERT(pyqt5_qtgui_from_argv_list);
 

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtQuick Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QSGTexture : QObject
+class QSGTexture : public QObject
 {
 %TypeHeaderCode
 #include <qsgtexture.h>
@@ -41,7 +41,7 @@ public:
 
     enum Filtering
     {
-        None,
+        None /PyName=None_/,
         Nearest,
         Linear,
     };
@@ -82,14 +82,36 @@ public:
 %If (Qt_5_9_0 -)
     QSGTexture::AnisotropyLevel anisotropyLevel() const;
 %End
+%If (Qt_5_14_0 -)
+    int comparisonKey() const;
+%End
+%If (Qt_5_15_0 -)
+
+    struct NativeTexture
+    {
+%TypeHeaderCode
+#include <qsgtexture.h>
+%End
+
+        const void *object;
+        int layout;
+    };
+
+%End
+%If (Qt_5_15_0 -)
+    QSGTexture::NativeTexture nativeTexture() const;
+%End
 };
 
-class QSGDynamicTexture : QSGTexture
+class QSGDynamicTexture : public QSGTexture
 {
 %TypeHeaderCode
 #include <qsgtexture.h>
 %End
 
 public:
+%If (Qt_5_14_0 -)
+    QSGDynamicTexture();
+%End
     virtual bool updateTexture() = 0;
 };

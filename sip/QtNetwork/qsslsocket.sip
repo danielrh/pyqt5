@@ -2,7 +2,7 @@
 //
 // This file is part of the QtNetwork Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (PyQt_SSL)
 
-class QSslSocket : QTcpSocket
+class QSslSocket : public QTcpSocket
 {
 %TypeHeaderCode
 #include <qsslsocket.h>
@@ -189,9 +189,17 @@ public:
 %If (Qt_5_4_0 -)
     static QString sslLibraryBuildVersionString();
 %End
+%If (Qt_5_13_0 -)
+    QVector<QOcspResponse> ocspResponses() const;
+%End
+%If (Qt_5_15_0 -)
+    QList<QSslError> sslHandshakeErrors() const;
+%End
 
-private:
-    QSslSocket(const QSslSocket &);
+signals:
+%If (Qt_5_15_0 -)
+    void newSessionTicketReceived();
+%End
 };
 
 %End

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtMultimedia Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QCamera : QMediaObject
+class QCamera : public QMediaObject
 {
 %TypeHeaderCode
 #include <qcamera.h>
@@ -154,6 +154,9 @@ signals:
     void lockStatusChanged(QCamera::LockStatus, QCamera::LockChangeReason);
     void lockStatusChanged(QCamera::LockType, QCamera::LockStatus, QCamera::LockChangeReason);
     void error(QCamera::Error);
+%If (Qt_5_15_0 -)
+    void errorOccurred(QCamera::Error);
+%End
 
 public:
 %If (Qt_5_5_0 -)
@@ -189,9 +192,6 @@ public:
 %If (Qt_5_5_0 -)
     QList<QVideoFrame::PixelFormat> supportedViewfinderPixelFormats(const QCameraViewfinderSettings &settings = QCameraViewfinderSettings()) const;
 %End
-
-private:
-    QCamera(const QCamera &);
 };
 
 QFlags<QCamera::LockType> operator|(QCamera::LockType f1, QFlags<QCamera::LockType> f2);

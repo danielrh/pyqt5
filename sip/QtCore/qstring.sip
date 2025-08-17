@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -21,7 +21,7 @@
 
 
 // QString mapped type.
-%MappedType QString /AllowNone,TypeHint="str",TypeHintValue="''"/
+%MappedType QString /AllowNone, TypeHintIn="Optional[str]", TypeHintOut="str", TypeHintValue="''"/
 {
 %TypeHeaderCode
 #include <qstring.h>
@@ -42,15 +42,6 @@ if (sipPy == Py_None)
 
     return sipGetState(sipTransferObj);
 }
-
-#if PY_MAJOR_VERSION < 3
-if (PyString_Check(sipPy))
-{
-    *sipCppPtr = new QString(PyString_AsString(sipPy));
-
-    return sipGetState(sipTransferObj);
-}
-#endif
 
 *sipCppPtr = new QString(qpycore_PyObject_AsQString(sipPy));
 

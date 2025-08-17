@@ -1,6 +1,6 @@
 // This contains the meta-type used by PyQt.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -91,7 +91,7 @@ static qpycore_metaobject *create_dynamic_metaobject(sipWrapperType *wt)
     QList<ClassInfo> class_info_list = qpycore_get_class_info_list();
 
     // Get any enums/flags.
-    QList<EnumsFlags> enums_flags_list = qpycore_get_enums_flags_list();
+    QList<EnumFlag> enums_flags_list = qpycore_get_enums_flags_list();
 
     // Get the super-type's meta-object.
     PyTypeObject *tp_base;
@@ -137,10 +137,13 @@ static qpycore_metaobject *create_dynamic_metaobject(sipWrapperType *wt)
     // Set up any enums/flags.
     for (int i = 0; i < enums_flags_list.count(); ++i)
     {
-        const EnumsFlags &ef = enums_flags_list.at(i);
+        const EnumFlag &ef = enums_flags_list.at(i);
 
         QMetaEnumBuilder enum_builder = builder.addEnumerator(ef.name);
         enum_builder.setIsFlag(ef.isFlag);
+#if QT_VERSION >= 0x050a00
+        enum_builder.setIsScoped(ef.isScoped);
+#endif
 
         QHash<QByteArray, int>::const_iterator it = ef.keys.constBegin();
 
@@ -183,7 +186,7 @@ static qpycore_metaobject *create_dynamic_metaobject(sipWrapperType *wt)
     // Add the properties to the meta-object.
     QMapIterator<uint, PropertyData> it(pprops);
 
-    for (int p = 0; it.hasNext(); ++p)
+    while (it.hasNext())
     {
         it.next();
 
@@ -381,10 +384,12 @@ static int trawl_type(PyTypeObject *pytype, qpycore_metaobject *qo,
         QMetaObjectBuilder &builder, QList<const qpycore_pyqtSignal *> &psigs,
         QMap<uint, PropertyData> &pprops)
 {
+    int rc = 0;
     Py_ssize_t pos = 0;
     PyObject *key, *value, *dict;
 
-    dict = sipPyTypeDict(pytype);
+    if ((dict = sipPyTypeDictRef(pytype)) == NULL)
+        return -1;
 
     while (PyDict_Next(dict, &pos, &key, &value))
     {
@@ -404,10 +409,25 @@ static int trawl_type(PyTypeObject *pytype, qpycore_metaobject *qo,
                     PyObject *decoration = PyList_GetItem(sig_obj, i);
                     Chimera::Signature *slot_signature = Chimera::Signature::fromPyObject(decoration);
 
-                    PyQtSlot *slot = new PyQtSlot(value, (PyObject *)pytype,
-                            slot_signature);;
+                    // Check if a slot of the same signature has already been
+                    // defined.  This typically happens with sub-classed
+                    // mixins.
+                    bool overridden = false;
 
-                    qo->pslots.append(slot);
+                    for (int i = 0; i < qo->pslots.size(); ++i)
+                        if (qo->pslots.at(i)->slotSignature()->signature == slot_signature->signature)
+                        {
+                            overridden = true;
+                            break;
+                        }
+
+                    if (!overridden)
+                    {
+                        PyQtSlot *slot = new PyQtSlot(value,
+                                (PyObject *)pytype, slot_signature);
+
+                        qo->pslots.append(slot);
+                    }
                 }
             }
 
@@ -427,7 +447,10 @@ static int trawl_type(PyTypeObject *pytype, qpycore_metaobject *qo,
                 // It is a property.
 
                 if (!ascii_key)
-                    return -1;
+                {
+                    rc = -1;
+                    break;
+                }
 
                 Py_INCREF(value);
 
@@ -448,7 +471,10 @@ static int trawl_type(PyTypeObject *pytype, qpycore_metaobject *qo,
                 // It is a signal.
 
                 if (!ascii_key)
-                    return -1;
+                {
+                    rc = -1;
+                    break;
+                }
 
                 qpycore_pyqtSignal *ps = (qpycore_pyqtSignal *)value;
 
@@ -472,7 +498,9 @@ static int trawl_type(PyTypeObject *pytype, qpycore_metaobject *qo,
         }
     }
 
-    return 0;
+    Py_DECREF(dict);
+
+    return rc;
 }
 
 

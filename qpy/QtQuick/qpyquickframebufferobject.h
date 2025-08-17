@@ -1,6 +1,6 @@
 // This is the definition of the QPyQuickFramebufferObject classes.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -58,6 +58,7 @@ class QPyQuickFramebufferObject##n : public QPyQuickFramebufferObject \
 public: \
     QPyQuickFramebufferObject##n(QQuickItem *parent = 0); \
     static QMetaObject staticMetaObject; \
+    virtual const QMetaObject *metaObject() const; \
     virtual int typeNr() const {return n##U;} \
 private: \
     QPyQuickFramebufferObject##n(const QPyQuickFramebufferObject##n &); \

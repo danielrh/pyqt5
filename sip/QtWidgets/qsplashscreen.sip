@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QSplashScreen : QWidget
+class QSplashScreen : public QWidget
 {
 %TypeHeaderCode
 #include <qsplashscreen.h>
@@ -29,6 +29,9 @@ class QSplashScreen : QWidget
 public:
     QSplashScreen(const QPixmap &pixmap = QPixmap(), Qt::WindowFlags flags = Qt::WindowFlags());
     QSplashScreen(QWidget *parent /TransferThis/, const QPixmap &pixmap = QPixmap(), Qt::WindowFlags flags = Qt::WindowFlags());
+%If (Qt_5_15_0 -)
+    QSplashScreen(QScreen *screen, const QPixmap &pixmap = QPixmap(), Qt::WindowFlags flags = Qt::WindowFlags());
+%End
     virtual ~QSplashScreen();
     void setPixmap(const QPixmap &pixmap);
     const QPixmap pixmap() const;
@@ -49,7 +52,4 @@ protected:
     virtual void drawContents(QPainter *painter);
     virtual bool event(QEvent *e);
     virtual void mousePressEvent(QMouseEvent *);
-
-private:
-    QSplashScreen(const QSplashScreen &);
 };

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWebSockets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_3_0 -)
 
-class QWebSocket : QObject
+class QWebSocket : public QObject
 {
 %TypeHeaderCode
 #include <qwebsocket.h>
@@ -136,8 +136,37 @@ signals:
 %End
 %End
 
-private:
-    QWebSocket(const QWebSocket &);
+public:
+%If (Qt_5_12_0 -)
+    qint64 bytesToWrite() const;
+%End
+%If (Qt_5_15_0 -)
+    void setMaxAllowedIncomingFrameSize(quint64 maxAllowedIncomingFrameSize);
+%End
+%If (Qt_5_15_0 -)
+    quint64 maxAllowedIncomingFrameSize() const;
+%End
+%If (Qt_5_15_0 -)
+    void setMaxAllowedIncomingMessageSize(quint64 maxAllowedIncomingMessageSize);
+%End
+%If (Qt_5_15_0 -)
+    quint64 maxAllowedIncomingMessageSize() const;
+%End
+%If (Qt_5_15_0 -)
+    static quint64 maxIncomingMessageSize();
+%End
+%If (Qt_5_15_0 -)
+    static quint64 maxIncomingFrameSize();
+%End
+%If (Qt_5_15_0 -)
+    void setOutgoingFrameSize(quint64 outgoingFrameSize);
+%End
+%If (Qt_5_15_0 -)
+    quint64 outgoingFrameSize() const;
+%End
+%If (Qt_5_15_0 -)
+    static quint64 maxOutgoingFrameSize();
+%End
 };
 
 %End

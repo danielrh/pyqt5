@@ -2,7 +2,7 @@
 //
 // This file is part of the QtSvg Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QSvgRenderer : QObject
+class QSvgRenderer : public QObject
 {
 %TypeHeaderCode
 #include <qsvgrenderer.h>
@@ -87,4 +87,15 @@ public slots:
 
 signals:
     void repaintNeeded();
+
+public:
+%If (Qt_5_15_0 -)
+    Qt::AspectRatioMode aspectRatioMode() const;
+%End
+%If (Qt_5_15_0 -)
+    void setAspectRatioMode(Qt::AspectRatioMode mode);
+%End
+%If (Qt_5_15_0 -)
+    QTransform transformForElement(const QString &id) const;
+%End
 };

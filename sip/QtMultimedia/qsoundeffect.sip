@@ -2,7 +2,7 @@
 //
 // This file is part of the QtMultimedia Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QSoundEffect : QObject
+class QSoundEffect : public QObject
 {
 %TypeHeaderCode
 #include <qsoundeffect.h>
@@ -41,6 +41,9 @@ public:
     };
 
     explicit QSoundEffect(QObject *parent /TransferThis/ = 0);
+%If (Qt_5_13_0 -)
+    QSoundEffect(const QAudioDeviceInfo &audioDevice, QObject *parent /TransferThis/ = 0);
+%End
     virtual ~QSoundEffect();
     static QStringList supportedMimeTypes();
     QUrl source() const;
@@ -72,7 +75,4 @@ signals:
 public slots:
     void play();
     void stop();
-
-private:
-    QSoundEffect(const QSoundEffect &);
 };

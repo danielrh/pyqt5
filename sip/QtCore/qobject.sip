@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -313,71 +313,81 @@ static PyObject *qtcore_FindChildren(const QObject *parent, PyObject *types, con
         sipTypeDef **type;
         int yes, no;
     } graph[] = {
-        {sipName_QSettings, &sipType_QSettings, -1, 1},
-        {sipName_QAbstractAnimation, &sipType_QAbstractAnimation, 25, 2},
-        {sipName_QAbstractState, &sipType_QAbstractState, 31, 3},
+        {sipName_QAbstractAnimation, &sipType_QAbstractAnimation, 25, 1},
+        {sipName_QAbstractEventDispatcher, &sipType_QAbstractEventDispatcher, -1, 2},
+        {sipName_QAbstractItemModel, &sipType_QAbstractItemModel, 31, 3},
+        {sipName_QAbstractState, &sipType_QAbstractState, 39, 4},
+        {sipName_QAbstractTransition, &sipType_QAbstractTransition, 43, 5},
+        {sipName_QIODevice, &sipType_QIODevice, 45, 6},
+        {sipName_QCoreApplication, &sipType_QCoreApplication, -1, 7},
+        {sipName_QEventLoop, &sipType_QEventLoop, -1, 8},
     #if QT_VERSION >= 0x050200
-        {sipName_QFileSelector, &sipType_QFileSelector, -1, 4},
+        {sipName_QFileSelector, &sipType_QFileSelector, -1, 9},
     #else
-        {0, 0, -1, 4},
+        {0, 0, -1, 9},
     #endif
-        {sipName_QTimer, &sipType_QTimer, -1, 5},
-        {sipName_QItemSelectionModel, &sipType_QItemSelectionModel, -1, 6},
-        {sipName_QSocketNotifier, &sipType_QSocketNotifier, -1, 7},
-        {sipName_QIODevice, &sipType_QIODevice, 35, 8},
-        {sipName_QObjectCleanupHandler, &sipType_QObjectCleanupHandler, -1, 9},
-        {sipName_QAbstractTransition, &sipType_QAbstractTransition, 41, 10},
-        {sipName_QThread, &sipType_QThread, -1, 11},
-        {sipName_QTranslator, &sipType_QTranslator, -1, 12},
-        {sipName_QPluginLoader, &sipType_QPluginLoader, -1, 13},
+        {sipName_QFileSystemWatcher, &sipType_QFileSystemWatcher, -1, 10},
+        {sipName_QItemSelectionModel, &sipType_QItemSelectionModel, -1, 11},
+        {sipName_QLibrary, &sipType_QLibrary, -1, 12},
+        {sipName_QMimeData, &sipType_QMimeData, -1, 13},
+        {sipName_QObjectCleanupHandler, &sipType_QObjectCleanupHandler, -1, 14},
+        {sipName_QPluginLoader, &sipType_QPluginLoader, -1, 15},
+        {sipName_QSettings, &sipType_QSettings, -1, 16},
+        {sipName_QSharedMemory, &sipType_QSharedMemory, -1, 17},
+        {sipName_QSignalMapper, &sipType_QSignalMapper, -1, 18},
+        {sipName_QSocketNotifier, &sipType_QSocketNotifier, -1, 19},
+        {sipName_QThread, &sipType_QThread, -1, 20},
+        {sipName_QThreadPool, &sipType_QThreadPool, -1, 21},
+        {sipName_QTimeLine, &sipType_QTimeLine, -1, 22},
+        {sipName_QTimer, &sipType_QTimer, -1, 23},
+        {sipName_QTranslator, &sipType_QTranslator, -1, 24},
     #if defined(Q_OS_WIN)
-        {sipName_QWinEventNotifier, &sipType_QWinEventNotifier, -1, 14},
+        {sipName_QWinEventNotifier, &sipType_QWinEventNotifier, -1, -1},
     #else
-        {0, 0, -1, 14},
+        {0, 0, -1, -1},
     #endif
-        {sipName_QMimeData, &sipType_QMimeData, -1, 15},
-        {sipName_QSignalMapper, &sipType_QSignalMapper, -1, 16},
-        {sipName_QAbstractEventDispatcher, &sipType_QAbstractEventDispatcher, -1, 17},
-        {sipName_QThreadPool, &sipType_QThreadPool, -1, 18},
-        {sipName_QCoreApplication, &sipType_QCoreApplication, -1, 19},
-        {sipName_QFileSystemWatcher, &sipType_QFileSystemWatcher, -1, 20},
-        {sipName_QSharedMemory, &sipType_QSharedMemory, -1, 21},
-        {sipName_QAbstractItemModel, &sipType_QAbstractItemModel, 43, 22},
-        {sipName_QEventLoop, &sipType_QEventLoop, -1, 23},
-        {sipName_QLibrary, &sipType_QLibrary, -1, 24},
-        {sipName_QTimeLine, &sipType_QTimeLine, -1, -1},
-        {sipName_QPauseAnimation, &sipType_QPauseAnimation, -1, 26},
-        {sipName_QAnimationGroup, &sipType_QAnimationGroup, 28, 27},
+        {sipName_QAnimationGroup, &sipType_QAnimationGroup, 28, 26},
+        {sipName_QPauseAnimation, &sipType_QPauseAnimation, -1, 27},
         {sipName_QVariantAnimation, &sipType_QVariantAnimation, 30, -1},
-        {sipName_QSequentialAnimationGroup, &sipType_QSequentialAnimationGroup, -1, 29},
-        {sipName_QParallelAnimationGroup, &sipType_QParallelAnimationGroup, -1, -1},
+        {sipName_QParallelAnimationGroup, &sipType_QParallelAnimationGroup, -1, 29},
+        {sipName_QSequentialAnimationGroup, &sipType_QSequentialAnimationGroup, -1, -1},
         {sipName_QPropertyAnimation, &sipType_QPropertyAnimation, -1, -1},
-        {sipName_QHistoryState, &sipType_QHistoryState, -1, 32},
-        {sipName_QFinalState, &sipType_QFinalState, -1, 33},
-        {sipName_QState, &sipType_QState, 34, -1},
+        {sipName_QAbstractListModel, &sipType_QAbstractListModel, 35, 32},
+        {sipName_QAbstractProxyModel, &sipType_QAbstractProxyModel, 36, 33},
+        {sipName_QAbstractTableModel, &sipType_QAbstractTableModel, -1, 34},
+    #if QT_VERSION >= 0x050d00
+        {sipName_QConcatenateTablesProxyModel, &sipType_QConcatenateTablesProxyModel, -1, -1},
+    #else
+        {0, 0, -1, -1},
+    #endif
+        {sipName_QStringListModel, &sipType_QStringListModel, -1, -1},
+        {sipName_QIdentityProxyModel, &sipType_QIdentityProxyModel, -1, 37},
+        {sipName_QSortFilterProxyModel, &sipType_QSortFilterProxyModel, -1, 38},
+    #if QT_VERSION >= 0x050d00
+        {sipName_QTransposeProxyModel, &sipType_QTransposeProxyModel, -1, -1},
+    #else
+        {0, 0, -1, -1},
+    #endif
+        {sipName_QFinalState, &sipType_QFinalState, -1, 40},
+        {sipName_QHistoryState, &sipType_QHistoryState, -1, 41},
+        {sipName_QState, &sipType_QState, 42, -1},
         {sipName_QStateMachine, &sipType_QStateMachine, -1, -1},
-        {sipName_QBuffer, &sipType_QBuffer, -1, 36},
-        {sipName_QFileDevice, &sipType_QFileDevice, 38, 37},
+        {sipName_QEventTransition, &sipType_QEventTransition, -1, 44},
+        {sipName_QSignalTransition, &sipType_QSignalTransition, -1, -1},
+        {sipName_QBuffer, &sipType_QBuffer, -1, 46},
+        {sipName_QFileDevice, &sipType_QFileDevice, 48, 47},
     #if !defined(QT_NO_PROCESS)
         {sipName_QProcess, &sipType_QProcess, -1, -1},
     #else
         {0, 0, -1, -1},
     #endif
+        {sipName_QFile, &sipType_QFile, 50, 49},
     #if QT_VERSION >= 0x050100
-        {sipName_QSaveFile, &sipType_QSaveFile, -1, 39},
+        {sipName_QSaveFile, &sipType_QSaveFile, -1, -1},
     #else
-        {0, 0, -1, 39},
+        {0, 0, -1, -1},
     #endif
-        {sipName_QFile, &sipType_QFile, 40, -1},
         {sipName_QTemporaryFile, &sipType_QTemporaryFile, -1, -1},
-        {sipName_QSignalTransition, &sipType_QSignalTransition, -1, 42},
-        {sipName_QEventTransition, &sipType_QEventTransition, -1, -1},
-        {sipName_QAbstractListModel, &sipType_QAbstractListModel, 46, 44},
-        {sipName_QAbstractProxyModel, &sipType_QAbstractProxyModel, 47, 45},
-        {sipName_QAbstractTableModel, &sipType_QAbstractTableModel, -1, -1},
-        {sipName_QStringListModel, &sipType_QStringListModel, -1, -1},
-        {sipName_QSortFilterProxyModel, &sipType_QSortFilterProxyModel, -1, 48},
-        {sipName_QIdentityProxyModel, &sipType_QIdentityProxyModel, -1, -1},
     };
     
     int i = 0;
@@ -434,7 +444,7 @@ callable.
         return qpycore_pyqtconfigure(sipSelf, sipArgs, sipKwds);
 %End
 
-    SIP_PYOBJECT __getattr__(const char *name) const;
+    SIP_PYOBJECT __getattr__(const char *name /Encoding="UTF-8"/) const /NoTypeHint/;
 %MethodCode
         sipRes = qpycore_qobject_getattr(sipCpp, sipSelf, a0);
 %End
@@ -449,7 +459,7 @@ callable.
         sipRes = new QString(QCoreApplication::translate(sipPyTypeName(Py_TYPE(sipSelf)), a0, a1, a2));
 %End
 
-    SIP_PYOBJECT findChild(SIP_PYTYPE type, const QString &name = QString(), Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="QObject"/;
+    SIP_PYOBJECT findChild(SIP_PYTYPE type /TypeHint="Type[QObjectT]"/, const QString &name = QString(), Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="QObjectT"/;
 %MethodCode
         sipRes = qtcore_FindChild(sipCpp, qtcore_type_to_tuple(a0), *a1, *a2);
         
@@ -457,7 +467,7 @@ callable.
             sipIsErr = 1;
 %End
 
-    SIP_PYOBJECT findChild(SIP_PYTUPLE types /TypeHintValue="()"/, const QString &name = QString(), Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="QObject"/;
+    SIP_PYOBJECT findChild(SIP_PYTUPLE types /TypeHint="Tuple[Type[QObjectT], ...]", TypeHintValue="()"/, const QString &name = QString(), Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="QObjectT"/;
 %MethodCode
         sipRes = qtcore_FindChild(sipCpp, qtcore_check_tuple_types(a0), *a1, *a2);
         
@@ -465,7 +475,7 @@ callable.
             sipIsErr = 1;
 %End
 
-    SIP_PYLIST findChildren(SIP_PYTYPE type, const QString &name = QString(), Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="List[QObject]"/;
+    SIP_PYLIST findChildren(SIP_PYTYPE type /TypeHint="Type[QObjectT]"/, const QString &name = QString(), Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="List[QObjectT]"/;
 %MethodCode
         sipRes = qtcore_FindChildren(sipCpp, qtcore_type_to_tuple(a0), *a1, *a2);
         
@@ -473,7 +483,7 @@ callable.
             sipIsErr = 1;
 %End
 
-    SIP_PYLIST findChildren(SIP_PYTUPLE types /TypeHintValue="()"/, const QString &name = QString(), Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="List[QObject]"/;
+    SIP_PYLIST findChildren(SIP_PYTUPLE types /TypeHint="Tuple[Type[QObjectT], ...]", TypeHintValue="()"/, const QString &name = QString(), Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="List[QObjectT]"/;
 %MethodCode
         sipRes = qtcore_FindChildren(sipCpp, qtcore_check_tuple_types(a0), *a1, *a2);
         
@@ -481,7 +491,7 @@ callable.
             sipIsErr = 1;
 %End
 
-    SIP_PYLIST findChildren(SIP_PYTYPE type, const QRegExp &regExp, Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="List[QObject]"/;
+    SIP_PYLIST findChildren(SIP_PYTYPE type /TypeHint="Type[QObjectT]"/, const QRegExp &regExp, Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="List[QObjectT]"/;
 %MethodCode
         sipRes = qtcore_FindChildren(sipCpp, qtcore_type_to_tuple(a0), *a1, *a2);
         
@@ -489,7 +499,7 @@ callable.
             sipIsErr = 1;
 %End
 
-    SIP_PYLIST findChildren(SIP_PYTUPLE types /TypeHintValue="()"/, const QRegExp &regExp, Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="List[QObject]"/;
+    SIP_PYLIST findChildren(SIP_PYTUPLE types /TypeHint="Tuple[Type[QObjectT], ...]", TypeHintValue="()"/, const QRegExp &regExp, Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="List[QObjectT]"/;
 %MethodCode
         sipRes = qtcore_FindChildren(sipCpp, qtcore_check_tuple_types(a0), *a1, *a2);
         
@@ -497,7 +507,7 @@ callable.
             sipIsErr = 1;
 %End
 
-    SIP_PYLIST findChildren(SIP_PYTYPE type, const QRegularExpression &re, Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="List[QObject]"/;
+    SIP_PYLIST findChildren(SIP_PYTYPE type /TypeHint="Type[QObjectT]"/, const QRegularExpression &re, Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="List[QObjectT]"/;
 %MethodCode
         sipRes = qtcore_FindChildren(sipCpp, qtcore_type_to_tuple(a0), *a1, *a2);
         
@@ -505,7 +515,7 @@ callable.
             sipIsErr = 1;
 %End
 
-    SIP_PYLIST findChildren(SIP_PYTUPLE types /TypeHintValue="()"/, const QRegularExpression &re, Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="List[QObject]"/;
+    SIP_PYLIST findChildren(SIP_PYTUPLE types /TypeHint="Tuple[Type[QObjectT], ...]", TypeHintValue="()"/, const QRegularExpression &re, Qt::FindChildOptions options = Qt::FindChildrenRecursively) const /TypeHint="List[QObjectT]"/;
 %MethodCode
         sipRes = qtcore_FindChildren(sipCpp, qtcore_check_tuple_types(a0), *a1, *a2);
         
@@ -628,6 +638,7 @@ protected:
     bool isSignalConnected(const QMetaMethod &signal) const;
 
 public:
+    static bool disconnect(const QMetaObject::Connection &);
     SIP_PYOBJECT disconnect() const /TypeHint=""/;
 %MethodCode
         sipRes = qpycore_qobject_disconnect(sipCpp);
@@ -642,9 +653,19 @@ SIP_PYOBJECT Q_CLASSINFO(const char *name, const char *value) /TypeHint=""/;
     sipRes = qpycore_ClassInfo(a0, a1);
 %End
 
+SIP_PYOBJECT Q_ENUM(SIP_PYOBJECT /TypeHint="Union[type, enum.Enum]"/) /TypeHint=""/;
+%MethodCode
+    sipRes = qpycore_Enum(a0);
+%End
+
 SIP_PYOBJECT Q_ENUMS(...) /TypeHint=""/;
 %MethodCode
     sipRes = qpycore_Enums(a0);
+%End
+
+SIP_PYOBJECT Q_FLAG(SIP_PYOBJECT /TypeHint="Union[type, enum.Enum]"/) /TypeHint=""/;
+%MethodCode
+    sipRes = qpycore_Flag(a0);
 %End
 
 SIP_PYOBJECT Q_FLAGS(...) /TypeHint=""/;
@@ -670,7 +691,7 @@ SIP_PYOBJECT QT_TRANSLATE_NOOP(SIP_PYOBJECT /TypeHint="str"/, SIP_PYOBJECT /Type
     sipRes = a1;
 %End
 
-SIP_PYOBJECT pyqtSlot(... types, const char *name = 0, const char *result = 0) /NoArgParser, TypeHint="Callable[..., Optional[str]]"/;
+SIP_PYOBJECT pyqtSlot(... types, const char *name = 0, const char *result = 0) /NoArgParser, NoTypeHint/;
 %Docstring
 @pyqtSlot(*types, name: Optional[str], result: Optional[str])
 
@@ -730,6 +751,16 @@ private:
 #define sipQtDisconnect             0
 #define sipQtSameSignalSlotName     0
 #define sipQtFindSipslot            0
+%End
+
+%PreInitialisationCode
+#if defined(Q_OS_DARWIN)
+    // This works around a problem (possibly a clash between Qt and Python)
+    // began with Qt v5.11 that causes missed paint events.  Only set the
+    // variable if it hasn't already been given a value.
+    if (qgetenv("QT_MAC_WANTS_LAYER").isNull())
+        qputenv("QT_MAC_WANTS_LAYER", "1");
+#endif
 %End
 
 %InitialisationCode

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtLocation Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_5_0 -)
 
-class QPlaceDetailsReply : QPlaceReply
+class QPlaceDetailsReply : public QPlaceReply
 {
 %TypeHeaderCode
 #include <qplacedetailsreply.h>
@@ -36,9 +36,6 @@ public:
 
 protected:
     void setPlace(const QPlace &place);
-
-private:
-    QPlaceDetailsReply(const QPlaceDetailsReply &);
 };
 
 %End

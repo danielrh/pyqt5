@@ -2,7 +2,7 @@
 //
 // This file is part of the QtQuick Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QQuickView : QQuickWindow
+class QQuickView : public QQuickWindow /ExportDerived/
 {
 %TypeHeaderCode
 #include <qquickview.h>
@@ -59,6 +59,9 @@ public:
 
 public slots:
     void setSource(const QUrl &) /ReleaseGIL/;
+%If (Qt_5_14_0 -)
+    void setInitialProperties(const QVariantMap &initialProperties);
+%End
 
 signals:
     void statusChanged(QQuickView::Status);
@@ -71,7 +74,4 @@ protected:
     virtual void mousePressEvent(QMouseEvent *);
     virtual void mouseReleaseEvent(QMouseEvent *);
     virtual void mouseMoveEvent(QMouseEvent *);
-
-private:
-    QQuickView(const QQuickView &);
 };

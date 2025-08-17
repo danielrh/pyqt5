@@ -2,7 +2,7 @@
 //
 // This file is part of the QtMultimedia Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -23,7 +23,7 @@
 class QGraphicsVideoItem /External/;
 class QVideoWidget /External/;
 
-class QMediaPlayer : QMediaObject
+class QMediaPlayer : public QMediaObject
 {
 %TypeHeaderCode
 #include <qmediaplayer.h>
@@ -69,13 +69,16 @@ public:
         ServiceMissingError,
     };
 
-    QMediaPlayer(QObject *parent /TransferThis/ = 0, QMediaPlayer::Flags flags = 0);
+    QMediaPlayer(QObject *parent /TransferThis/ = 0, QMediaPlayer::Flags flags = QMediaPlayer::Flags());
     virtual ~QMediaPlayer();
-    static QMultimedia::SupportEstimate hasSupport(const QString &mimeType, const QStringList &codecs = QStringList(), QMediaPlayer::Flags flags = 0);
-    static QStringList supportedMimeTypes(QMediaPlayer::Flags flags = 0);
+    static QMultimedia::SupportEstimate hasSupport(const QString &mimeType, const QStringList &codecs = QStringList(), QMediaPlayer::Flags flags = QMediaPlayer::Flags());
+    static QStringList supportedMimeTypes(QMediaPlayer::Flags flags = QMediaPlayer::Flags());
     void setVideoOutput(QVideoWidget *);
     void setVideoOutput(QGraphicsVideoItem *);
     void setVideoOutput(QAbstractVideoSurface *surface);
+%If (Qt_5_15_0 -)
+    void setVideoOutput(const QVector<QAbstractVideoSurface *> &surfaces);
+%End
     QMediaContent media() const;
     const QIODevice *mediaStream() const;
     QMediaPlaylist *playlist() const;
@@ -143,6 +146,19 @@ signals:
     void audioRoleChanged(QAudio::Role role);
 %End
 
-private:
-    QMediaPlayer(const QMediaPlayer &);
+public:
+%If (Qt_5_11_0 -)
+    QString customAudioRole() const;
+%End
+%If (Qt_5_11_0 -)
+    void setCustomAudioRole(const QString &audioRole);
+%End
+%If (Qt_5_11_0 -)
+    QStringList supportedCustomAudioRoles() const;
+%End
+
+signals:
+%If (Qt_5_11_0 -)
+    void customAudioRoleChanged(const QString &role);
+%End
 };

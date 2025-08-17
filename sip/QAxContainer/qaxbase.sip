@@ -1,6 +1,6 @@
 // This is the SIP interface definition for QAxBase.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -40,7 +40,7 @@ public:
         Py_END_ALLOW_THREADS
 
         // Update the input list with the (possibly) new values.
-        for (SIP_SSIZE_T i = 0; i < PyList_Size(a1Wrapper); ++i)
+        for (Py_ssize_t i = 0; i < PyList_Size(a1Wrapper); ++i)
         {
             QVariant *v = new QVariant(a1->at(i));
             PyObject *v_obj = sipConvertFromNewType(v, sipType_QVariant, NULL);
@@ -79,7 +79,7 @@ public:
         Py_END_ALLOW_THREADS
 
         // Update the input list with the (possibly) new values.
-        for (SIP_SSIZE_T i = 0; i < PyList_Size(a1Wrapper); ++i)
+        for (Py_ssize_t i = 0; i < PyList_Size(a1Wrapper); ++i)
         {
             QVariant *v = new QVariant(a1->at(i));
             PyObject *v_obj = sipConvertFromNewType(v, sipType_QVariant, NULL);
@@ -143,6 +143,11 @@ public:
     void disableMetaObject();
     void disableClassInfo();
     void disableEventSink();
+
+%If (Qt_5_13_0 -)
+    unsigned long classContext() const;
+    void setClassContext(unsigned long classContext);
+%End
 
 protected:
     //virtual bool initialize(IUnknown** ptr);

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtBluetooth Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -35,6 +35,9 @@ public:
         ComputerDevice,
         PhoneDevice,
         LANAccessDevice,
+%If (Qt_5_13_0 -)
+        NetworkDevice,
+%End
         AudioVideoDevice,
         PeripheralDevice,
         ImagingDevice,
@@ -201,6 +204,9 @@ public:
     qint16 rssi() const;
     void setRssi(qint16 signal);
     void setServiceUuids(const QList<QBluetoothUuid> &uuids, QBluetoothDeviceInfo::DataCompleteness completeness);
+%If (Qt_5_13_0 -)
+    void setServiceUuids(const QVector<QBluetoothUuid> &uuids);
+%End
     QList<QBluetoothUuid> serviceUuids(QBluetoothDeviceInfo::DataCompleteness *completeness /Out/ = 0) const;
     QBluetoothDeviceInfo::DataCompleteness serviceUuidsCompleteness() const;
 %If (Qt_5_4_0 -)
@@ -228,6 +234,32 @@ public:
 %End
 %If (Qt_5_5_0 -)
     QBluetoothUuid deviceUuid() const;
+%End
+%If (Qt_5_12_0 -)
+
+    enum class Field
+    {
+        None /PyName=None_/,
+        RSSI,
+        ManufacturerData,
+        All,
+    };
+
+%End
+%If (Qt_5_12_0 -)
+    typedef QFlags<QBluetoothDeviceInfo::Field> Fields;
+%End
+%If (Qt_5_12_0 -)
+    QVector<quint16> manufacturerIds() const;
+%End
+%If (Qt_5_12_0 -)
+    QByteArray manufacturerData(quint16 manufacturerId) const;
+%End
+%If (Qt_5_12_0 -)
+    bool setManufacturerData(quint16 manufacturerId, const QByteArray &data);
+%End
+%If (Qt_5_12_0 -)
+    QHash<quint16, QByteArray> manufacturerData() const;
 %End
 };
 

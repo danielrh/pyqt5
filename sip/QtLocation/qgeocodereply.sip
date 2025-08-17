@@ -2,7 +2,7 @@
 //
 // This file is part of the QtLocation Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_5_0 -)
 
-class QGeoCodeReply : QObject
+class QGeoCodeReply : public QObject
 {
 %TypeHeaderCode
 #include <qgeocodereply.h>
@@ -72,9 +72,6 @@ protected:
     void setLocations(const QList<QGeoLocation> &locations);
     void setLimit(int limit);
     void setOffset(int offset);
-
-private:
-    QGeoCodeReply(const QGeoCodeReply &);
 };
 
 %End

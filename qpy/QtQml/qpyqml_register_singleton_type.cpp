@@ -1,6 +1,6 @@
 // This contains the main implementation of qmlRegisterSingletonType.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -36,7 +36,7 @@ static int register_type(QQmlPrivate::RegisterSingletonType *rt);
 
 
 // The number of types that can be registered.
-const int NrOfTypes = 60;
+const int NrOfTypes = 30;
 
 
 // The registration data for the proxy types.

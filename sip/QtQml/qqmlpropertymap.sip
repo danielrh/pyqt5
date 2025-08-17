@@ -2,7 +2,7 @@
 //
 // This file is part of the QtQml Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QQmlPropertyMap : QObject
+class QQmlPropertyMap : public QObject
 {
 %TypeHeaderCode
 #include <qqmlpropertymap.h>
@@ -44,7 +44,4 @@ signals:
 
 protected:
     virtual QVariant updateValue(const QString &key, const QVariant &input);
-
-private:
-    QQmlPropertyMap(const QQmlPropertyMap &);
 };

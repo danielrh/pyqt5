@@ -2,7 +2,7 @@
 //
 // This file is part of the QtPrintSupport Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (PyQt_Printer)
 
-class QPrinter : QPagedPaintDevice
+class QPrinter : public QPagedPaintDevice
 {
 %TypeHeaderCode
 #include <qprinter.h>
@@ -211,9 +211,6 @@ public:
 %If (Qt_5_10_0 -)
     QPagedPaintDevice::PdfVersion pdfVersion() const;
 %End
-
-private:
-    QPrinter(const QPrinter &);
 };
 
 %End

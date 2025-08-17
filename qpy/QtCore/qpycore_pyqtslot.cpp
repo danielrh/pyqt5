@@ -1,6 +1,6 @@
 // This contains the implementation of the PyQtSlot class.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -244,7 +244,7 @@ PyObject *PyQtSlot::call(PyObject *callable, PyObject *args) const
     {
         PyObject *nsa, *xtype, *xvalue, *xtb, *res;
 
-        if ((res = PyEval_CallObject(callable, sa)) != NULL)
+        if ((res = PyObject_Call(callable, sa, NULL)) != NULL)
         {
             // Remove any previous exception.
 

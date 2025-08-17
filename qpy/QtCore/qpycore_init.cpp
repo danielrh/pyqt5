@@ -1,6 +1,6 @@
 // This is the initialisation support code for the QtCore module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -27,10 +27,44 @@
 
 #include "sipAPIQtCore.h"
 
+#include <QCoreApplication>
+
+
+// Set if any QCoreApplication (or sub-class) instance was created from Python.
+bool qpycore_created_qapp;
+
+
+// This is called to clean up on exit.  It is done in case the QCoreApplication
+// dealloc code hasn't been called.
+static PyObject *cleanup_on_exit(PyObject *, PyObject *)
+{
+    pyqt5_cleanup_qobjects();
+
+    // Never destroy a QCoreApplication if we didn't create it (eg. if we are
+    // embedded in a C++ application).
+    if (qpycore_created_qapp)
+    {
+        QCoreApplication *app = QCoreApplication::instance();
+
+        if (app)
+        {
+            Py_BEGIN_ALLOW_THREADS
+            delete app;
+            Py_END_ALLOW_THREADS
+        }
+    }
+
+    Py_INCREF(Py_None);
+    return Py_None;
+}
+
 
 // Perform any required initialisation.
 void qpycore_init()
 {
+    // We haven't created a QCoreApplication instance.
+    qpycore_created_qapp = false;
+
     // Export the private helpers, ie. those that should not be used by
     // external handwritten code.
     sipExportSymbol("qtcore_qt_metaobject",
@@ -41,6 +75,7 @@ void qpycore_init()
             (void *)PyQtSlotProxy::lastSender);
 
     // Export the public API.
+    sipExportSymbol("pyqt5_cleanup_qobjects", (void *)pyqt5_cleanup_qobjects);
     sipExportSymbol("pyqt5_err_print", (void *)pyqt5_err_print);
     sipExportSymbol("pyqt5_from_argv_list", (void *)pyqt5_from_argv_list);
     sipExportSymbol("pyqt5_from_qvariant_by_type",
@@ -61,4 +96,11 @@ void qpycore_init()
     sipExportSymbol("pyqt5_register_to_qvariant_data_convertor",
             (void *)pyqt5_register_to_qvariant_data_convertor);
     sipExportSymbol("pyqt5_update_argv_list", (void *)pyqt5_update_argv_list);
+
+    // Register the cleanup function.
+    static PyMethodDef cleanup_md = {
+        "_qtcore_cleanup", cleanup_on_exit, METH_NOARGS, SIP_NULLPTR
+    };
+
+    sipRegisterExitNotifier(&cleanup_md);
 }

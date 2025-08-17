@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -24,7 +24,7 @@
 #include <qcoreapplication.h>
 %End
 
-class QCoreApplication : QObject
+class QCoreApplication : public QObject
 {
 %TypeHeaderCode
 #include <qcoreapplication.h>
@@ -57,6 +57,10 @@ public:
 %End
 
     virtual ~QCoreApplication() /ReleaseGIL/;
+%MethodCode
+        pyqt5_cleanup_qobjects();
+%End
+
     static void setOrganizationDomain(const QString &orgDomain);
     static QString organizationDomain();
     static void setOrganizationName(const QString &orgName);
@@ -69,11 +73,11 @@ public:
 %If (Py_v3)
     static int exec() /PostHook=__pyQtPostEventLoopHook__,PreHook=__pyQtPreEventLoopHook__,ReleaseGIL/;
 %End
-    static void processEvents(QEventLoop::ProcessEventsFlags flags = QEventLoop::AllEvents) /ReleaseGIL/;
+    static void processEvents(QEventLoop::ProcessEventsFlags flags = QEventLoop::ProcessEventsFlag::AllEvents) /ReleaseGIL/;
     static void processEvents(QEventLoop::ProcessEventsFlags flags, int maxtime) /ReleaseGIL/;
     static void exit(int returnCode = 0);
     static bool sendEvent(QObject *receiver, QEvent *event) /ReleaseGIL/;
-    static void postEvent(QObject *receiver, QEvent *event /Transfer/, int priority = Qt::NormalEventPriority);
+    static void postEvent(QObject *receiver, QEvent *event /Transfer/, int priority = Qt::EventPriority::NormalEventPriority);
     static void sendPostedEvents(QObject *receiver = 0, int eventType = 0) /ReleaseGIL/;
     static void removePostedEvents(QObject *receiver, int eventType = 0);
     static bool hasPendingEvents();
@@ -118,9 +122,18 @@ public:
 %If (Qt_5_3_0 -)
     static bool isSetuidAllowed();
 %End
+    SIP_PYOBJECT __enter__();
+%MethodCode
+        // Just return a reference to self.
+        sipRes = sipSelf;
+        Py_INCREF(sipRes);
+%End
 
-private:
-    QCoreApplication(const QCoreApplication &);
+    void __exit__(SIP_PYOBJECT type, SIP_PYOBJECT value, SIP_PYOBJECT traceback);
+%MethodCode
+        // Make sure the QCoreApplication is destroyed.
+        delete sipCpp;
+%End
 };
 
 void qAddPostRoutine(SIP_PYCALLABLE);
@@ -307,19 +320,56 @@ import datetime
 
 # Convenient type aliases.
 PYQT_SIGNAL = typing.Union[QtCore.pyqtSignal, QtCore.pyqtBoundSignal]
-PYQT_SLOT = typing.Union[typing.Callable[..., None], QtCore.pyqtBoundSignal]
+PYQT_SLOT = typing.Union[typing.Callable[..., Any], QtCore.pyqtBoundSignal]
 %End
 
 %TypeHintCode
 # Support for QDate, QDateTime and QTime.
 import datetime
 
+# Support for Q_ENUM and Q_FLAG.
+import enum
+
+
 # Support for new-style signals and slots.
 class pyqtSignal:
-    def __init__(self, *types, name: str = ...) -> None: ...
+
+    signatures = ...    # type: typing.Tuple[str, ...]
+
+    def __init__(self, *types: typing.Any, name: str = ...) -> None: ...
+
+    @typing.overload
+    def __get__(self, instance: None, owner: typing.Type['QObject']) -> 'pyqtSignal': ...
+
+    @typing.overload
+    def __get__(self, instance: 'QObject', owner: typing.Type['QObject']) -> 'pyqtBoundSignal': ...
+
+
 
 class pyqtBoundSignal:
-    def emit(self, *args) -> None: ...
+
+    signal = ...        # type: str
+
+    def __getitem__(self, key: object) -> 'pyqtBoundSignal': ...
+
+    def connect(self, slot: 'PYQT_SLOT') -> 'QMetaObject.Connection': ...
+
+    @typing.overload
+    def disconnect(self) -> None: ...
+
+    @typing.overload
+    def disconnect(self, slot: typing.Union['PYQT_SLOT', 'QMetaObject.Connection']) -> None: ...
+
+    def emit(self, *args: typing.Any) -> None: ...
+
+
+FuncT = typing.TypeVar('FuncT', bound=typing.Callable)
+def pyqtSlot(*types, name: typing.Optional[str] = ..., result: typing.Optional[str] = ...) -> typing.Callable[[FuncT], FuncT]: ...
+
+
+# For QObject.findChild() and QObject.findChildren().
+QObjectT = typing.TypeVar('QObjectT', bound=QObject)
+
 
 # Convenient type aliases.
 PYQT_SIGNAL = typing.Union[pyqtSignal, pyqtBoundSignal]

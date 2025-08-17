@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QCalendarWidget : QWidget
+class QCalendarWidget : public QWidget
 {
 %TypeHeaderCode
 #include <qcalendarwidget.h>
@@ -113,6 +113,11 @@ public:
 public slots:
     void setNavigationBarVisible(bool visible);
 
-private:
-    QCalendarWidget(const QCalendarWidget &);
+public:
+%If (Qt_5_14_0 -)
+    QCalendar calendar() const;
+%End
+%If (Qt_5_14_0 -)
+    void setCalendar(QCalendar calendar);
+%End
 };

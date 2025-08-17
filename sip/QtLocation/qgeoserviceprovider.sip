@@ -2,7 +2,7 @@
 //
 // This file is part of the QtLocation Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,9 +20,12 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
+%If (Qt_5_11_0 -)
+class QNavigationManager;
+%End
 %If (Qt_5_5_0 -)
 
-class QGeoServiceProvider : QObject
+class QGeoServiceProvider : public QObject
 {
 %TypeHeaderCode
 #include <qgeoserviceprovider.h>
@@ -79,6 +82,9 @@ public:
         UnknownParameterError,
         MissingRequiredParameterError,
         ConnectionError,
+%If (Qt_5_12_1 -)
+        LoaderError,
+%End
     };
 
     enum RoutingFeature
@@ -134,12 +140,12 @@ public:
     typedef QFlags<QGeoServiceProvider::MappingFeature> MappingFeatures;
     typedef QFlags<QGeoServiceProvider::PlacesFeature> PlacesFeatures;
     static QStringList availableServiceProviders();
-    QGeoServiceProvider(const QString &providerName, const QVariantMap &parameters = QMap<QString, QVariant>(), bool allowExperimental = false);
+    QGeoServiceProvider(const QString &providerName, const QVariantMap &parameters = QVariantMap(), bool allowExperimental = false);
     virtual ~QGeoServiceProvider();
-    QFlags<QGeoServiceProvider::RoutingFeature> routingFeatures() const;
-    QFlags<QGeoServiceProvider::GeocodingFeature> geocodingFeatures() const;
-    QFlags<QGeoServiceProvider::MappingFeature> mappingFeatures() const;
-    QFlags<QGeoServiceProvider::PlacesFeature> placesFeatures() const;
+    QGeoServiceProvider::RoutingFeatures routingFeatures() const;
+    QGeoServiceProvider::GeocodingFeatures geocodingFeatures() const;
+    QGeoServiceProvider::MappingFeatures mappingFeatures() const;
+    QGeoServiceProvider::PlacesFeatures placesFeatures() const;
     QGeoCodingManager *geocodingManager() const;
     QGeoRoutingManager *routingManager() const;
     QPlaceManager *placeManager() const;
@@ -148,6 +154,56 @@ public:
     void setParameters(const QVariantMap &parameters);
     void setLocale(const QLocale &locale);
     void setAllowExperimental(bool allow);
+%If (Qt_5_11_0 -)
+
+    enum NavigationFeature
+    {
+        NoNavigationFeatures,
+        OnlineNavigationFeature,
+        OfflineNavigationFeature,
+        AnyNavigationFeatures,
+    };
+
+%End
+%If (Qt_5_11_0 -)
+    typedef QFlags<QGeoServiceProvider::NavigationFeature> NavigationFeatures;
+%End
+%If (Qt_5_11_0 -)
+    QGeoServiceProvider::NavigationFeatures navigationFeatures() const;
+%End
+%If (Qt_5_11_0 -)
+    QNavigationManager *navigationManager() const;
+%End
+%If (Qt_5_13_0 -)
+    QGeoServiceProvider::Error mappingError() const;
+%End
+%If (Qt_5_13_0 -)
+    QString mappingErrorString() const;
+%End
+%If (Qt_5_13_0 -)
+    QGeoServiceProvider::Error geocodingError() const;
+%End
+%If (Qt_5_13_0 -)
+    QString geocodingErrorString() const;
+%End
+%If (Qt_5_13_0 -)
+    QGeoServiceProvider::Error routingError() const;
+%End
+%If (Qt_5_13_0 -)
+    QString routingErrorString() const;
+%End
+%If (Qt_5_13_0 -)
+    QGeoServiceProvider::Error placesError() const;
+%End
+%If (Qt_5_13_0 -)
+    QString placesErrorString() const;
+%End
+%If (Qt_5_13_0 -)
+    QGeoServiceProvider::Error navigationError() const;
+%End
+%If (Qt_5_13_0 -)
+    QString navigationErrorString() const;
+%End
 };
 
 %End
@@ -162,4 +218,7 @@ QFlags<QGeoServiceProvider::MappingFeature> operator|(QGeoServiceProvider::Mappi
 %End
 %If (Qt_5_5_0 -)
 QFlags<QGeoServiceProvider::PlacesFeature> operator|(QGeoServiceProvider::PlacesFeature f1, QFlags<QGeoServiceProvider::PlacesFeature> f2);
+%End
+%If (Qt_5_11_0 -)
+QFlags<QGeoServiceProvider::NavigationFeature> operator|(QGeoServiceProvider::NavigationFeature f1, QFlags<QGeoServiceProvider::NavigationFeature> f2);
 %End

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QAbstractTextDocumentLayout : QObject
+class QAbstractTextDocumentLayout : public QObject
 {
 %TypeHeaderCode
 #include <qabstracttextdocumentlayout.h>
@@ -70,7 +70,7 @@ public:
     QTextObjectInterface *handlerForObject(int objectType) const;
 
 signals:
-    void update(const QRectF &rect = QRectF(0.0, 0.0, 1.0e+9, 1.0e+9));
+    void update(const QRectF &rect = QRectF(0., 0., 1.0E+9, 1.0E+9));
     void documentSizeChanged(const QSizeF &newSize);
     void pageCountChanged(int newPages);
     void updateBlock(const QTextBlock &block);
@@ -88,6 +88,9 @@ public:
 %End
 %If (Qt_5_8_0 -)
     QTextFormat formatAt(const QPointF &pos) const;
+%End
+%If (Qt_5_14_0 -)
+    QTextBlock blockWithMarkerAt(const QPointF &pos) const;
 %End
 };
 

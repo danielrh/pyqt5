@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -54,9 +54,9 @@ class QGraphicsItem /Supertype=sip.wrapper/
         break;
     
     case 8:
-        // We need to explicitly cast because of the multiple inheritance.
+        // Switch to the QObject convertor.
         *sipCppRet = static_cast<QGraphicsTextItem *>(sipCpp);
-        sipType = sipType_QGraphicsTextItem;
+        sipType = sipType_QObject;
         break;
     
     case 9:
@@ -68,15 +68,15 @@ class QGraphicsItem /Supertype=sip.wrapper/
         break;
     
     case 11:
-        // We need to explicitly cast because of the multiple inheritance.
+        // Switch to the QObject convertor.
         *sipCppRet = static_cast<QGraphicsWidget *>(sipCpp);
-        sipType = sipType_QGraphicsWidget;
+        sipType = sipType_QObject;
         break;
     
     case 12:
-        // We need to explicitly cast because of the multiple inheritance.
+        // Switch to the QObject convertor.
         *sipCppRet = static_cast<QGraphicsProxyWidget *>(sipCpp);
-        sipType = sipType_QGraphicsProxyWidget;
+        sipType = sipType_QObject;
         break;
     
     default:
@@ -378,7 +378,7 @@ private:
 
 QFlags<QGraphicsItem::GraphicsItemFlag> operator|(QGraphicsItem::GraphicsItemFlag f1, QFlags<QGraphicsItem::GraphicsItemFlag> f2);
 
-class QAbstractGraphicsShapeItem : QGraphicsItem
+class QAbstractGraphicsShapeItem : public QGraphicsItem
 {
 %TypeHeaderCode
 #include <qgraphicsitem.h>
@@ -393,12 +393,9 @@ public:
     void setBrush(const QBrush &brush);
     virtual bool isObscuredBy(const QGraphicsItem *item) const;
     virtual QPainterPath opaqueArea() const;
-
-private:
-    QAbstractGraphicsShapeItem(const QAbstractGraphicsShapeItem &);
 };
 
-class QGraphicsPathItem : QAbstractGraphicsShapeItem
+class QGraphicsPathItem : public QAbstractGraphicsShapeItem
 {
 %TypeHeaderCode
 #include <qgraphicsitem.h>
@@ -417,12 +414,9 @@ public:
     virtual bool isObscuredBy(const QGraphicsItem *item) const;
     virtual QPainterPath opaqueArea() const;
     virtual int type() const;
-
-private:
-    QGraphicsPathItem(const QGraphicsPathItem &);
 };
 
-class QGraphicsRectItem : QAbstractGraphicsShapeItem
+class QGraphicsRectItem : public QAbstractGraphicsShapeItem
 {
 %TypeHeaderCode
 #include <qgraphicsitem.h>
@@ -443,12 +437,9 @@ public:
     virtual bool isObscuredBy(const QGraphicsItem *item) const;
     virtual QPainterPath opaqueArea() const;
     virtual int type() const;
-
-private:
-    QGraphicsRectItem(const QGraphicsRectItem &);
 };
 
-class QGraphicsEllipseItem : QAbstractGraphicsShapeItem
+class QGraphicsEllipseItem : public QAbstractGraphicsShapeItem
 {
 %TypeHeaderCode
 #include <qgraphicsitem.h>
@@ -473,12 +464,9 @@ public:
     virtual bool isObscuredBy(const QGraphicsItem *item) const;
     virtual QPainterPath opaqueArea() const;
     virtual int type() const;
-
-private:
-    QGraphicsEllipseItem(const QGraphicsEllipseItem &);
 };
 
-class QGraphicsPolygonItem : QAbstractGraphicsShapeItem
+class QGraphicsPolygonItem : public QAbstractGraphicsShapeItem
 {
 %TypeHeaderCode
 #include <qgraphicsitem.h>
@@ -499,12 +487,9 @@ public:
     virtual bool isObscuredBy(const QGraphicsItem *item) const;
     virtual QPainterPath opaqueArea() const;
     virtual int type() const;
-
-private:
-    QGraphicsPolygonItem(const QGraphicsPolygonItem &);
 };
 
-class QGraphicsLineItem : QGraphicsItem
+class QGraphicsLineItem : public QGraphicsItem
 {
 %TypeHeaderCode
 #include <qgraphicsitem.h>
@@ -527,12 +512,9 @@ public:
     virtual bool isObscuredBy(const QGraphicsItem *item) const;
     virtual QPainterPath opaqueArea() const;
     virtual int type() const;
-
-private:
-    QGraphicsLineItem(const QGraphicsLineItem &);
 };
 
-class QGraphicsPixmapItem : QGraphicsItem
+class QGraphicsPixmapItem : public QGraphicsItem
 {
 %TypeHeaderCode
 #include <qgraphicsitem.h>
@@ -565,12 +547,9 @@ public:
     virtual int type() const;
     QGraphicsPixmapItem::ShapeMode shapeMode() const;
     void setShapeMode(QGraphicsPixmapItem::ShapeMode mode);
-
-private:
-    QGraphicsPixmapItem(const QGraphicsPixmapItem &);
 };
 
-class QGraphicsSimpleTextItem : QAbstractGraphicsShapeItem
+class QGraphicsSimpleTextItem : public QAbstractGraphicsShapeItem
 {
 %TypeHeaderCode
 #include <qgraphicsitem.h>
@@ -591,12 +570,9 @@ public:
     virtual bool isObscuredBy(const QGraphicsItem *item) const;
     virtual QPainterPath opaqueArea() const;
     virtual int type() const;
-
-private:
-    QGraphicsSimpleTextItem(const QGraphicsSimpleTextItem &);
 };
 
-class QGraphicsItemGroup : QGraphicsItem
+class QGraphicsItemGroup : public QGraphicsItem
 {
 %TypeHeaderCode
 #include <qgraphicsitem.h>
@@ -623,12 +599,9 @@ public:
     virtual bool isObscuredBy(const QGraphicsItem *item) const;
     virtual QPainterPath opaqueArea() const;
     virtual int type() const;
-
-private:
-    QGraphicsItemGroup(const QGraphicsItemGroup &);
 };
 
-class QGraphicsObject : QObject, QGraphicsItem
+class QGraphicsObject : public QObject, public QGraphicsItem
 {
 %TypeHeaderCode
 #include <qgraphicsitem.h>
@@ -658,7 +631,7 @@ protected:
     virtual bool event(QEvent *ev);
 };
 
-class QGraphicsTextItem : QGraphicsObject
+class QGraphicsTextItem : public QGraphicsObject
 {
 %TypeHeaderCode
 #include <qgraphicsitem.h>
@@ -721,9 +694,6 @@ protected:
     virtual void hoverMoveEvent(QGraphicsSceneHoverEvent *event);
     virtual void hoverLeaveEvent(QGraphicsSceneHoverEvent *event);
     virtual QVariant inputMethodQuery(Qt::InputMethodQuery query) const;
-
-private:
-    QGraphicsTextItem(const QGraphicsTextItem &);
 };
 
 %ModuleCode

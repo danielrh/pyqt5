@@ -2,7 +2,7 @@
 //
 // This file is part of the QtOpenGL Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -238,7 +238,7 @@ private:
 %End
 %If (PyQt_OpenGL)
 
-class QGLWidget : QWidget
+class QGLWidget : public QWidget
 {
 %TypeHeaderCode
 #include <qgl.h>
@@ -325,9 +325,6 @@ protected:
 public:
     GLuint bindTexture(const QImage &image, GLenum target, GLint format, QGLContext::BindOptions options);
     GLuint bindTexture(const QPixmap &pixmap, GLenum target, GLint format, QGLContext::BindOptions options);
-
-private:
-    QGLWidget(const QGLWidget &);
 };
 
 %End

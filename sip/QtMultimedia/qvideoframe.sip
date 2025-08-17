@@ -2,7 +2,7 @@
 //
 // This file is part of the QtMultimedia Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -70,6 +70,12 @@ public:
         Format_Jpeg,
         Format_CameraRaw,
         Format_AdobeDng,
+%If (Qt_5_13_0 -)
+        Format_ABGR32,
+%End
+%If (Qt_5_14_0 -)
+        Format_YUV422P,
+%End
         Format_User,
     };
 
@@ -97,7 +103,7 @@ public:
 %If (Qt_5_4_0 -)
     int bytesPerLine(int plane) const;
 %End
-    SIP_PYOBJECT bits() /TypeHint="sip.voidptr"/;
+    SIP_PYOBJECT bits() /TypeHint="PyQt5.sip.voidptr"/;
 %MethodCode
         uchar *mem;
         
@@ -138,5 +144,11 @@ public:
 %End
 %If (Qt_5_5_0 -)
     bool operator!=(const QVideoFrame &other) const;
+%End
+%If (Qt_5_13_0 -)
+    QAbstractVideoBuffer *buffer() const;
+%End
+%If (Qt_5_15_0 -)
+    QImage image() const;
 %End
 };

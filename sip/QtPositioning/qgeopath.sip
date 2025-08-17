@@ -2,7 +2,7 @@
 //
 // This file is part of the QtPositioning Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_9_0 -)
 
-class QGeoPath : QGeoShape
+class QGeoPath : public QGeoShape
 {
 %TypeHeaderCode
 #include <qgeopath.h>
@@ -53,6 +53,9 @@ public:
     QString toString() const;
 %If (Qt_5_10_0 -)
     int size() const;
+%End
+%If (Qt_5_12_0 -)
+    void clearPath();
 %End
 };
 

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtNfc Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (Qt_5_5_0 -)
 
-class QNearFieldShareTarget : QObject
+class QNearFieldShareTarget : public QObject /NoDefaultCtors/
 {
 %TypeHeaderCode
 #include <qnearfieldsharetarget.h>
@@ -40,9 +40,6 @@ public:
 signals:
     void error(QNearFieldShareManager::ShareError error);
     void shareFinished();
-
-private:
-    QNearFieldShareTarget(const QNearFieldShareTarget &);
 };
 
 %End

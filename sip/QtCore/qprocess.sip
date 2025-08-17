@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -32,7 +32,7 @@ typedef qint64 Q_PID;
 %End
 %If (PyQt_Process)
 
-class QProcess : QIODevice
+class QProcess : public QIODevice
 {
 %TypeHeaderCode
 #include <qprocess.h>
@@ -220,9 +220,6 @@ public:
 %If (Qt_5_3_0 -)
     qint64 processId() const;
 %End
-
-private:
-    QProcess(const QProcess &);
 };
 
 %End

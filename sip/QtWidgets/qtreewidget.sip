@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -119,7 +119,7 @@ private:
 QDataStream &operator<<(QDataStream &out, const QTreeWidgetItem &item /Constrained/) /ReleaseGIL/;
 QDataStream &operator>>(QDataStream &in, QTreeWidgetItem &item /Constrained/) /ReleaseGIL/;
 
-class QTreeWidget : QTreeView
+class QTreeWidget : public QTreeView
 {
 %TypeHeaderCode
 #include <qtreewidget.h>
@@ -203,12 +203,7 @@ protected:
     virtual QMimeData *mimeData(const QList<QTreeWidgetItem *> items) const /TransferBack/;
     virtual bool dropMimeData(QTreeWidgetItem *parent, int index, const QMimeData *data, Qt::DropAction action);
     virtual Qt::DropActions supportedDropActions() const;
-%If (Qt_5_7_0 -)
-    QModelIndex indexFromItem(const QTreeWidgetItem *item, int column = 0) const;
-%End
-%If (- Qt_5_7_0)
     QModelIndex indexFromItem(QTreeWidgetItem *item, int column = 0) const;
-%End
     QTreeWidgetItem *itemFromIndex(const QModelIndex &index) const;
     virtual bool event(QEvent *e);
     virtual void dropEvent(QDropEvent *event);
@@ -245,5 +240,4 @@ public:
 
 private:
     virtual void setModel(QAbstractItemModel *model /KeepReference/);
-    QTreeWidget(const QTreeWidget &);
 };

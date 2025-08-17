@@ -2,7 +2,7 @@
 //
 // This file is part of the QtMultimediaWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,25 +20,10 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QGraphicsVideoItem : QGraphicsObject, QMediaBindableInterface
+class QGraphicsVideoItem : public QGraphicsObject, public QMediaBindableInterface
 {
 %TypeHeaderCode
 #include <qgraphicsvideoitem.h>
-%End
-
-%ConvertToSubClassCode
-    // QGraphicsVideoItem doesn't reimplement type() so we hope nothing collides
-    // with the default.
-    if (sipCpp->type() == QGraphicsItem::UserType)
-    {
-        // We need to explicitly cast because of the multiple inheritance.
-        *sipCppRet = static_cast<QGraphicsVideoItem *>(sipCpp);
-        sipType = sipType_QGraphicsVideoItem;
-    }
-    else
-    {
-        sipType = 0;
-    }
 %End
 
 public:
@@ -67,9 +52,14 @@ protected:
     virtual void timerEvent(QTimerEvent *event);
     virtual QVariant itemChange(QGraphicsItem::GraphicsItemChange change, const QVariant &value);
     virtual bool setMediaObject(QMediaObject *object);
+
+public:
+%If (Qt_5_15_0 -)
+    QAbstractVideoSurface *videoSurface() const;
+%End
 };
 
-%ModuleHeaderCode
+%ModuleCode
 // This is needed by the %ConvertToSubClassCode.
 #include <QGraphicsVideoItem>
 %End

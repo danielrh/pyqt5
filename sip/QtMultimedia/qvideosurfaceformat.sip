@@ -2,7 +2,7 @@
 //
 // This file is part of the QtMultimedia Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -72,4 +72,10 @@ public:
     QList<QByteArray> propertyNames() const;
     QVariant property(const char *name) const;
     void setProperty(const char *name, const QVariant &value);
+%If (Qt_5_11_0 -)
+    bool isMirrored() const;
+%End
+%If (Qt_5_11_0 -)
+    void setMirrored(bool mirrored);
+%End
 };

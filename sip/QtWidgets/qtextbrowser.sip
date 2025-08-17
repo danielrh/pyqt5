@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QTextBrowser : QTextEdit
+class QTextBrowser : public QTextEdit
 {
 %TypeHeaderCode
 #include <qtextbrowser.h>
@@ -75,6 +75,18 @@ public:
 signals:
     void historyChanged();
 
-private:
-    QTextBrowser(const QTextBrowser &);
+public:
+%If (Qt_5_14_0 -)
+    QTextDocument::ResourceType sourceType() const;
+%End
+
+public slots:
+%If (Qt_5_14_0 -)
+    void setSource(const QUrl &name, QTextDocument::ResourceType type);
+%End
+
+protected:
+%If (Qt_5_14_0 -)
+    void doSetSource(const QUrl &name, QTextDocument::ResourceType type = QTextDocument::UnknownResource);
+%End
 };

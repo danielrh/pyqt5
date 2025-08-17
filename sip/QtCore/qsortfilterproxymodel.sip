@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QSortFilterProxyModel : QAbstractProxyModel
+class QSortFilterProxyModel : public QAbstractProxyModel
 {
 %TypeHeaderCode
 #include <qsortfilterproxymodel.h>
@@ -35,16 +35,26 @@ public:
     virtual QItemSelection mapSelectionToSource(const QItemSelection &proxySelection) const;
     virtual QItemSelection mapSelectionFromSource(const QItemSelection &sourceSelection) const;
     QRegExp filterRegExp() const;
-    void setFilterRegExp(const QRegExp &regExp);
+%If (Qt_5_12_0 -)
+    QRegularExpression filterRegularExpression() const;
+%End
     int filterKeyColumn() const;
     void setFilterKeyColumn(int column);
     Qt::CaseSensitivity filterCaseSensitivity() const;
     void setFilterCaseSensitivity(Qt::CaseSensitivity cs);
 
 public slots:
-    void setFilterRegExp(const QString &pattern);
-    void setFilterWildcard(const QString &pattern);
+    void invalidate();
     void setFilterFixedString(const QString &pattern);
+    void setFilterRegExp(const QRegExp &regExp);
+    void setFilterRegExp(const QString &pattern);
+%If (Qt_5_12_0 -)
+    void setFilterRegularExpression(const QRegularExpression &regularExpression);
+%End
+%If (Qt_5_12_0 -)
+    void setFilterRegularExpression(const QString &pattern);
+%End
+    void setFilterWildcard(const QString &pattern);
 
 protected:
     virtual bool filterAcceptsRow(int source_row, const QModelIndex &source_parent) const;
@@ -102,12 +112,29 @@ public:
     void setRecursiveFilteringEnabled(bool recursive);
 %End
 
-public slots:
-    void invalidate();
-
 protected:
     void invalidateFilter();
 
-private:
-    QSortFilterProxyModel(const QSortFilterProxyModel &);
+signals:
+%If (Qt_5_15_0 -)
+    void dynamicSortFilterChanged(bool dynamicSortFilter);
+%End
+%If (Qt_5_15_0 -)
+    void filterCaseSensitivityChanged(Qt::CaseSensitivity filterCaseSensitivity);
+%End
+%If (Qt_5_15_0 -)
+    void sortCaseSensitivityChanged(Qt::CaseSensitivity sortCaseSensitivity);
+%End
+%If (Qt_5_15_0 -)
+    void sortLocaleAwareChanged(bool sortLocaleAware);
+%End
+%If (Qt_5_15_0 -)
+    void sortRoleChanged(int sortRole);
+%End
+%If (Qt_5_15_0 -)
+    void filterRoleChanged(int filterRole);
+%End
+%If (Qt_5_15_0 -)
+    void recursiveFilteringEnabledChanged(bool recursiveFilteringEnabled);
+%End
 };

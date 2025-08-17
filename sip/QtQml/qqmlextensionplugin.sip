@@ -2,7 +2,7 @@
 //
 // This file is part of the QtQml Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -34,7 +34,20 @@ public:
 %If (Qt_5_1_0 -)
     QUrl baseUrl() const;
 %End
-
-private:
-    QQmlExtensionPlugin(const QQmlExtensionPlugin &);
 };
+
+%If (Qt_5_15_0 -)
+
+class QQmlEngineExtensionPlugin : QObject
+{
+%TypeHeaderCode
+#include <qqmlextensionplugin.h>
+%End
+
+public:
+    explicit QQmlEngineExtensionPlugin(QObject *parent /TransferThis/ = 0);
+    virtual ~QQmlEngineExtensionPlugin();
+    virtual void initializeEngine(QQmlEngine *engine, const char *uri);
+};
+
+%End

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtPrintSupport Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -81,6 +81,12 @@ public:
 %End
 %If (Qt_5_4_0 -)
     QList<QPrinter::DuplexMode> supportedDuplexModes() const;
+%End
+%If (Qt_5_13_0 -)
+    QPrinter::ColorMode defaultColorMode() const;
+%End
+%If (Qt_5_13_0 -)
+    QList<QPrinter::ColorMode> supportedColorModes() const;
 %End
 };
 

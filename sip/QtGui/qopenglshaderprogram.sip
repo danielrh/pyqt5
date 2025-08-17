@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -22,7 +22,7 @@
 
 %If (PyQt_OpenGL)
 
-class QOpenGLShader : QObject
+class QOpenGLShader : public QObject
 {
 %TypeHeaderCode
 #include <qopenglshaderprogram.h>
@@ -59,9 +59,6 @@ public:
     QString log() const;
     GLuint shaderId() const;
     static bool hasOpenGLShaders(QOpenGLShader::ShaderType type, QOpenGLContext *context = 0);
-
-private:
-    QOpenGLShader(const QOpenGLShader &);
 };
 
 %End
@@ -70,7 +67,7 @@ QFlags<QOpenGLShader::ShaderTypeBit> operator|(QOpenGLShader::ShaderTypeBit f1, 
 %End
 %If (PyQt_OpenGL)
 
-class QOpenGLShaderProgram : QObject
+class QOpenGLShaderProgram : public QObject
 {
 %TypeHeaderCode
 #include <qopenglshaderprogram.h>
@@ -330,9 +327,6 @@ public:
 %If (Qt_5_9_0 -)
     bool addCacheableShaderFromSourceFile(QOpenGLShader::ShaderType type, const QString &fileName);
 %End
-
-private:
-    QOpenGLShaderProgram(const QOpenGLShaderProgram &);
 };
 
 %End
@@ -350,9 +344,9 @@ qpyopengl_init();
 %ExportedTypeHintCode
 # Convenient aliases for complicated OpenGL types.
 PYQT_OPENGL_ARRAY = typing.Union[typing.Sequence[int], typing.Sequence[float],
-        sip.Buffer, None]
+        PyQt5.sip.Buffer, None]
 PYQT_OPENGL_BOUND_ARRAY = typing.Union[typing.Sequence[int],
-        typing.Sequence[float], sip.Buffer, int, None]
+        typing.Sequence[float], PyQt5.sip.Buffer, int, None]
 %End
 
 %TypeHintCode

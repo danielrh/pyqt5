@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QItemDelegate : QAbstractItemDelegate
+class QItemDelegate : public QAbstractItemDelegate
 {
 %TypeHeaderCode
 #include <qitemdelegate.h>
@@ -48,7 +48,4 @@ protected:
     virtual void drawFocus(QPainter *painter, const QStyleOptionViewItem &option /NoCopy/, const QRect &rect) const;
     virtual bool eventFilter(QObject *object, QEvent *event);
     virtual bool editorEvent(QEvent *event, QAbstractItemModel *model, const QStyleOptionViewItem &option /NoCopy/, const QModelIndex &index);
-
-private:
-    QItemDelegate(const QItemDelegate &);
 };

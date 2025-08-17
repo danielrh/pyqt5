@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QIdentityProxyModel : QAbstractProxyModel
+class QIdentityProxyModel : public QAbstractProxyModel
 {
 %TypeHeaderCode
 #include <qidentityproxymodel.h>
@@ -51,7 +51,10 @@ public:
     virtual QVariant headerData(int section, Qt::Orientation orientation, int role) const;
 %End
     virtual QModelIndex sibling(int row, int column, const QModelIndex &idx) const;
-
-private:
-    QIdentityProxyModel(const QIdentityProxyModel &);
+%If (Qt_5_15_0 -)
+    virtual bool moveRows(const QModelIndex &sourceParent, int sourceRow, int count, const QModelIndex &destinationParent, int destinationChild);
+%End
+%If (Qt_5_15_0 -)
+    virtual bool moveColumns(const QModelIndex &sourceParent, int sourceColumn, int count, const QModelIndex &destinationParent, int destinationChild);
+%End
 };

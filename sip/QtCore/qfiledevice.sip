@@ -2,7 +2,7 @@
 //
 // This file is part of the QtCore Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QFileDevice : QIODevice /NoDefaultCtors/
+class QFileDevice : public QIODevice /NoDefaultCtors/
 {
 %TypeHeaderCode
 #include <qfiledevice.h>
@@ -194,9 +194,6 @@ public:
 %If (Qt_5_10_0 -)
     bool setFileTime(const QDateTime &newDate, QFileDevice::FileTime fileTime);
 %End
-
-private:
-    QFileDevice(const QFileDevice &);
 };
 
 QFlags<QFileDevice::Permission> operator|(QFileDevice::Permission f1, QFlags<QFileDevice::Permission> f2);

@@ -1,4 +1,2573 @@
+2024-07-01  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, lib/project.py, lib/pyproject.toml:
+	SIP v6.8.6 and PyQt5-sip v12.15 are now required for Python v3.13
+	support and for Linux on ARM.
+	[d5114ac4018e] [5.15.11] <5.15-maint>
+
+2024-02-20  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/pyproject.toml:
+	Fixed a typo in pyproject.toml.
+	[0a2019258b48] <5.15-maint>
+
+2024-02-18  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* METADATA.in:
+	Removed METADATA.in
+	[0a9cc30c616e] <5.15-maint>
+
+	* NEWS, lib/README, lib/README.md, lib/pyproject.toml:
+	Migrated from [tool.sip.metadata] to [project] in pyproject.toml.
+	[12ca74b530c2] <5.15-maint>
+
+2024-01-02  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, rb-product.toml:
+	Removed the product file.
+	[185b51346925] <5.15-maint>
+
+2024-01-01  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, lib/configure.py:
+	Removed configure.py.
+	[2c132857ebc8] <5.15-maint>
+
+2023-11-18  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Fix QWidgetAction ownership annotations.
+	[f28ad14a55aa] <5.15-maint>
+
+2023-10-10  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.15.10 for changeset a92a518d62a1
+	[b8aeb4e786e2] <5.15-maint>
+
+	* NEWS, qpy/QtCore/qpycore_types.cpp:
+	Removed a compiler warning message.
+	[a92a518d62a1] [5.15.10] <5.15-maint>
+
+2023-10-08  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, lib/project.py, qpy/QtCore/qpycore_types.cpp:
+	Properly fix the use of PyType_GetDict(). ABI v12.13 is now needed.
+	[4a48fab832b8] <5.15-maint>
+
+2023-10-07  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, qpy/QtCore/qpycore_types.cpp:
+	Fixed the memory leak related to sipPyTypeDict() and Python v3.12.
+	[3744224dd080] <5.15-maint>
+
+2023-09-22  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Disabled the automatic generation of the type hint for pyqtSlot.
+	[aec75fafb7c3] <5.15-maint>
+
+2023-08-27  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, qpy/QtCore/qpycore_qt_conf.cpp:
+	Use Latin-1 rather than the local encoding to write the embedded
+	qt.conf file.
+	[26eb32db0a3c] <5.15-maint>
+
+2023-08-26  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, test/tests/misc/test_pickle.py:
+	Fixed some legacy unittest calls removed in Python v3.12.
+	[ffdbdfee5b60] <5.15-maint>
+
+2023-07-27  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Really fix the QString/None regression.
+	[219301a7e51e] <5.15-maint>
+
+2023-07-21  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixed a regression in using None as a QString.
+	[01d95f9ff234] <5.15-maint>
+
+2023-07-16  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixes from an apparently rogue metasip scan.
+	[ddceca16b27e] <5.15-maint>
+
+	* NEWS, PyQt5.msp:
+	Fixed the type hints for all ellipsis arguments.
+	[60eaade98d69] <5.15-maint>
+
+2023-07-14  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Fixed the type hints for QString.
+	[70febd346bbd] <5.15-maint>
+
+2023-07-12  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Fixed the type hints for QObject.findChild() and
+	QObject.findChildren().
+	[87f470a9e300] <5.15-maint>
+
+2023-07-09  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, qpy/pyrcc/rcc.cpp:
+	Fixed pyrcc for reproducable builds.
+	[950ea5e7f6a2] <5.15-maint>
+
+2023-07-05  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Fixed the type hints for PYQT_SLOT and pyqtSlot().
+	[d038fb017ee2] <5.15-maint>
+
+2023-06-08  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp, lib/project.py:
+	Added the missing QEvent.Type.EnterEditFocus and
+	QEvent.Type.LeaveEditFocus enum members.
+	[40fc079cfca7] <5.15-maint>
+
+	* NEWS, PyQt5.msp:
+	Added the missing QEvent.Type.NativeGesture member (Qt v5.2 and
+	later).
+	[dc33dcf9e485] <5.15-maint>
+
+2023-05-21  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Fixed the QDeadlineTimer ctors.
+	[684e8e23899f] <5.15-maint>
+
+2023-02-02  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.15.9 for changeset c8aba8cdb7c0
+	[af0bcef92906] <5.15-maint>
+
+2023-01-31  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, lib/project.py:
+	Fix the order in which modules are built so that the composite Qt
+	module is built after everything it depends on.
+	[c8aba8cdb7c0] [5.15.9] <5.15-maint>
+
+2023-01-22  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.15.8 for changeset f3d5a635ec21
+	[255d4467683f] <5.15-maint>
+
+	* lib/pyproject.toml, rb-product.toml:
+	Ensure the PyQt-Qt5 dependency is correct.
+	[f3d5a635ec21] [5.15.8] <5.15-maint>
+
+	* NEWS, PyQt5.msp:
+	Updated for new elements added in Qt v5.15 patch versions.
+	[95299cb2df3b] <5.15-maint>
+
+2022-12-13  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Added the missing QBluetoothDeviceDiscoveryAgent.DiscoveryMethod
+	members.
+	[fdce9f658ad8] <5.15-maint>
+
+2022-10-30  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, lib/pyproject.toml:
+	SIP v6.6.2 is now a minimum requirement for the array support.
+	[bd2a905b5345] <5.15-maint>
+
+2022-10-28  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, pyuic/uic/__init__.py:
+	Fixed uic.compileUiDir() when the default system encoding is not
+	UTF8.
+	[50050fc4cd93] <5.15-maint>
+
+2022-10-10  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Fixed QBoxLayout.insertItem() ownership bug.
+	[dd1a6abd2427] <5.15-maint>
+
+2022-09-17  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, qpy/QtCore/qpycore_qobject_helpers.cpp:
+	Fixed calling QObject::inherits() from C++ on instances that were
+	created by Python (and so was an instance of a generated derived
+	class), had it's ownership transfered to C++ and the Python object
+	garbage collected. This broke all sub-class converter code.
+	[2e3c3b71f118] <5.15-maint>
+
+2022-06-18  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.15.7 for changeset b6de090403e0
+	[910c4de63a6b] <5.15-maint>
+
+2022-06-06  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Reordered QPainter methods so that QPolygon[F] are not handled as
+	sequences.
+	[b6de090403e0] [5.15.7] <5.15-maint>
+
+2022-05-21  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Refactored the QPainter draw methods to exploit sip.array objects.
+	[c848cf6bafc3] <5.15-maint>
+
+2022-05-17  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, lib/project.py:
+	PyQt5-sip v12.11 is now required to enable support for sip.array.
+	[fe8d991d5445] <5.15-maint>
+
+2022-05-04  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Import the enum module in QtCore.pyi.
+	[549feba9d56e] <5.15-maint>
+
+2022-02-28  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Documented why there is a need to be explicit about the name of the
+	sip module.
+	[03ca1502b93d] <5.15-maint>
+
+	* NEWS, lib/project.py:
+	There is no need to be explicit about the name of the sip module.
+	[d5644b3af8ce] <5.15-maint>
+
+2022-02-27  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, lib/project.py:
+	Be explicit abou tthe sip module name and ABI version.
+	[d3ef6180143c] <5.15-maint>
+
+2022-02-26  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, qpy/QtQml/qpyqml_listdata.cpp:
+	Fixed a bug in the tidying up of QQmlListProperty.
+	[d55d3fcf6231] <5.15-maint>
+
+2022-02-01  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Release the GIL when calling the QThreadPool dtor.
+	[4f9a01a72de9] <5.15-maint>
+
+2022-01-27  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, qpy/pylupdate/metatranslator.cpp:
+	Fixed the corruption of HTML in translated messages by pylupdate.
+	[705c61b3620c] <5.15-maint>
+
+2021-12-11  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtNetwork/qpynetwork_qmap.sip:
+	Added support for the IpAddressEntry member of
+	QSsl.AlternativeNameEntryType.
+	[90f02fa83cc0] <5.15-maint>
+
+	* NEWS:
+	Fixed the NEWS file.
+	[7785974512b8] <5.15-maint>
+
+	* NEWS, qpy/QtNetwork/qpynetwork_qmap.sip:
+	Fixed the handling of the result of
+	QSslCertificate.subjectAlternativeNames().
+	[97d172d0fc09] <5.15-maint>
+
+2021-11-23  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Various fixes to the QUrl.FormattingOptions enum. Removed a
+	redundant ctor from QFlags in .pyi files.
+	[61c0b5b29769] <5.15-maint>
+
+2021-11-18  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Added the missing QBluetoothUuid ctors.
+	[d7fb0f074c82] <5.15-maint>
+
+2021-11-12  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Backed out changeset 24d217336964 The annotations aren't
+	superfluous.
+	[5c0045266501] <5.15-maint>
+
+	* NEWS, PyQt5.msp:
+	Removed some superfluous /PyInt/ annotations.
+	[24d217336964] <5.15-maint>
+
+2021-10-29  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.15.6 for changeset 34cb760572b8
+	[aa9939ca4c8b] <5.15-maint>
+
+2021-10-24  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* pyuic/uic/Compiler/qtproxies.py:
+	Generate typing information to ignore connect() in pyuic generated
+	code.
+	[34cb760572b8] [5.15.6] <5.15-maint>
+
+	* PyQt5.msp:
+	Remove QObject.__getattr__() from QtCore.pyi as it hides
+	missing/mistyped attribute names.
+	[ba5c19ab8690] <5.15-maint>
+
+	* NEWS, PyQt5.msp, lib/pyproject.toml:
+	Fixed pickling of QByteArray with Python v3.10.
+	[2ed6a8e59201] <5.15-maint>
+
+	* test/tests/classes/test_QByteArray.py:
+	Added the QByteArray pickle test.
+	[6e7bdf2d8c92] <5.15-maint>
+
+2021-10-12  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.15.5 for changeset ab35506238c2
+	[965570c2c344] <5.15-maint>
+
+2021-10-07  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, pyuic/uic/Compiler/qtproxies.py:
+	Fixed pyuic's handling of QFontDatabase.
+	[ab35506238c2] [5.15.5] <5.15-maint>
+
+2021-09-25  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, qpy/QtCore/qpycore_pyqtmethodproxy.cpp:
+	Fixed the invocation of meta-type methods so that the result is
+	available.
+	[24ff630d737f] <5.15-maint>
+
+2021-08-10  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/README:
+	Fixed the README.
+	[a44fc2eef805] <5.15-maint>
+
+2021-07-09  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Fixed the ordering of the QCompleter ctors so that a
+	QAbstractItemModel argument doesn't get interpreted as a parent
+	QObject argument.
+	[288f50b3e9c8] <5.15-maint>
+
+2021-05-21  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, qpy/QtCore/qpycore_qmap.sip:
+	Fixed the QMultiMap mapped type.
+	[0c05544ec6ad] <5.15-maint>
+
+2021-05-20  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_decorators.cpp:
+	Improved an error message.
+	[76943e2449c4] <5.15-maint>
+
+2021-04-15  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Added the missing QPdfWriter.setPageSize() overload.
+	[f8aaea7a6ade] <5.15-maint>
+
+2021-04-14  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, qpy/pylupdate/fetchtr.cpp, qpy/pylupdate/metatranslator.cpp:
+	pylupdate5 now assumes the UTF-8 codec and specifies v2.1 as the .ts
+	file format.
+	[9314488ea608] <5.15-maint>
+
+2021-03-05  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.15.4 for changeset b30547186181
+	[e53432659118] <5.15-maint>
+
+	* NEWS:
+	Released as v5.15.4.
+	[b30547186181] [5.15.4] <5.15-maint>
+
+	* qpy/QtCore/qpycore_qt_conf.cpp:
+	Fixed the embedded conf file.
+	[28d8448d1ec4] <5.15-maint>
+
+2021-03-04  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py, lib/project.py:
+	Fixed the Qt subdirectory in __init__.py.
+	[1cd001d504ab] <5.15-maint>
+
+2021-03-02  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS:
+	Updated the NEWS file.
+	[755c706e32ba] <5.15-maint>
+
+2021-02-27  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/pyproject.toml:
+	Fixed the project dependencies.
+	[f945ce38080e] <5.15-maint>
+
+	* rb-product, rb-product.toml:
+	Updated the product file.
+	[fc2239114623] <5.15-maint>
+
+2021-02-22  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.15.3 for changeset 301db948366e
+	[a7dde6d9b36d] <5.15-maint>
+
+	* NEWS:
+	Released as v5.15.3.
+	[301db948366e] [5.15.3] <5.15-maint>
+
+	* NEWS:
+	Updated the NEWS file.
+	[266673bae2b4] <5.15-maint>
+
+2021-02-15  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixed a number of potential deadlocks in QSettings and
+	QLibraryInfo.location().
+	[7384c3dd7be6] <5.15-maint>
+
+2021-02-09  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/pyproject.toml:
+	Added the dependency on the Qt wheel.
+	[0ae0210a3702] <5.15-maint>
+
+	* PyQt5.msp, lib/configure.py, lib/project.py:
+	Removed QtNetworkAuth.
+	[8242660fe0f2] <5.15-maint>
+
+2021-01-28  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* pylupdate/pylupdate_main.py, pylupdate/pylupdatemod.sip:
+	Fixed pylupdate's handling of filenames with non-Latin1 characters.
+	[cd771b985dd5] <5.15-maint>
+
+2021-01-03  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixed a type hint typo.
+	[8269fa810791] <5.15-maint>
+
+	* PyQt5.msp:
+	Some type hint fixes.
+	[b956e87c177f] <5.15-maint>
+
+2020-12-24  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp, QAxContainer/qaxbase.sip:
+	Removed some forgotten uses of SIP_SSIZE_T.
+	[728d87aa1c8e] <5.15-maint>
+
+2020-12-14  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_api.h, qpy/QtCore/qpycore_init.cpp,
+	qpy/QtCore/qpycore_public_api.cpp:
+	Don't call the QCoreApplication dtor if we didn't call the ctor.
+	[e4dc97f92847] <5.15-maint>
+
+2020-12-07  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Added the missing QImage.setAlphaChannel().
+	[b642690ef798] <5.15-maint>
+
+2020-11-23  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.15.2 for changeset ddf234c8c683
+	[2f116d2cb5da] <5.15-maint>
+
+	* NEWS:
+	Released as v5.12.2.
+	[ddf234c8c683] [5.15.2] <5.15-maint>
+
+	* NEWS:
+	Updated the NEWS file.
+	[a4088498ec1a] <5.15-maint>
+
+2020-11-13  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_pyqtsignal.cpp, qpy/QtCore/qpycore_pyqtslot.cpp:
+	Eliminated a couple of Python deprecation warnings.
+	[a868cf5559cb] <5.15-maint>
+
+2020-10-30  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixed some typos in the OpenGL bindings.
+	[d824696aef6b] <5.15-maint>
+
+2020-10-28  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated to project v15.
+	[6cc6247a25e1] <5.15-maint>
+
+2020-10-04  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* designer/pluginloader.cpp, qmlscene/pluginloader.cpp:
+	Eliminate deprecation warnings from Python v3.9.
+	[ba17824001af] <5.15-maint>
+
+	* PyQt5.msp:
+	Ensure that QtQuick will build without OpenGL.
+	[9625e73814d4] <5.15-maint>
+
+2020-09-28  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Added a missing /TransferBack/ annotation to QLayout.removeWidget().
+	[230f954c1920] <5.15-maint>
+
+2020-09-27  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_pyqtboundsignal.cpp:
+	Fixed hashable signals for unsupported versions of Python.
+	[32f6a9018722] <5.15-maint>
+
+2020-09-24  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixed QActionGroup.ExclusionPolicy.None and
+	QOcspRevocationReason.None.
+	[cdcf3488537b] <5.15-maint>
+
+2020-09-18  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Check the version of Qt is supported.
+	[50527038fe31] <5.15-maint>
+
+2020-09-17  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py, lib/pyproject.toml:
+	Require PyQt-builder v1.6 as we no longer specify the sip module and
+	ABI.
+	[0f86b0b9bb21] <5.15-maint>
+
+	* PyQt5.msp:
+	Added the QT_MAC_WANTS_LAYER workaround for lost paint events.
+	[183a91751895] <5.15-maint>
+
+	* PyQt5.msp, lib/SubclassCode/QtMultimedia.versions:
+	Fixed building against Qt v5.10 and earlier.
+	[29e2ebf17db3] <5.15-maint>
+
+2020-09-14  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, qpy/QtCore/qpycore_pyqtboundsignal.cpp:
+	Bound signals are now hashable.
+	[4318b62d0575] <5.15-maint>
+
+2020-09-11  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.15.1 for changeset f99d8e2299f1
+	[2e783d474267] <5.15-maint>
+
+	* NEWS:
+	Released as v5.15.1.
+	[f99d8e2299f1] [5.15.1] <5.15-maint>
+
+	* NEWS:
+	Updated the NEWS file.
+	[51b9d0e4a153] <5.15-maint>
+
+	* PyQt5.msp:
+	Fixed bugs related to QSGNode.
+	[a8a92e00511e] <5.15-maint>
+
+2020-08-27  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp, config-tests/cfgtest_QtCore.cpp:
+	Fixed building with compilers without constexpr support (ie. MSVC
+	2015).
+	[ae7bb0399061] <5.15-maint>
+
+2020-08-22  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Set the name of the sip module explicitly.
+	[16811c7f937c] <5.15-maint>
+
+2020-08-08  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_pyqtboundsignal.cpp:
+	Fix a signal disconnect() when None is passed as the argument.
+	[22794b6d6a6c] <5.15-maint>
+
+2020-07-11  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, qpy/QtCore/qpycore_pyqtboundsignal.cpp:
+	Bound signals can now be tested for equality.
+	[2651d9efa223] <5.15-maint>
+
+	* NEWS, qpy/QtCore/qpycore_classinfo.cpp,
+	qpy/QtCore/qpycore_enums_flags.cpp:
+	Raise an appropriate exception if Q_CLASSINFO, Q_ENUM, Q_ENUMS,
+	Q_FLAG or Q_FLAGS are used on PyPy.
+	[1d22af022477] <5.15-maint>
+
+2020-06-16  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp, lib/configure.py, lib/project.py:
+	Added the QtTextToSpeech module.
+	[d31c28251af2] <5.15-maint>
+
+2020-06-10  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp, qpy/QtCore/qpycore_qjsonvalue.cpp:
+	None is now interpreted as a null QJsonValue.
+	[1b4fdf6609d4] <5.15-maint>
+
+2020-06-01  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Fixed the platform tag for macOS wheels.
+	[72fd5bbd2388] <5.15-maint>
+
+2020-05-30  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.15.0 for changeset 5e7e90d17d36
+	[720e8a99e5df]
+
+	* NEWS:
+	Released as v5.15.0.
+	[5e7e90d17d36] [5.15.0]
+
+	* PyQt5.msp:
+	Added a missing private copy ctor.
+	[16609177df03]
+
+2020-05-29  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS:
+	Updated the NEWS file.
+	[ca51bd410062]
+
+	* PyQt5.msp, lib/configure.py, lib/project.py:
+	Added the QtQuick3D module.
+	[089b9c6b4c44]
+
+2020-05-28  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated QtWebSockets, QtWidgets and QtXml for Qt v5.15.0.
+	[fe6404101c22]
+
+	* PyQt5.msp:
+	Updated QtQuick, QtRemoteObjects and QtSvg for Qt v5.15.0.
+	[fecc60c0fbb4]
+
+2020-05-27  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp, lib/SubclassCode/QtQml.versions,
+	qpy/QtCore/qpycore_qvector.sip:
+	Updated QtMultimedia, QtMultimediaWidgets, QtNetwork and QtQml for
+	Qt v5.15.0.
+	[404a2ac8e061]
+
+	* PyQt5.msp, lib/SubclassCode/QtHelp.versions:
+	Updated QtGui and QtHelp for Qt v5.15.0.
+	[2b69e249eb5e]
+
+	* PyQt5.msp:
+	Updated QtCore for Qt v5.15.0.
+	[0f9c5a2e60af]
+
+2020-05-18  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* QtAndroidExtras/qandroidjniobject.sip:
+	Fixes for the new callStaticMethod() overload.
+	[aab21130b519]
+
+	* NEWS, QtAndroidExtras/qandroidjniobject.sip:
+	Implemented the QAndroidJniObject.callStaticMethod() overload that
+	takes and returns a QJsonDocument.
+	[58a54fbe938b]
+
+2020-05-16  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Initial pass of Qt v5.15.0.
+	[5457742900e7]
+
+	* Merged the 5.14-maint branch.
+	[304e165b67aa]
+
+2020-05-09  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/pyproject.toml:
+	SIP v5.3 is now a minimum requirement.
+	[c88d94dfb85b] <5.14-maint>
+
+	* lib/pyproject.toml:
+	SIP v6 can be used as we don't use anything that will be removed.
+	[55ba9e69364a] <5.14-maint>
+
+	* lib/project.py:
+	Fix the ABI version of the sip module in anticipation of newer,
+	incompatible, versions.
+	[425fdef06f34] <5.14-maint>
+
+2020-05-07  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/__init__.py:
+	Added support for PyQt5 sub-packages (possibly the PyQt5.sip module)
+	that are built with setuptools rather than a modern pip.
+	[ddea00aec29a] <5.14-maint>
+
+	* PyQt5.msp:
+	Fixed memory leaks in the __getitem__ method of QPolygon, QPolygonF
+	and QXmlStreamAttributes.
+	[90e14744b854] <5.14-maint>
+
+2020-05-05  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixed QSGTexture.Filter.None.
+	[cfc9d0148a10] <5.14-maint>
+
+	* pyuic/uic/__init__.py:
+	Strengthened the warning at the top of .py files created by pyuic.
+	[00e1e859c348] <5.14-maint>
+
+2020-04-26  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Automatically convert QGradient to a sub-class if possible.
+	[dd812681dcc8] <5.14-maint>
+
+2020-04-22  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/pyproject.toml, rb-product:
+	Require a version of SIP with the race condition fix.
+	[2007cb6e7314] <5.14-maint>
+
+	* qpy/QtCore/qpycore_qobject_helpers.cpp:
+	Properly fixed the race condition. SIP v5.2.1 or later is also
+	required.
+	[9e9a0e6241e6] <5.14-maint>
+
+	* pyuic/uic/Compiler/qtproxies.py:
+	Added support for QUndoView to pyuic5.
+	[8cf7aa5ec0a2] <5.14-maint>
+
+2020-04-21  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Added the remaining QtMultimedia control classes.
+	[4089144a11e5] <5.14-maint>
+
+	* PyQt5.msp:
+	Added the remaining camera related control classes.
+	[b3848dbdaf58] <5.14-maint>
+
+	* PyQt5.msp, lib/SubclassCode/QtMultimedia.versions:
+	Implemented the first batch of QMultimedia control classes.
+	[294ec48d7628] <5.14-maint>
+
+	* PyQt5.msp:
+	Added QVideoWidgetControl to QtMultimediaWidgets.
+	[786636ae8eec] <5.14-maint>
+
+2020-04-20  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Added QtMutimedia.QMediaStreamsControl to see if it is useful.
+	[c7ca36894f1a] <5.14-maint>
+
+2020-04-18  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_qobject_helpers.cpp:
+	Remove a potential race condition in qpycore_qobject_qt_metacall().
+	[897d3b6fd4c2] <5.14-maint>
+
+2020-04-08  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Build debug versions of the Designer and QML plugins and the DBus
+	module if any of the bindings modules ar ebeing built as debug
+	versions.
+	[46144794a070] <5.14-maint>
+
+2020-04-02  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.14.2 for changeset f6efe33af484
+	[5feed10b3fc9] <5.14-maint>
+
+	* NEWS:
+	Released as v5.14.2.
+	[f6efe33af484] [5.14.2] <5.14-maint>
+
+	* NEWS:
+	Updated the NEWS file.
+	[73d621910b73] <5.14-maint>
+
+	* PyQt5.msp:
+	Added the missing QTextCodec.convertFromUnicode() so that QTextCodec
+	can now be instantiated from Python.
+	[71aabcec4eb4] <5.14-maint>
+
+2020-03-15  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qjsonarray.sip, qpy/QtCore/qpycore_qjsonvalue.cpp:
+	Fixed a regression introduced when QJsonValue became iterable.
+	[b03590b430ce] <5.14-maint>
+
+2020-02-08  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/pyproject.toml:
+	Fixed METADATA for the commercial wheels.
+	[5da20453cf42] <5.14-maint>
+
+2020-02-05  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixed glReadPixels() in the ES2 support.
+	[c104737f6f05] <5.14-maint>
+
+2020-02-04  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Enabled the OpenGL ES bindings.
+	[d15fbceb7632] <5.14-maint>
+
+2020-01-19  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Implement QFlags.__index__() to replicate the behaviour of Python's
+	enum.IntFlag type and avoid a deprecation warning in Python v3.8.
+	[541f2dcf2b27] <5.14-maint>
+
+	* .hgignore:
+	Ignore the new distribution directories.
+	[ca61cf227382] <5.14-maint>
+
+2020-01-05  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.14.1 for changeset 71a24375c1af
+	[9807854bd906] <5.14-maint>
+
+	* NEWS:
+	Released as v5.14.1.
+	[71a24375c1af] [5.14.1] <5.14-maint>
+
+2019-12-31  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS:
+	Updated the NEWS file.
+	[07df2e7706a8] <5.14-maint>
+
+2019-12-22  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	QThread.run() now releases the GIL.
+	[11d237de6d73] <5.14-maint>
+
+2019-12-20  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/pyproject.toml:
+	Fixed 'requires' in pyproject.toml.
+	[2a2cb22e6c11] <5.14-maint>
+
+2019-12-17  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.14.0 for changeset ddf73b461beb
+	[96f0bf5fb354]
+
+	* NEWS:
+	Released as v5.14.0.
+	[ddf73b461beb] [5.14.0]
+
+	* PyQt5.msp:
+	Implemented QColorConstants.
+	[fdb00424303d]
+
+2019-12-16  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS:
+	Updated the NEWS file.
+	[b43235d6d719]
+
+	* lib/project.py:
+	Don't check that the user can write to the directory where a plugin
+	will be installed because they might have different permissions when
+	that is actually done.
+	[e8f16629a54e]
+
+	* lib/pyproject.toml:
+	Require PyQt-builder v1.1 for a bug fix affecting the dbus module.
+	[efc9cf987547]
+
+	* PyQt5.msp, qpy/QtCore/qpycore_init.cpp,
+	qpy/QtCore/qpycore_onexit.sip, qpy/QtCore/qpycore_public_api.cpp,
+	qpy/QtCore/qpycore_public_api.h:
+	Removed pyqt5_enable_new_onexit_scheme() and made the new scheme the
+	default.
+	[f8b71afd02a5]
+
+2019-12-15  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Completed the implementation of undocumented QCalendar-related
+	methods.
+	[ace88f6d228b]
+
+	* PyQt5.msp:
+	Completed the implementation of QCalendar.
+	[5984363fccad]
+
+	* PyQt5.msp:
+	Implemented the missing QCalendar ctor.
+	[f9931f445257]
+
+	* PyQt5.msp:
+	Added support for QRecursiveMutex.
+	[43614cd9a889]
+
+2019-12-14  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated QtWidgets for Qr v5.14.0.
+	[6ed3119f8822]
+
+2019-12-13  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated QtQml, QtQuick, QtQuickWidgets, QtRemoteObjects, QtSensors,
+	QtSerialPort, QtSql, QtSvg, QtTest, QtWebChannel, QtWebSockets,
+	QtXml and QtXmlPatterns for Qt v5.14.0.
+	[0f9c3f164789]
+
+	* PyQt5.msp:
+	Updated QtNetwork, QtNetworkAuth, QtNfc, QtOpenGL, QtPositioning and
+	QtPrintSupport for Qt v5.14.0.
+	[ea10989ad81e]
+
+	* PyQt5.msp:
+	Updated QtHelp, QtLocation, QtMultimedia and QtMultimediaWidgets for
+	Qt v5.14.0.
+	[b0ac383abf51]
+
+	* PyQt5.msp:
+	Updated QtGui for Qt v5.14.0.
+	[bd7ac1a672e3]
+
+	* lib/pyproject.toml, rb-product:
+	SIP v4.19.20 or v5.0.1 are now required.
+	[310e5b1b1cc3]
+
+	* PyQt5.msp:
+	Updated QtDBus and QtDesigner for Qt v5.14.0.
+	[ed74cb384bcc]
+
+	* PyQt5.msp:
+	Completed the majority of QtCore updates for Qt v5.14.0.
+	[341ea44f7c40]
+
+2019-12-12  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated QtBluetooth for Qt v5.14.0.
+	[3d879dd3da75]
+
+	* Merged the 5.13-maint branch.
+	[acdf5a9b8653]
+
+2019-11-02  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.13.2 for changeset ed56ea659bb0
+	[7e8b5fe8dc3e] <5.13-maint>
+
+	* NEWS:
+	Released as v5.13.2.
+	[ed56ea659bb0] [5.13.2] <5.13-maint>
+
+	* NEWS:
+	Updated the NEWS file.
+	[b65ab87137e7] <5.13-maint>
+
+2019-10-25  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* pyuic/uic/Loader/loader.py, pyuic/uic/uiparser.py:
+	Fixed the loading of resources by pyuic when parsing prior to
+	compiling.
+	[8ab7188957f9] <5.13-maint>
+
+2019-10-12  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_chimera.cpp:
+	A QVariant for a pointer to an instance of unknown type will now be
+	converted to a voidptr object.
+	[aa92cdba8bd5] <5.13-maint>
+
+2019-10-04  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	configure.py always uses mk_distinfo.py.
+	[75ce243e09f3] <5.13-maint>
+
+	* lib/configure.py:
+	Fixed building with configure.py and sip v5.
+	[81b0347831c8] <5.13-maint>
+
+2019-10-03  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/pyproject.toml:
+	Fixed the name of PEP 566.
+	[e61052653a78] <5.13-maint>
+
+	* lib/pyproject.toml:
+	Requires PyQt-builder v1.
+	[13354d23b0ff] <5.13-maint>
+
+2019-10-01  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/pyproject.toml:
+	Fixed the name of the PyQt-builder project.
+	[448c6595e115] <5.13-maint>
+
+2019-09-30  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	Updated to use sip-module rather than sip-header.
+	[53e1e1452030] <5.13-maint>
+
+2019-09-27  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Changes for the latest sip v5 API changes.
+	[f0081cfe3b2b] <5.13-maint>
+
+2019-09-26  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	sip5-header is now sip-header.
+	[f83c9fe3199f] <5.13-maint>
+
+2019-09-22  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Added the missing pos() and two setPos() overloads to QCursor.
+	[72b09c3d761d] <5.13-maint>
+
+	* lib/project.py:
+	More fixes for sip v5 API changes.
+	[8a159d5c82cf] <5.13-maint>
+
+	* lib/project.py:
+	Further changes driven by sip v5 API changes.
+	[732d4bb56f4d] <5.13-maint>
+
+2019-09-21  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py, lib/pyproject.toml:
+	Changes for the latest sip v5 API.
+	[bb7c877b83e6] <5.13-maint>
+
+2019-09-18  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_public_api.cpp:
+	The new on-exit scheme now ignores running QThreads.
+	[3cc975356440] <5.13-maint>
+
+2019-09-13  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* pyuic/uic/Compiler/qtproxies.py:
+	pyuic now handles QKeySequenceEdit.
+	[3d4ad156100c] <5.13-maint>
+
+2019-09-07  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.13.1 for changeset 3b8a68bbc4bc
+	[b8f8dfe1a7ca] <5.13-maint>
+
+	* NEWS:
+	Released as v5.13.1.
+	[3b8a68bbc4bc] [5.13.1] <5.13-maint>
+
+	* NEWS, PyQt5.msp, qpy/QtCore/qpycore_init.cpp,
+	qpy/QtCore/qpycore_onexit.sip, qpy/QtCore/qpycore_public_api.cpp,
+	qpy/QtCore/qpycore_public_api.h:
+	Implemented pyqt5_enable_new_onexit_scheme().
+	[285d5e8d4ae8] <5.13-maint>
+
+	* PyQt5.msp:
+	Fixed the broken fixes for the QFileDialog methods.
+	[610a86453f9e] <5.13-maint>
+
+	* NEWS:
+	Updated the NEWS file.
+	[a829bcd14ffe] <5.13-maint>
+
+	* lib/pyproject.toml:
+	Temporarily specify PyQt-build v0.1 as the build system.
+	[58ab66c206ce] <5.13-maint>
+
+2019-09-05  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixed the type of the directory argument to the getOpenFileUrl(),
+	getOpenFileUrls() and getSaveFileUrl() methods of QFileDialog.
+	[fdd9e3fa43e6] <5.13-maint>
+
+2019-09-03  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Project.version is now Project.version_str.
+	[59f8a480dedf] <5.13-maint>
+
+2019-08-29  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* METADATA.in, lib/README, lib/pyproject.toml:
+	Updated the meta-data.
+	[7e71d204ca71] <5.13-maint>
+
+	* lib/configure.py:
+	No longer pass -B to sip as it is not currently used and won't be in
+	the future (as there is no plan to allow PyQt5 to be built against
+	Qt6).
+	[fd3fc5a1e303] <5.13-maint>
+
+	* lib/project.py, lib/pyproject.toml:
+	Refactored the use of apply_defaults(). The sip module no longer has
+	to be specified.
+	[3c4173b0d75f] <5.13-maint>
+
+	* lib/project.py:
+	Set the new bindings factories.
+	[47d0f553c501] <5.13-maint>
+
+	* lib/project.py, lib/pyproject.toml:
+	The Qt module no longer needs special handling. Changed the section
+	containing the meta-data.
+	[63a6a48e6770] <5.13-maint>
+
+2019-08-28  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Refactored now that PyQtBindingsMetadata is gone.
+	[16de36f846ec] <5.13-maint>
+
+2019-08-27  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Fixed the test for QAxContainer.
+	[916b8b913924] <5.13-maint>
+
+2019-08-26  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py, lib/pyproject.toml:
+	Updated the sip v5 support for the API name changes.
+	[4c0f8a7f88fd] <5.13-maint>
+
+2019-08-24  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Fixed all issues with the remaining bindings.
+	[f37e9ef838a3] <5.13-maint>
+
+	* lib/project.py:
+	Implemented the remaining bindings.
+	[1e2ef76a47ce] <5.13-maint>
+
+	* lib/project.py:
+	Don't assume the Qt module is to be built.
+	[bc247bedc415] <5.13-maint>
+
+	* lib/project.py:
+	Console scipts are now specified as a configuration option.
+	[1e4a1788f309] <5.13-maint>
+
+2019-08-23  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Fixed the composite module for Windows.
+	[611298e3bc77] <5.13-maint>
+
+	* lib/project.py:
+	Fixes for the dbus module.
+	[3148de68558f] <5.13-maint>
+
+	* lib/project.py:
+	Buildable related changes.
+	[bd807a9fa3c1] <5.13-maint>
+
+	* lib/project.py:
+	Fixes for building the dbus module.
+	[d6293ad4dc63] <5.13-maint>
+
+2019-08-22  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Added support for the dbus module (untested).
+	[07c0d55d212f] <5.13-maint>
+
+	* lib/project.py:
+	Tweaked an error message.
+	[50c748462641] <5.13-maint>
+
+	* lib/project.py:
+	Disable the plugins if the user doesn't have write permission on the
+	target directory.
+	[e67441bfc327] <5.13-maint>
+
+	* lib/project.py:
+	The plugins now get written to .dist-info (even though pip will not
+	remove them).
+	[21f584b4216a] <5.13-maint>
+
+2019-08-21  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Added the QtNetwork and QtQml bindings.
+	[8d01741428f0] <5.13-maint>
+
+	* lib/project.py:
+	Added the QtGui, QtWidgets and QtDesigner bindings.
+	[4fad5b30c128] <5.13-maint>
+
+	* lib/configure.py:
+	Fixed the handling of the output of test programs.
+	[dd545829885d] <5.13-maint>
+
+	* lib/project.py:
+	Don't build the plugins when building a wheel.
+	[928a6392fa3c] <5.13-maint>
+
+	* lib/project.py:
+	Added the Designer and qmlscene plugins (untested).
+	[5d20e4548775] <5.13-maint>
+
+	* qpy/QtCore/qpycore_qt_conf.cpp:
+	Fixed building with a Qt namespace defined.
+	[2b38bc74866c] <5.13-maint>
+
+2019-08-20  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Added the console scripts.
+	[cb2e037d6d79] <5.13-maint>
+
+	* lib/project.py:
+	Mark the Qt module as internal.
+	[4d52a067ce6a] <5.13-maint>
+
+	* lib/project.py:
+	Added the pylupdate and pyrcc modules.
+	[70ffa53c1c91] <5.13-maint>
+
+	* lib/project.py:
+	The composite Qt module is now installed.
+	[2ccc57847870] <5.13-maint>
+
+	* lib/project.py:
+	The uic module is no installed.
+	[32ee729ed3a5] <5.13-maint>
+
+	* lib/project.py:
+	Added support for the (deprecated) PYQT_CONFIGURATION.
+	[98b19464eea8] <5.13-maint>
+
+	* lib/project.py:
+	Added support for __init__.py.
+	[ca97101a3212] <5.13-maint>
+
+2019-08-19  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	project.py fixes.
+	[3ce196e5fb8d] <5.13-maint>
+
+2019-08-16  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Replace calls to information() by calls to progress().
+	[3f6488f3bd12] <5.13-maint>
+
+2019-08-13  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	The Windows search for the Qt DLLs no longer raises an exception in
+	case the application has already taken steps which it doesn't know
+	about.
+	[04d7981c0826] <5.13-maint>
+
+2019-08-12  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	On Windows the directory containing sys.executable is also searched
+	for the QtCore DLL.
+	[9fe8c15ff93e] <5.13-maint>
+
+2019-08-10  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Ensure that connectSlotsByName() doesn't leave a (benign) Python
+	exception lying around.
+	[214cce9442c9] <5.13-maint>
+
+2019-08-05  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* pyuic/uic/__init__.py:
+	Fixed the support for custom widgets when using loadUiType().
+	[24c37fd0e8c1] <5.13-maint>
+
+2019-07-30  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_event_handlers.cpp,
+	qpy/QtCore/qpycore_event_handlers.h,
+	qpy/QtCore/qpycore_public_api.cpp:
+	Further tweaks to the QObject monitoring.
+	[a5562b4e4149] <5.13-maint>
+
+2019-07-29  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_event_handlers.cpp,
+	qpy/QtCore/qpycore_public_api.cpp:
+	Some tweaks to the QObject monitoring.
+	[60ba3d9a5c07] <5.13-maint>
+
+	* qpy/QtCore/qpycore_event_handlers.cpp:
+	Fixed a silly build bug.
+	[edc4c50ea2ce] <5.13-maint>
+
+2019-07-28  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Implemented the handling of the QtCore configuration tests.
+	[26289542aacd] <5.13-maint>
+
+	* qpy/QtCore/qpycore_event_handlers.cpp,
+	qpy/QtCore/qpycore_event_handlers.h,
+	qpy/QtCore/qpycore_public_api.cpp:
+	Disable the QObject monitoring when shutting down.
+	[4be58ad217b5] <5.13-maint>
+
+2019-07-24  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	Added the QtCore bindings meta-data.
+	[685feae56e24] <5.13-maint>
+
+2019-07-22  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py:
+	project.py now treats the license.py file as a data file.
+	[d10befd49da0] <5.13-maint>
+
+	* lib/project.py, lib/pyproject.toml:
+	Implemented the license checking in project.py.
+	[77e0f0342bd3] <5.13-maint>
+
+2019-07-21  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp, lib/project.py, qpy/QtCore/qpycore_init.cpp,
+	qpy/QtCore/qpycore_public_api.cpp, qpy/QtCore/qpycore_public_api.h,
+	rb-product:
+	All Python owned QObject instances are now destroyed before the
+	QCoreApplication instance.
+	[2f419c7ebaae] <5.13-maint>
+
+2019-07-20  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp, lib/configure.py:
+	Add support for the PyQt_WebChannel feature needed by PyQtWebEngine.
+	[5e8c7d1796c5] <5.13-maint>
+
+2019-07-19  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/project.py, lib/pyproject.toml:
+	Added the stubs of the new build system.
+	[5da52a42d076] <5.13-maint>
+
+2019-07-17  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	Use sip5-distinfo if available.
+	[4361f5386d85] <5.13-maint>
+
+	* PyQt5.msp:
+	Added the missing QObject.disconnect(QMetaObject.Connection).
+	[aef036220269] <5.13-maint>
+
+2019-07-12  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Removed some (now redundant) Python v2 code in the QString
+	convertor.
+	[80b0bf28af84] <5.13-maint>
+
+2019-07-11  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp, qpy/QtCore/qpycore_qstring.cpp:
+	Fixed the conversion of Unicode objects with Python v2.
+	[81b34c9373b6] <5.13-maint>
+
+2019-07-04  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.13.0 for changeset 1592be9a7612
+	[93850ecc1e96]
+
+	* NEWS:
+	Released as v5.13.0.
+	[1592be9a7612] [5.13.0]
+
+	* qpy/QtNetwork/qpynetwork_qhash.sip:
+	Fixed the conversion of the result of
+	QNetworkCacheMetaData.attributes().
+	[7a790979cc76]
+
+2019-07-02  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS:
+	Updated the NEWS file.
+	[4f43ce95dd35]
+
+2019-07-01  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixed building against Qt v5.13.0 on Windows.
+	[20b114bd92ba]
+
+	* lib/configure.py:
+	Fix building with sip5 on Windows.
+	[4ee512d20432]
+
+	* qpy/QtCore/qpycore_qstring.cpp:
+	Fixes for building against Python v2.
+	[e5dd514fdba6]
+
+2019-06-30  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	We stopped updating after a new patch version of Qt.
+	[fa00587b11b3]
+
+2019-06-29  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated QtTest, QtWebChannel, QtWebSockets, QtWidgets, QtXml and
+	QtXmlPatterns to Qt v5.13.0.
+	[5a6b19710480]
+
+	* PyQt5.msp:
+	Updated QtQml, QtQuick, QtQuickWidgets, QtRemoteObjects, QtSensors,
+	QtSerialPort, QtSql and QtSvg for Qt v5.13.0.
+	[1efbbbdd5935]
+
+2019-06-27  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp, qpy/QtPrintSupport/qpyprintsupport_qlist.sip:
+	Updated QtPositioning and QtPrintSupport for Qt v5.13.0.
+	[88f1e11d6196]
+
+2019-06-26  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated QtNetworkAuth, QtNfc and QtOpenGL for Qt v5.13.0.
+	[c7c509085f3a]
+
+	* PyQt5.msp:
+	Updated QtLocation, QtMultimedia, QtMultimediaWidgets and QtNetwork
+	for Qt v5.13.0.
+	[bcbfd98dfbc7]
+
+	* PyQt5.msp, lib/SubclassCode/QtHelp.versions:
+	Updated QtHelp for Qt v5.13.0.
+	[717494d15859]
+
+	* PyQt5.msp:
+	Updated QtDBus, QtDesigner and QtGui for Qt v5.13.0.
+	[b8478519a504]
+
+	* QAxContainer/qaxbase.sip:
+	Updated QAxContainer for Qt v5.13.0.
+	[8e09194d3ed2]
+
+	* PyQt5.msp, lib/SubclassCode/QtCore.versions:
+	Updated QtBluetooth and QtCore for Qt v5.13.0.
+	[140145f8f1a8]
+
+2019-06-25  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* Merged the v5.12.3 release.
+	[be2545659bbb]
+
+	* .hgtags:
+	Added tag 5.12.3 for changeset 8c3a9f671ec5
+	[c110974325ce] <5.12-maint>
+
+	* NEWS:
+	Released as v5.12.3.
+	[8c3a9f671ec5] [5.12.3] <5.12-maint>
+
+	* NEWS:
+	Updated the NEWS file.
+	[6b074b64e411] <5.12-maint>
+
+	* lib/configure.py, qpy/QtCore/qpycore_api.h,
+	qpy/QtCore/qpycore_post_init.cpp.in, qpy/QtCore/qpycore_qt_conf.cpp:
+	The support for qt.conf is now enabled at run time rather than
+	compile time.
+	[59568b1d96e6] <5.12-maint>
+
+	* lib/configure.py:
+	Fixed __init__.py on Windows for the bundled copy of OpenSSL.
+	[e84650f7cf69] <5.12-maint>
+
+2019-06-24  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* Merged the lates 5.12-maint changes.
+	[bf79e402f77f]
+
+	* PyQt5.msp:
+	QObject.__getattr__() now accepts a utf-8 encoded attribute name.
+	[8d83d3192363] <5.12-maint>
+
+	* lib/configure.py:
+	Fixes for Python v3.8 on Windows.
+	[f42c4fc95380] <5.12-maint>
+
+2019-06-20  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* Merged the 5.12-maint branch.
+	[5dcb488f8a1e]
+
+	* PyQt5.msp:
+	Added support for Qt v5.12.4.
+	[8f10c119b8c0] <5.12-maint>
+
+	* lib/configure.py:
+	Added the --abi-version option to configire.py.
+	[0769b17197a0] <5.12-maint>
+
+2019-06-18  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	QCoreApplication can now be used as a context manager.
+	[8c5ae57d1d1b] <5.12-maint>
+
+2019-06-17  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	Update configure.py for the latest sip5 changes.
+	[2c5923582a51] <5.12-maint>
+
+2019-06-15  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Added WA_ContentsMarginsRespectsSafeArea as if it as added in Qt
+	v5.11.0 although it was actually added (undocumented) in Qt v5.10.1.
+	[f846f255111c] <5.12-maint>
+
+2019-05-22  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* pyuic/uic/Compiler/compiler.py, pyuic/uic/__init__.py,
+	pyuic/uic/uiparser.py:
+	Make pyuic more resilient when given non-ui files.
+	[7f9ad7d2b87d] <5.12-maint>
+
+2019-05-06  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.12.2 for changeset 37e48229d59a
+	[bec1f0ae4bd3] <5.12-maint>
+
+	* NEWS:
+	Released as v5.12.2.
+	[37e48229d59a] [5.12.2] <5.12-maint>
+
+	* NEWS:
+	Updated the NEWS file.
+	[d5e5edec0d1d] <5.12-maint>
+
+2019-05-02  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Removed the sub-class convertor code for QGraphicsVideoItem as the
+	assumption it is based on is too unsafe.
+	[350a409dc097] <5.12-maint>
+
+	* PyQt5.msp:
+	Renamed the True and False members of QCborSimpleType.
+	[ef294140ba74] <5.12-maint>
+
+2019-04-19  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated for Qt v5.12.3.
+	[2477434943e9] <5.12-maint>
+
+2019-04-15  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	Check that sip5-module ran successfully.
+	[1db5050c67fe] <5.12-maint>
+
+2019-04-14  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* config-tests/cfgtest_QtCore.cpp, lib/configure.py:
+	Use sip v5 if it is installed.
+	[604795867c85] <5.12-maint>
+
+	* PyQt5.msp:
+	Added QOpenGLContext.getProcAddress().
+	[4cdfeee895e1] <5.12-maint>
+
+2019-04-02  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* rb-product:
+	Added the 'RequiresDist' field to the product file.
+	[273e02f87c28] <5.12-maint>
+
+2019-04-01  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/pylupdate/fetchtr.cpp:
+	Added support for Python fstrings to pylupdate.
+	[1000b6b9b7a8] <5.12-maint>
+
+2019-03-19  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.12.1 for changeset 19c22cf8059b
+	[33d51713a566] <5.12-maint>
+
+	* NEWS:
+	Released as v5.12.1.
+	[19c22cf8059b] [5.12.1] <5.12-maint>
+
+	* PyQt5.msp:
+	Fixed QIcon(QIconEngine) to reflect that the engine is explicitly
+	shared between every copy of the icon.
+	[85ce20a0fa09] <5.12-maint>
+
+2019-03-18  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS:
+	Updated the NEWS file.
+	[cc3a848d0b27] <5.12-maint>
+
+2019-03-17  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated for Qt v5.12.2.
+	[71df8ce4b154] <5.12-maint>
+
+2019-03-06  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtQml/qpyqmlobject.cpp, qpy/QtQml/qpyqmlobject.h:
+	Eliminated a warning message from QObject::connect() in (hopefully)
+	benign circumstances.
+	[0950192b85ee] <5.12-maint>
+
+	* qpy/QtQuick/qpyquickitem.cpp, qpy/QtQuick/qpyquickitem.h:
+	Increased the number of QQuickItem types that can be registered from
+	30 to 60.
+	[1916f00c5b9e] <5.12-maint>
+
+	* PyQt5.msp:
+	Fixed the QPolygon ctors that take a list argument so that
+	unpickling works.
+	[329dbcbceeb7] <5.12-maint>
+
+2019-02-21  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated sub-class convertors to switch to the QObject convertor
+	rather than resolve (in a limited way) QObject based QGraphicItems.
+	Make sure the QObject base type is always used when switching.
+	[e83237b00873] <5.12-maint>
+
+2019-02-19  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* pyuic/uic/properties.py:
+	Fixed pyuic's handling of 'sizePolicy' properties.
+	[23a0e1edccc3] <5.12-maint>
+
+	* qpy/pylupdate/fetchtr.cpp:
+	Fixed pylupdate to handle empty strings at the end of a line so that
+	the line number remains correct.
+	[df2d5e1f4012] <5.12-maint>
+
+2019-02-04  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.12 for changeset 526660b54717
+	[41a56ae09f54]
+
+	* NEWS:
+	Released as v5.12.
+	[526660b54717] [5.12]
+
+	* PyQt5.msp:
+	Fixed the QNearFieldManager.adapterStateChanged() signal.
+	[bc192094e603]
+
+2019-02-02  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp:
+	Updated for Qt v5.12.1.
+	[e02bdf1210e0]
+
+2019-01-25  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtQml/qpyqml_register_type.cpp, qpy/QtQml/qpyqmlvalidator.cpp,
+	qpy/QtQml/qpyqmlvalidator.h:
+	Added support for QML validators implemented in Python.
+	[e5fedd29154f]
+
+2019-01-24  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* pyuic/uic/Compiler/compiler.py, pyuic/uic/__init__.py:
+	More PEP8-related updates for pyuic.
+	[a059eeb3140a]
+
+2019-01-07  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Replaced the PyQtFlags class annotation with PyQtFlagsEnums.
+	[9a261dc29075]
+
+2019-01-04  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* pyuic/uic/properties.py:
+	Added UInt as a property type in pyuic.
+	[40e805c9b888]
+
+2019-01-02  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* pyuic/uic/Compiler/compiler.py:
+	Improve the PEP 8 compatibility for pyuic generated output.
+	[ca3cda506000]
+
+2018-12-23  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixed a type hint in QtRemoteObjects.
+	[b8cca9cc8457]
+
+2018-12-21  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Completed the QtRemoteObjects support.
+	[76378a026396]
+
+	* PyQt5.msp:
+	Added the QtRemoteObjects sub-class convertor code.
+	[7cb90f77fd20]
+
+	* lib/SubclassCode/mksccode.py:
+	Updated the convertor code generator for PyQt5.sip.
+	[626bc555459b]
+
+	* PyQt5.msp:
+	Implemented the easy-to-implement QtRemoteObjects support.
+	[11eab8cc583c]
+
+	* examples/remoteobjects/simpleswitch/registryconnecteddynamicclient.p
+	y, examples/remoteobjects/simpleswitch/registryconnecteddynamicserve
+	r.py:
+	Added the registry based remote objecst examples.
+	[e07030366ec0]
+
+	* examples/remoteobjects/simpleswitch/directconnectdynamicserver.py:
+	Updated the directconnectdynamicserver.py.
+	[b857b5a82573]
+
+	* examples/remoteobjects/simpleswitch/directconnectdynamicserver.py:
+	Added the (almost working correctly) directconnectdynamicserver.py
+	example.
+	[4553381e1277]
+
+	* METADATA.in:
+	Corrected the wheel meta-data version.
+	[b163e65ec668]
+
+2018-12-20  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_chimera_storage.cpp:
+	Eliminated a Qt warning message creating a QVariant using
+	QMetaType::Void.
+	[564438b84b2f]
+
+	* NEWS:
+	Updated the NEWS file.
+	[bcfd0754696a]
+
+	* PyQt5.msp, examples/remoteobjects/modelview/modelviewclient.py,
+	examples/remoteobjects/modelview/modelviewserver.py,
+	examples/remoteobjects/modelviewclient.py,
+	examples/remoteobjects/modelviewserver.py,
+	examples/remoteobjects/simpleswitch/directconnectdynamicclient.py:
+	The new directconnectdynamicclient.py example now works.
+	[bd087d02a6b1]
+
+	* NEWS, PyQt5.msp, examples/remoteobjects/modelviewclient.py,
+	examples/remoteobjects/modelviewserver.py:
+	Added QLoggingCategory. Added the modelviewserver.py example.
+	Implented enough of QtRemoteObjects to get the modelviewserver.py
+	example working.
+	[80c51fb955bb]
+
+2018-12-19  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp, examples/remoteobjects/modelviewclient.py,
+	lib/configure.py:
+	Implemented enough of the QtRemoteObjects module to get the
+	modelviewclient.py example working.
+	[586d4ec8eb82]
+
+2018-12-18  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	Fixed a resource leak checking for DBus.
+	[8d423b88dcf0]
+
+2018-12-15  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS:
+	Updated the NEWS file.
+	[075f600af089]
+
+	* PyQt5.msp:
+	Added the relevant CBOR classes.
+	[2e235bbf660d]
+
+	* PyQt5.msp:
+	Implemented QQmlEngine.singletonInstance().
+	[45375a4fded3]
+
+	* PyQt5.msp:
+	Ignore the QDtls and QDtlsClientVerifier classes introduced in Qt
+	v5.12.0 because they don't seem to be supported by any of the
+	platform binaries in the Qt installers.
+	[006bef3a246d]
+
+2018-12-13  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated QtWidgets for Qt v5.12.0.
+	[92f046e8c5c6]
+
+	* PyQt5.msp:
+	Updated QtQuick, QtQuickWidgets, QtSensors, QtSerialPort, QtSql,
+	QtSvg, QtTest, QtWebChannel, QtWebSockets, QtXml and QtXmlPatterns
+	for Qt v5.12.0.
+	[37a880df34aa]
+
+	* PyQt5.msp:
+	Updated QtOpenGL, QtPositioning, QtPrintSupport and QtQml for Qt
+	v5.12.0.
+	[26322bf5acc5]
+
+2018-12-12  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated QtLocation, QtMultimedia, QtMultimediaWidgets, QtNetwork,
+	QtNetworkAuth and QtNfc for Qt v5.12.0.
+	[fcba8fd3d8d0]
+
+2018-12-08  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated QtDBus, QtDesigner, QtGui and QtHelp for Qt v5.12.0.
+	[493f362800b2]
+
+	* PyQt5.msp, qpy/QtCore/qpycore_qhash.sip,
+	qpy/QtCore/qpycore_qvector.sip:
+	Completed the Qt v5.12.0 QtBluetooth support.
+	[8f901ebcac32]
+
+2018-12-07  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Initial Qt v5.12 support for QtBluetooth and QtCore.
+	[609022b4751d]
+
+2018-12-03  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	configure.py fix for win32-g++.
+	[7a74847749f9]
+
+2018-12-02  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* rb-product:
+	The minimum sip version is v4.19.14 which contains fixes for overlow
+	checking.
+	[52471f590b70]
+
+	* NEWS, qpy/QtCore/qpycore_post_init.cpp.in:
+	Overflow checking is now enabled by default.
+	[083e9d277c13]
+
+2018-12-01  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixes for QTextStream::operator<<().
+	[12c7bf9d27f0]
+
+2018-11-30  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixed QByteArray.number() and QByteArray.setNum().
+	[7f8138f4cad4]
+
+2018-11-24  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtBluetooth/qpybluetooth_quint128.sip:
+	Fixed the quint128 TypeHint annotation.
+	[0aec591095b8]
+
+2018-10-26  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp, lib/SubclassCode/QtWebEngine.versions,
+	lib/SubclassCode/QtWebEngineWidgets.versions, lib/configure.py:
+	Removed the QtWebEngine modules.
+	[93af6f0713f9]
+
+	* pyuic/uic/objcreator.py:
+	Removed the deprecated 'U' flag to open().
+	[20ea662166ae]
+
+2018-10-25  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_pyqtslot.h, qpy/QtCore/qpycore_types.cpp:
+	A slot in a mixin will override a slot with the same signature in a
+	super-class mixin when building a dynamic QMetaObject.
+	[6d6432ea1881]
+
+2018-10-23  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixed an exception message typo.
+	[6c0576316836]
+
+2018-10-03  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* Merged the 5.11-maint branch with the trunk.
+	[8b92b6d9074b]
+
+2018-10-01  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.11.3 for changeset f1e0b5e6688c
+	[77330a07214f] <5.11-maint>
+
+	* NEWS:
+	Released as v5.11.3.
+	[f1e0b5e6688c] [5.11.3] <5.11-maint>
+
+2018-09-30  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS:
+	Updated the NEWS file.
+	[231e5ffd7681] <5.11-maint>
+
+2018-09-29  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* examples/draganddrop/dropsite.py:
+	Backed out changeset e2ced9c16e81 The root cause was the bug in
+	QByteArray.__getitem__().
+	[9e7736e27ccc] <5.11-maint>
+
+	* PyQt5.msp:
+	Fixed QByteArrat.at() and __getitem__() to return a byte with Python
+	v3.
+	[8dd77fcfeebb] <5.11-maint>
+
+	* examples/draganddrop/dropsite.py:
+	Fixed a bug in dropsite.py when dropping unknown binary data.
+	[e2ced9c16e81] <5.11-maint>
+
+	* examples/opengl/grabber.py, examples/opengl/hellogl.py,
+	examples/opengl/openglwindow.py, examples/opengl/overpainting.py,
+	examples/opengl/textures/textures.py:
+	Updated the OpenGL examples to explicitly set a supported OpenGL
+	version.
+	[555ef35e97c1] <5.11-maint>
+
+	* PyQt5.msp:
+	Added support for Qt v5.11.2.
+	[8038a93084ba] <5.11-maint>
+
+2018-09-14  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Added the missing qInfo().
+	[46bbf46f79e7] <5.11-maint>
+
+2018-08-13  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_enums_flags.cpp:
+	Fixed a build problem with Python v2.
+	[972751e6e1a4] <5.11-maint>
+
+2018-07-31  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_chimera.cpp:
+	Fixed a regression in the handling of signals with 'const char *'
+	arguments.
+	[2c91b80b4e5d] <5.11-maint>
+
+2018-07-20  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_enums_flags.cpp:
+	Work around a build problem with Python v2.7 and later (unsupported)
+	versions of MSVC.
+	[744cc5f4c8fa] <5.11-maint>
+
+	* lib/configure.py:
+	Removed the checks for PyQt5.sip as (for a clean installation) there
+	won't be a __init__.py file.
+	[dd65db4cd291] <5.11-maint>
+
+2018-07-15  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	Fixed a regression in the handling of extension module names on
+	Windows.
+	[80b4604973e5] <5.11-maint>
+
+2018-07-14  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	Fixed the dist-info support for static builds.
+	[03b569aa406e] <5.11-maint>
+
+	* lib/configure.py:
+	Don't try to import PyQt5.sip when building a static version.
+	[802e93d1791d] <5.11-maint>
+
+2018-07-13  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Renamed QRandomGenerator.global() to global_().
+	[598e976dbe41] <5.11-maint>
+
+2018-07-11  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_qmetaobjectbuilder.h,
+	qpy/QtCore/qpycore_types.cpp:
+	Fixes for when building against Qt v5.8.* and v5.9.*.
+	[d61ea9439728] <5.11-maint>
+
+2018-07-04  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* designer/pluginloader.cpp, qmlscene/pluginloader.cpp:
+	Fixed the qmlscene and designer plugins to use the private copy of
+	the sip module.
+	[079b562d29c9] <5.11-maint>
+
+	* lib/configure.py:
+	Reverted the limited API version to v3.4.
+	[599442a49892] <5.11-maint>
+
+	* lib/configure.py:
+	Fixed a quoting problem when invoking mk_distinfo.py.
+	[b04abe4f35ad] <5.11-maint>
+
+	* test/tests/classes/test_QByteArray.py:
+	Added the unit test for QByteArray slicing.
+	[aab96301063b] <5.11-maint>
+
+	* lib/configure.py:
+	The mk_distinfo.py script now takes a temporary installation
+	directory as an additional argument.
+	[bd3096b5b8aa] <5.11-maint>
+
+	* lib/configure.py:
+	Fixes for invoking mk_distinfo.py with out-of-tree builds.
+	[3ca1bb19225f] <5.11-maint>
+
+2018-07-03  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_qvariant_value.cpp:
+	Fixed a bug detecting a failed conversion to a QVariantMap.
+	[0ebb8b9619d8] <5.11-maint>
+
+2018-06-29  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.11.2 for changeset eae29c8c2da9
+	[f9dd92207f27] <5.11-maint>
+
+	* NEWS:
+	Released as v5.11.2.
+	[eae29c8c2da9] [5.11.2] <5.11-maint>
+
+	* NEWS:
+	Updated the NEWS file.
+	[214d3a264b0e] <5.11-maint>
+
+	* NEWS, lib/configure.py:
+	Documented and checked the availability of the enum34 module.
+	[580e69901a87] <5.11-maint>
+
+	* test/tests/metaobject/test_qenum.py:
+	Fixed the enum tests for Python v2.
+	[5a5a9d928414] <5.11-maint>
+
+2018-06-26  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_chimera.cpp:
+	The type parser will now retry without typedefs expanded if it fails
+	with them expanded. This fixes signal argument types like
+	QVector<qreal>.
+	[e737f4c40ec9] <5.11-maint>
+
+	* PyQt5.msp:
+	Fixed the remaining broken signals.
+	[58f88366d063] <5.11-maint>
+
+2018-06-25  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_chimera.cpp:
+	Handle 'const' when parsing C++ types as it can occur in signal
+	arguments.
+	[4d0a42b79c8e] <5.11-maint>
+
+	* NEWS, PyQt5.msp:
+	Updated the project file format version.
+	[67a00c5666c4] <5.11-maint>
+
+	* PyQt5.msp, rb-product:
+	Replaced the /StripScope/ with the /ScopesStripped/ annotation.
+	[5e2c10455770] <5.11-maint>
+
+	* PyQt5.msp:
+	Fixed the QGraphicsBlurEffect.blurHintsChanged() signal.
+	[86710c30a455] <5.11-maint>
+
+	* NEWS, qpy/QtCore/qpycore_pyqtboundsignal.cpp,
+	qpy/QtCore/qpycore_pyqtsignal.cpp:
+	Added the signatures attribute to unbound signals.
+	[db2ecffd264c] <5.11-maint>
+
+	* PyQt5.msp:
+	Fixed the QDnsLookup.typeChanged() signal.
+	[5e524eb73a1f] <5.11-maint>
+
+2018-06-24  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixed QGuiApplication.applicationDisplayNameChanged().
+	[7062dc247c88] <5.11-maint>
+
+	* lib/configure.py:
+	The .dist-info directory respects $(INSTALL_ROOT).
+	[93978a369f09] <5.11-maint>
+
+2018-06-23  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.11.1 for changeset e68a890ea6b8
+	[30525c4119d4] <5.11-maint>
+
+	* NEWS:
+	Released as v5.11.1.
+	[e68a890ea6b8] [5.11.1] <5.11-maint>
+
+2018-06-22  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.11 for changeset 8f5d26af2746
+	[343a84f97ac6]
+
+	* NEWS:
+	Released as v5.11.
+	[8f5d26af2746] [5.11]
+
+2018-06-21  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS:
+	Updated the NEWS file.
+	[df06aa4d7841]
+
+	* NEWS, PyQt5.msp:
+	Updated for Qt v5.11.1.
+	[552f32ca0216]
+
+2018-06-18  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	Put the check for the private sip module in the right place.
+	[0ee45a8ed20f]
+
+2018-06-17  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	configure.py now checks for a private copy of the sip module.
+	[c431be7c36bd]
+
+	* lib/configure.py, rb-product:
+	Use a private copy of the sip module. SIP v4.19.9 is now required.
+	[7c9bae40b66c]
+
+2018-06-12  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	QWebEngineCookieScore.setFilter() should no longer leak any previous
+	filter.
+	[55cef5311fc3]
+
+	* PyQt5.msp:
+	Fixed garbage collection issues with
+	QWebEngineCookieStore.setCookieFilter() again.
+	[69f69256e752]
+
+2018-06-11  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Fixed garbage collection issues with
+	QWebEngineCookieStore.setCookieFilter().
+	[28340dc8210e]
+
+	* PyQt5.msp:
+	Updated QtWidgets for Qt v5.11.0.
+	[aeee6c28cebd]
+
+	* PyQt5.msp:
+	Fixed the building of QAbstractItemModelTester because of bugs in
+	qabstractitemmodeltester.h in Qt v5.11.0.
+	[b31a523572d9]
+
+2018-06-10  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated QtXml and QtXmlPatterns for Qt v5.11.0.
+	[39851da4cb5f]
+
+	* PyQt5.msp:
+	Updated QtWebChannel, QtWebEngine, QtWebEngineCore,
+	QtWebEngineWidgets and QtWebSockets for Qt v5.11.0.
+	[8b60186848da]
+
+2018-06-09  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated QtSensors, QtSerialPort, QtSql, QtSvg and QtTest for Qt
+	v5.11.0.
+	[1a85a313a769]
+
+	* PyQt5.msp:
+	Updated QtPositioning, QtPrintSupport, QtQml, QtQuick and
+	QtQuickWidgets for Qt v5.11.0.
+	[3343307dbde7]
+
+	* PyQt5.msp:
+	Updated QtNetwork, QtNetworkAuth, QtNfc and QtOpenGL for Qt v5.11.0.
+	[fd21e0bf4512]
+
+	* PyQt5.msp:
+	Updated QtMultimedia and QtMultimediaWidgets for Qt v5.11.0.
+	[9ba81ca7ac0a]
+
+	* qpy/QtCore/qpycore_qvariantmap.cpp,
+	qpy/QtCore/qpycore_qvariantmap.sip:
+	Added the missing QVariantMap convertors to the repo.
+	[d9e1bccb7abd]
+
+	* PyQt5.msp, qpy/QtCore/qpycore_api.h, qpy/QtCore/qpycore_chimera.cpp,
+	qpy/QtCore/qpycore_chimera.h:
+	QVariantMap is now implemented by a dedicated mapped type so that is
+	can be used as an argument to mapped type templates. Updated QtHelp
+	and QtLocation for Qt v5.11.0.
+	[b22b2c737a0c]
+
+2018-06-08  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Updated QtDBus, QtDesigner and QtGui for Qt v5.11.0.
+	[f3bbee99095b]
+
+	* PyQt5.msp:
+	Updated QtBluetooth and QtCore for Qt v5.11.0.
+	[e7804e2e16ba]
+
+2018-06-07  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Removed the internal QTest methods that have been removed in Qt
+	v5.11.0.
+	[33c3ec619c2f]
+
+	* Merged the 5.10-maint branch.
+	[53a61440fa64]
+
+2018-06-06  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS, PyQt5.msp, qpy/QtCore/qpycore_pyqtboundsignal.cpp,
+	qpy/QtCore/qpycore_pyqtslotproxy.cpp,
+	qpy/QtCore/qpycore_pyqtslotproxy.h:
+	connect() of a bound signal now returns a QMetaObject.Connection
+	object. disconnect() of a bound signal now accepts a
+	QMetaObject.Connection object.
+	[edb17999d00d] <5.10-maint>
+
+2018-06-05  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_qmetaobjectbuilder.h,
+	qpy/QtCore/qpycore_types.cpp:
+	Python enums are only marked as scoped in a QMetaObject in Qt v5.8.0
+	and later.
+	[1ba6f6a7f02b] <5.10-maint>
+
+	* NEWS, PyQt5.msp, qpy/QtCore/qpycore_enums_flags.cpp,
+	qpy/QtCore/qpycore_enums_flags.h,
+	qpy/QtCore/qpycore_qmetaobjectbuilder.h,
+	qpy/QtCore/qpycore_types.cpp, test/tests/metaobject/test_qenum.py:
+	Added support for Python enums to Q_ENUM() etc.
+	[3767261498bf] <5.10-maint>
+
+	* PyQt5.msp, qpy/QtCore/qpycore_api.h,
+	qpy/QtCore/qpycore_enums_flags.cpp,
+	qpy/QtCore/qpycore_enums_flags.h,
+	test/tests/metaobject/test_qenum.py:
+	Implemented Q_ENUM() and Q_FLAG().
+	[0929ceb1de64] <5.10-maint>
+
+	* test/tests/metaobject/test_qenum.py:
+	Added unit tests for Q_ENUMS and Q_FLAGS.
+	[bfea3882d8c8] <5.10-maint>
+
+2018-06-04  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py, lib/mk_distinfo.py:
+	Removed mk_distinfo.py as it is now added as part of preparation.
+	[3cbde28585b0] <5.10-maint>
+
+	* NEWS, lib/configure.py, lib/mk_distinfo.py:
+	Completed the support for the .dist-info directory.
+	[49eee7a59afe] <5.10-maint>
+
+2018-06-03  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py, lib/mk_distinfo.py:
+	Added the stub for creating the .dist-info directory.
+	[7082da319e5d] <5.10-maint>
+
+2018-05-29  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	More fixes for spaces in path names.
+	[f1c6525f5245] <5.10-maint>
+
+	* lib/configure.py:
+	Fixes for spaces in path names.
+	[b5f8125345a5] <5.10-maint>
+
+2018-05-25  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	QQuickWidget.setSource() now releases the GIL.
+	[fa1ca7902278] <5.10-maint>
+
+2018-05-02  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgignore:
+	Ignore compiled QML files.
+	[88c4b4aff111] <5.10-maint>
+
+	* designer/pluginloader.cpp:
+	Make sure the GIL isn't retained by the Designer plugin.
+	[2a1461190bee] <5.10-maint>
+
+2018-04-15  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Added the explicit Qt v5.9 LTS versions to the timeline. The
+	previous approach (of adding a single high version number doesn't
+	work because sip does a string comparison on the tag and doesn't
+	interpret the embedded numbers).
+	[6105adee4a9f] <5.10-maint>
+
+2018-04-12  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* NEWS:
+	Updated the NEWS file.
+	[190602cb95d1] <5.10-maint>
+
+	* NEWS, PyQt5.msp:
+	Added the missing inputMethod() and styleHints() method to
+	QGuiApplication.
+	[79a97a665db6] <5.10-maint>
+
+2018-04-10  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtQuick/qpyquickframebufferobject.cpp,
+	qpy/QtQuick/qpyquickframebufferobject.h,
+	qpy/QtQuick/qpyquickitem.cpp, qpy/QtQuick/qpyquickitem.h,
+	qpy/QtQuick/qpyquickpainteditem.cpp,
+	qpy/QtQuick/qpyquickpainteditem.h, qpy/QtQuick/qpyquickview.cpp,
+	qpy/QtQuick/qpyquickview.h, qpy/QtQuick/qpyquickwindow.cpp,
+	qpy/QtQuick/qpyquickwindow.h:
+	Improved the fix for QtQuick meta-objects so that the
+	customgeometry.py example works again.
+	[7facd5e24cbb] <5.10-maint>
+
+	* examples/quick/tutorials/extending/chapter1-basics/chapter1-basics.p
+	y:
+	Improved fixes for the QtQuick tutorial chapter 1 example.
+	[2eb1ae9d235f] <5.10-maint>
+
+	* qpy/QtQuick/qpyquickframebufferobject.h, qpy/QtQuick/qpyquickitem.h,
+	qpy/QtQuick/qpyquickpainteditem.h, qpy/QtQuick/qpyquickview.h,
+	qpy/QtQuick/qpyquickwindow.h:
+	Fixed the handling of QQuickItem and similar classes so that the
+	correct meta-object is returned by metaObject().
+	[8bf883e1619f] <5.10-maint>
+
+	* examples/quick/tutorials/extending/chapter1-basics/chapter1-basics.p
+	y:
+	Fixed a warning in one of the QtQuick examples.
+	[baaefd519f7e] <5.10-maint>
+
+2018-04-09  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/pylupdate/fetchtr.cpp:
+	The pylupdate expression parser can now handle more expressions.
+	[f9c40ec61b7c] <5.10-maint>
+
+2018-04-05  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* examples/quick/models/abstractitemmodel/abstractitemmodel_rc.py,
+	examples/quick/models/objectlistmodel/objectlistmodel_rc.py,
+	examples/quick/models/stringlistmodel/stringlistmodel_rc.py:
+	Regenerated the resource files in the examples that embed .qml
+	files.
+	[e64325318426] <5.10-maint>
+
+	* qpy/pyrcc/rcc.cpp:
+	Fixed the handling of v2 format rcc files that affects embedded .qml
+	files.
+	[a5bb57d5a578] <5.10-maint>
+
+2018-03-28  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_qobject_helpers.cpp:
+	Fixed QObject.inherits() when applied to a Python sub-class of a C++
+	sub-class of QObject.
+	[66270559fa89] <5.10-maint>
+
+	* test/tests/classes/test_QObject.py:
+	Added the unit test for the failing QObject.inherits() when called
+	for a Python sub-class of a C++ class that is a sub-class of
+	QObject.
+	[9d6daf4a95ef] <5.10-maint>
+
+2018-03-27  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* qpy/QtCore/qpycore_pyqtsignal.cpp:
+	Signal signatures can now have a full version appended if a
+	namespace has been stripped from any argument.
+	[7815d8ce482d] <5.10-maint>
+
+2018-03-21  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* examples/quick/models/abstractitemmodel/abstractitemmodel.py,
+	examples/quick/models/objectlistmodel/objectlistmodel.py,
+	examples/quick/models/stringlistmodel/stringlistmodel.py:
+	Further fixes to the QtQuick examples that embed the QML is a
+	resource file.
+	[addc5cf26db3] <5.10-maint>
+
+2018-03-17  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Added the missing QSqlQuery.exec() overload for Python v3.
+	[6a196c11e14d] <5.10-maint>
+
+2018-03-03  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	Implemented glReadPixels(). (Thanks to Jayson Kempinger.)
+	[e65865275584] <5.10-maint>
+
+2018-03-02  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* lib/configure.py:
+	Set the limited API to v3.7.0.
+	[5ab0e4c014a6] <5.10-maint>
+
+	* PyQt5.msp:
+	Replaced calls to PySlice_GetIndicesEx() with
+	sipConvertFromSliceObject().
+	[c732d9f55a63] <5.10-maint>
+
+	* PyQt5.msp, qpy/QtQuick/qpyquick_register_type.cpp,
+	qpy/QtQuick/qpyquickview.cpp, qpy/QtQuick/qpyquickview.h,
+	qpy/QtQuick/qpyquickwindow.cpp, qpy/QtQuick/qpyquickwindow.h:
+	Handle QQuickWindow and QQuickView as special cases (cf. QQuickItem)
+	when exposing sub-classes to QML.
+	[78085eee5e7e] <5.10-maint>
+
+2018-03-01  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* examples/quick/models/abstractitemmodel/abstractitemmodel.py,
+	examples/quick/models/objectlistmodel/objectlistmodel.py,
+	examples/quick/models/stringlistmodel/stringlistmodel.py:
+	Further fixes for the QtQuick examples.
+	[5db868c90075] <5.10-maint>
+
+	* examples/quick/models/objectlistmodel/objectlistmodel.py,
+	examples/quick/models/stringlistmodel/stringlistmodel.py:
+	Fixes for a couple of the QtQuick examples.
+	[9d3b24c4012a] <5.10-maint>
+
+2018-02-27  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* PyQt5.msp:
+	The connect() and disconnect() methods of QDBusConnection now
+	release the GIL.
+	[b07ff8dc7347] <5.10-maint>
+
+	* NEWS:
+	Fixed a typo in the NEWS file.
+	[d624ede272dd] <5.10-maint>
+
 2018-02-26  Phil Thompson  <phil@riverbankcomputing.com>
+
+	* .hgtags:
+	Added tag 5.10.1 for changeset dc149e6643d5
+	[71c3d60be239] <5.10-maint>
 
 	* NEWS:
 	Released as v5.10.1.
@@ -1618,11 +4187,11 @@
 	[659af5655c90]
 
 	* build.py, installers/AddToPath.nsh, installers/BuildGPL.txt,
-	installers/PyQt5-Qt5-gpl.nsi, installers/StrSlash.nsh, installers
-	/mysql-config.bat, installers/psql-config.bat,
-	installers/pyqt5-check.py, installers/pyqt5-config.bat, installers
-	/qsci-pyqt5-config.bat, installers/qt5-config.bat, installers/sip-
-	pyqt5-config.bat:
+	installers/PyQt5-Qt5-gpl.nsi, installers/StrSlash.nsh,
+	installers/mysql-config.bat, installers/psql-config.bat,
+	installers/pyqt5-check.py, installers/pyqt5-config.bat,
+	installers/qsci-pyqt5-config.bat, installers/qt5-config.bat,
+	installers/sip-pyqt5-config.bat:
 	Removed the old .nsi installers.
 	[22449f1b0af2]
 
@@ -2867,8 +5436,8 @@
 
 2015-09-08  Phil Thompson  <phil@riverbankcomputing.com>
 
-	* installers/BuildGPL.txt, installers/PyQt5-Qt5-gpl.nsi, installers
-	/psql-config.bat:
+	* installers/BuildGPL.txt, installers/PyQt5-Qt5-gpl.nsi,
+	installers/psql-config.bat:
 	Updates to installers for Python v3.5.
 	[df9e3329a638] <5.5-maint>
 
@@ -5533,8 +8102,8 @@
 	emitted.
 	[ebd36baa56e9] <5.1-maint>
 
-	* Makefile, designer/python.pro-in, lib/configure.py, qmlscene/python
-	.pro-in:
+	* Makefile, designer/python.pro-in, lib/configure.py,
+	qmlscene/python.pro-in:
 	PyQt will now build against a debug only version of Qt.
 	[d65e39e3cd7d] <5.1-maint>
 
@@ -7601,8 +10170,9 @@
 	examples/declarative/toys/tvtennis/tvtennis.qml,
 	examples/declarative/ui-components/README, examples/declarative/ui-
 	components/dialcontrol/content/Dial.qml, examples/declarative/ui-
-	components/dialcontrol/content/QuitButton.qml, examples/declarative
-	/ui-components/dialcontrol/content/background.png,
+	components/dialcontrol/content/QuitButton.qml,
+	examples/declarative/ui-
+	components/dialcontrol/content/background.png,
 	examples/declarative/ui-components/dialcontrol/content/needle.png,
 	examples/declarative/ui-
 	components/dialcontrol/content/needle_shadow.png,
@@ -7615,8 +10185,9 @@
 	examples/declarative/ui-components/flipable/content/back.png,
 	examples/declarative/ui-components/flipable/flipable.qml,
 	examples/declarative/ui-
-	components/progressbar/content/ProgressBar.qml, examples/declarative
-	/ui-components/progressbar/content/background.png,
+	components/progressbar/content/ProgressBar.qml,
+	examples/declarative/ui-
+	components/progressbar/content/background.png,
 	examples/declarative/ui-components/progressbar/main.qml,
 	examples/declarative/ui-components/scrollbar/ScrollBar.qml,
 	examples/declarative/ui-components/scrollbar/main.qml,
@@ -7624,23 +10195,24 @@
 	examples/declarative/ui-components/searchbox/SearchBox.qml,
 	examples/declarative/ui-components/searchbox/images/clear.png,
 	examples/declarative/ui-components/searchbox/images/lineedit-bg-
-	focus.png, examples/declarative/ui-components/searchbox/images
-	/lineedit-bg.png, examples/declarative/ui-
-	components/searchbox/main.qml, examples/declarative/ui-
-	components/slideswitch/content/Switch.qml, examples/declarative/ui-
-	components/slideswitch/content/background.svg, examples/declarative
-	/ui-components/slideswitch/content/knob.svg, examples/declarative
-	/ui-components/slideswitch/slideswitch.qml, examples/declarative/ui-
-	components/spinner/content/Spinner.qml, examples/declarative/ui-
-	components/spinner/content/spinner-bg.png, examples/declarative/ui-
-	components/spinner/content/spinner-select.png, examples/declarative
-	/ui-components/spinner/main.qml, examples/declarative/ui-
-	components/tabwidget/TabWidget.qml, examples/declarative/ui-
-	components/tabwidget/main.qml, examples/declarative/ui-
-	components/tabwidget/tab.png, examples/qtdemo/menumanager.py,
-	examples/qtdemo/qmlShell.qml, examples/qtdemo/qtdemo.qrc,
-	examples/qtdemo/qtdemo_rc.py, lib/configure.py,
-	qpy/QtDeclarative/qpydeclarative.pro,
+	focus.png, examples/declarative/ui-
+	components/searchbox/images/lineedit-bg.png,
+	examples/declarative/ui-components/searchbox/main.qml,
+	examples/declarative/ui-components/slideswitch/content/Switch.qml,
+	examples/declarative/ui-
+	components/slideswitch/content/background.svg,
+	examples/declarative/ui-components/slideswitch/content/knob.svg,
+	examples/declarative/ui-components/slideswitch/slideswitch.qml,
+	examples/declarative/ui-components/spinner/content/Spinner.qml,
+	examples/declarative/ui-components/spinner/content/spinner-bg.png,
+	examples/declarative/ui-components/spinner/content/spinner-
+	select.png, examples/declarative/ui-components/spinner/main.qml,
+	examples/declarative/ui-components/tabwidget/TabWidget.qml,
+	examples/declarative/ui-components/tabwidget/main.qml,
+	examples/declarative/ui-components/tabwidget/tab.png,
+	examples/qtdemo/menumanager.py, examples/qtdemo/qmlShell.qml,
+	examples/qtdemo/qtdemo.qrc, examples/qtdemo/qtdemo_rc.py,
+	lib/configure.py, qpy/QtDeclarative/qpydeclarative.pro,
 	qpy/QtDeclarative/qpydeclarative_api.h,
 	qpy/QtDeclarative/qpydeclarative_chimera_helpers.cpp,
 	qpy/QtDeclarative/qpydeclarative_chimera_helpers.h,
@@ -7826,8 +10398,9 @@
 	examples/qtdemo/guide.py, examples/qtdemo/guidecircle.py,
 	examples/qtdemo/guideline.py, examples/qtdemo/headingitem.py,
 	examples/qtdemo/imageitem.py, examples/qtdemo/images/demobg.png,
-	examples/qtdemo/images/qtlogo_small.png, examples/qtdemo/images
-	/trolltech-logo.png, examples/qtdemo/itemcircleanimation.py,
+	examples/qtdemo/images/qtlogo_small.png,
+	examples/qtdemo/images/trolltech-logo.png,
+	examples/qtdemo/itemcircleanimation.py,
 	examples/qtdemo/letteritem.py, examples/qtdemo/mainwindow.py,
 	examples/qtdemo/menucontent.py, examples/qtdemo/menumanager.py,
 	examples/qtdemo/qmlShell.qml, examples/qtdemo/qtdemo.py,
@@ -8005,8 +10578,9 @@
 	examples/demos/declarative/minehunt/MinehuntCore/pics/face-sad.png,
 	examples/demos/declarative/minehunt/MinehuntCore/pics/face-smile-
 	big.png, examples/demos/declarative/minehunt/MinehuntCore/pics/face-
-	smile.png, examples/demos/declarative/minehunt/MinehuntCore/pics
-	/flag-color.png,
+	smile.png,
+	examples/demos/declarative/minehunt/MinehuntCore/pics/flag-
+	color.png,
 	examples/demos/declarative/minehunt/MinehuntCore/pics/flag.png,
 	examples/demos/declarative/minehunt/MinehuntCore/pics/front.png,
 	examples/demos/declarative/minehunt/MinehuntCore/pics/quit.png,
@@ -8360,8 +10934,8 @@
 	Updated the dragdroprobot.py example.
 	[8870ed27b984]
 
-	* installers/BuildGPL.txt, installers/qsci-config.bat, installers
-	/qsci-pyqt5-config.bat:
+	* installers/BuildGPL.txt, installers/qsci-config.bat,
+	installers/qsci-pyqt5-config.bat:
 	More installer updates.
 	[2eaf68f6a2e8]
 
@@ -8492,8 +11066,8 @@
 	Updated the screenshot.py example.
 	[f0d706faeaf8]
 
-	* designer/pluginloader.cpp, designer/pluginloader.h, designer/python
-	.pro-in, installers/PyQt5-Qt5-gpl.nsi:
+	* designer/pluginloader.cpp, designer/pluginloader.h,
+	designer/python.pro-in, installers/PyQt5-Qt5-gpl.nsi:
 	Updated the Qt Designer Python plugin for PyQt5.
 	[13fc7007e2e1]
 
@@ -8894,13 +11468,15 @@
 	examples/animation/easing/easing.qrc,
 	examples/animation/easing/easing_rc2.py,
 	examples/animation/easing/easing_rc3.py,
-	examples/animation/easing/form.ui, examples/animation/easing/images
-	/qt-logo.png, examples/animation/easing/ui_form.py,
-	examples/animation/moveblocks.py, examples/animation/states
-	/accessories-dictionary.png,
+	examples/animation/easing/form.ui,
+	examples/animation/easing/images/qt-logo.png,
+	examples/animation/easing/ui_form.py,
+	examples/animation/moveblocks.py,
+	examples/animation/states/accessories-dictionary.png,
 	examples/animation/states/akregator.png,
-	examples/animation/states/digikam.png, examples/animation/states
-	/help-browser.png, examples/animation/states/k3b.png,
+	examples/animation/states/digikam.png,
+	examples/animation/states/help-browser.png,
+	examples/animation/states/k3b.png,
 	examples/animation/states/kchart.png,
 	examples/animation/states/states.py,
 	examples/animation/states/states.qrc,
@@ -8970,8 +11546,9 @@
 	examples/declarative/toys/tvtennis/tvtennis.qml,
 	examples/declarative/ui-components/README, examples/declarative/ui-
 	components/dialcontrol/content/Dial.qml, examples/declarative/ui-
-	components/dialcontrol/content/QuitButton.qml, examples/declarative
-	/ui-components/dialcontrol/content/background.png,
+	components/dialcontrol/content/QuitButton.qml,
+	examples/declarative/ui-
+	components/dialcontrol/content/background.png,
 	examples/declarative/ui-components/dialcontrol/content/needle.png,
 	examples/declarative/ui-
 	components/dialcontrol/content/needle_shadow.png,
@@ -8984,8 +11561,9 @@
 	examples/declarative/ui-components/flipable/content/back.png,
 	examples/declarative/ui-components/flipable/flipable.qml,
 	examples/declarative/ui-
-	components/progressbar/content/ProgressBar.qml, examples/declarative
-	/ui-components/progressbar/content/background.png,
+	components/progressbar/content/ProgressBar.qml,
+	examples/declarative/ui-
+	components/progressbar/content/background.png,
 	examples/declarative/ui-components/progressbar/main.qml,
 	examples/declarative/ui-components/scrollbar/ScrollBar.qml,
 	examples/declarative/ui-components/scrollbar/main.qml,
@@ -8993,20 +11571,22 @@
 	examples/declarative/ui-components/searchbox/SearchBox.qml,
 	examples/declarative/ui-components/searchbox/images/clear.png,
 	examples/declarative/ui-components/searchbox/images/lineedit-bg-
-	focus.png, examples/declarative/ui-components/searchbox/images
-	/lineedit-bg.png, examples/declarative/ui-
-	components/searchbox/main.qml, examples/declarative/ui-
-	components/slideswitch/content/Switch.qml, examples/declarative/ui-
-	components/slideswitch/content/background.svg, examples/declarative
-	/ui-components/slideswitch/content/knob.svg, examples/declarative
-	/ui-components/slideswitch/slideswitch.qml, examples/declarative/ui-
-	components/spinner/content/Spinner.qml, examples/declarative/ui-
-	components/spinner/content/spinner-bg.png, examples/declarative/ui-
-	components/spinner/content/spinner-select.png, examples/declarative
-	/ui-components/spinner/main.qml, examples/declarative/ui-
-	components/tabwidget/TabWidget.qml, examples/declarative/ui-
-	components/tabwidget/main.qml, examples/declarative/ui-
-	components/tabwidget/tab.png, examples/demos/README,
+	focus.png, examples/declarative/ui-
+	components/searchbox/images/lineedit-bg.png,
+	examples/declarative/ui-components/searchbox/main.qml,
+	examples/declarative/ui-components/slideswitch/content/Switch.qml,
+	examples/declarative/ui-
+	components/slideswitch/content/background.svg,
+	examples/declarative/ui-components/slideswitch/content/knob.svg,
+	examples/declarative/ui-components/slideswitch/slideswitch.qml,
+	examples/declarative/ui-components/spinner/content/Spinner.qml,
+	examples/declarative/ui-components/spinner/content/spinner-bg.png,
+	examples/declarative/ui-components/spinner/content/spinner-
+	select.png, examples/declarative/ui-components/spinner/main.qml,
+	examples/declarative/ui-components/tabwidget/TabWidget.qml,
+	examples/declarative/ui-components/tabwidget/main.qml,
+	examples/declarative/ui-components/tabwidget/tab.png,
+	examples/demos/README,
 	examples/demos/declarative/minehunt/MinehuntCore/Explosion.qml,
 	examples/demos/declarative/minehunt/MinehuntCore/Tile.qml,
 	examples/demos/declarative/minehunt/MinehuntCore/pics/No-Ones-
@@ -9018,8 +11598,9 @@
 	examples/demos/declarative/minehunt/MinehuntCore/pics/face-sad.png,
 	examples/demos/declarative/minehunt/MinehuntCore/pics/face-smile-
 	big.png, examples/demos/declarative/minehunt/MinehuntCore/pics/face-
-	smile.png, examples/demos/declarative/minehunt/MinehuntCore/pics
-	/flag-color.png,
+	smile.png,
+	examples/demos/declarative/minehunt/MinehuntCore/pics/flag-
+	color.png,
 	examples/demos/declarative/minehunt/MinehuntCore/pics/flag.png,
 	examples/demos/declarative/minehunt/MinehuntCore/pics/front.png,
 	examples/demos/declarative/minehunt/MinehuntCore/pics/quit.png,
@@ -9046,8 +11627,8 @@
 	examples/demos/declarative/samegame/highscores/score_style.xsl,
 	examples/demos/declarative/samegame/highscores/scores.php,
 	examples/demos/declarative/samegame/samegame.qml,
-	examples/demos/embedded/lightmaps.py, examples/demos/embeddeddialogs
-	/No-Ones-Laughing-3.jpg,
+	examples/demos/embedded/lightmaps.py,
+	examples/demos/embeddeddialogs/No-Ones-Laughing-3.jpg,
 	examples/demos/embeddeddialogs/embeddeddialog.py,
 	examples/demos/embeddeddialogs/embeddeddialog.ui,
 	examples/demos/embeddeddialogs/embeddeddialogs.py,
@@ -9583,12 +12164,12 @@
 	examples/xmlpatterns/schema/schema_rc3.py,
 	examples/xmlpatterns/schema/ui_schema.py, installers/AddToPath.nsh,
 	installers/BuildGPL.txt, installers/PyQt5-Qt5-gpl.nsi,
-	installers/StrSlash.nsh, installers/mysql-config.bat, installers
-	/psql-config.bat, installers/pyqt-check.py, installers/pyqt-
-	config.bat, installers/qsci-config.bat, installers/qt5-config.bat,
-	installers/sip-config.bat, lib/LICENSE.commercial,
-	lib/LICENSE.commercial.short, lib/LICENSE.gpl,
-	lib/LICENSE.gpl.short, lib/LICENSE.internal,
+	installers/StrSlash.nsh, installers/mysql-config.bat,
+	installers/psql-config.bat, installers/pyqt-check.py,
+	installers/pyqt-config.bat, installers/qsci-config.bat,
+	installers/qt5-config.bat, installers/sip-config.bat,
+	lib/LICENSE.commercial, lib/LICENSE.commercial.short,
+	lib/LICENSE.gpl, lib/LICENSE.gpl.short, lib/LICENSE.internal,
 	lib/QMetaObjectFormats.txt, lib/README,
 	lib/SubclassCode/QtGuiQt4.versions,
 	lib/SubclassCode/QtNetwork.versions, lib/SubclassCode/mksccode.py,

@@ -2,7 +2,7 @@
 //
 // This file is part of the QtWidgets Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QMessageBox : QDialog
+class QMessageBox : public QDialog
 {
 %TypeHeaderCode
 #include <qmessagebox.h>
@@ -167,9 +167,6 @@ public:
 %If (Qt_5_2_0 -)
     QCheckBox *checkBox() const;
 %End
-
-private:
-    QMessageBox(const QMessageBox &);
 };
 
 QFlags<QMessageBox::StandardButton> operator|(QMessageBox::StandardButton f1, QFlags<QMessageBox::StandardButton> f2);

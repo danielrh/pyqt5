@@ -165,7 +165,7 @@ class TreeModel(QAbstractItemModel):
         while number < len(lines):
             position = 0
             while position < len(lines[number]):
-                if lines[number][position] != b' ':
+                if lines[number][position] != ' ':
                     break
                 position += 1
 

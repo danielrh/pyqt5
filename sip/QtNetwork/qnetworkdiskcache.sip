@@ -2,7 +2,7 @@
 //
 // This file is part of the QtNetwork Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -20,7 +20,7 @@
 // WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
 
 
-class QNetworkDiskCache : QAbstractNetworkCache
+class QNetworkDiskCache : public QAbstractNetworkCache
 {
 %TypeHeaderCode
 #include <qnetworkdiskcache.h>
@@ -47,7 +47,4 @@ public slots:
 
 protected:
     virtual qint64 expire();
-
-private:
-    QNetworkDiskCache(const QNetworkDiskCache &);
 };

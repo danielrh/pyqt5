@@ -2,7 +2,7 @@
 //
 // This file is part of the QtGui Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -30,7 +30,7 @@ namespace Qt
     QString convertFromPlainText(const QString &plain, Qt::WhiteSpaceMode mode = Qt::WhiteSpacePre);
 };
 
-class QTextDocument : QObject
+class QTextDocument : public QObject
 {
 %TypeHeaderCode
 #include <qtextdocument.h>
@@ -104,9 +104,15 @@ public:
 
     enum ResourceType
     {
+%If (Qt_5_14_0 -)
+        UnknownResource,
+%End
         HtmlResource,
         ImageResource,
         StyleSheetResource,
+%If (Qt_5_14_0 -)
+        MarkdownResource,
+%End
         UserResource,
     };
 
@@ -198,9 +204,25 @@ public:
 %If (Qt_5_9_0 -)
     QString toRawText() const;
 %End
+%If (Qt_5_14_0 -)
 
-private:
-    QTextDocument(const QTextDocument &);
+    enum MarkdownFeature
+    {
+        MarkdownNoHTML,
+        MarkdownDialectCommonMark,
+        MarkdownDialectGitHub,
+    };
+
+%End
+%If (Qt_5_14_0 -)
+    typedef QFlags<QTextDocument::MarkdownFeature> MarkdownFeatures;
+%End
+%If (Qt_5_14_0 -)
+    QString toMarkdown(QTextDocument::MarkdownFeatures features = QTextDocument::MarkdownDialectGitHub) const;
+%End
+%If (Qt_5_14_0 -)
+    void setMarkdown(const QString &markdown, QTextDocument::MarkdownFeatures features = QTextDocument::MarkdownDialectGitHub);
+%End
 };
 
 QFlags<QTextDocument::FindFlag> operator|(QTextDocument::FindFlag f1, QFlags<QTextDocument::FindFlag> f2);

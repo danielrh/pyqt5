@@ -2,7 +2,7 @@
 //
 // This file is part of the QtLocation Python extension module.
 //
-// Copyright (c) 2018 Riverbank Computing Limited <info@riverbankcomputing.com>
+// Copyright (c) 2024 Riverbank Computing Limited <info@riverbankcomputing.com>
 // 
 // This file is part of PyQt5.
 // 
@@ -63,6 +63,12 @@ public:
     qreal distanceToNextInstruction() const;
     void setWaypoint(const QGeoCoordinate &coordinate);
     QGeoCoordinate waypoint() const;
+%If (Qt_5_11_0 -)
+    void setExtendedAttributes(const QVariantMap &extendedAttributes);
+%End
+%If (Qt_5_11_0 -)
+    QVariantMap extendedAttributes() const;
+%End
 };
 
 %End
